@@ -4,27 +4,6 @@ import '../../../../../../core/theming/app_colors.dart';
 import 'measurement_dialog_helper.dart';
 import 'update_profile_form_controller.dart';
 
-//
-//
-//   State<BodyFatRingCard> createState() => _BodyFatRingCardState();
-//
-// class _BodyFatRingCardState extends State<BodyFatRingCard> {
-//         double.tryParse(widget.controller.bodyFatController.text) ?? 20.0;
-//         double.tryParse(widget.controller.bodyFatGoalController.text) ?? 15.0;
-//
-//             widget.controller.bodyFatController.text = current.toStringAsFixed(
-//               1,
-//             widget.controller.bodyFatGoalController.text = goal.toStringAsFixed(
-//               1,
-//               ColorsManager.warning.withValues(alpha: 0.15),
-//               ColorsManager.warning.withValues(alpha: 0.05),
-//             // Circular Progress Ring
-//                         ColorsManager.warning,
-//                           currentBodyFat.toStringAsFixed(1),
-//
-//             // Goal Display
-//
-//             // Tap to Edit
 class BodyFatRingCard extends StatefulWidget {
   final UpdateProfileFormController controller;
 

@@ -7,42 +7,6 @@ import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
 import 'exercise_helpers.dart';
 
-//
-//
-//
-//             isAddingToWorkout
-//                 ? '${s.add_exercise} - $sectionName'
-//                 : sectionName,
-//
-//         Positioned.fill(child: CustomPaint(painter: _AppBarPatternPainter())),
-//         _buildFloatingCircles(),
-//         _buildMainContent(s),
-//
-//         _buildCircle(
-//         _buildCircle(
-//         _buildCircle(
-//
-//     double? top,
-//     double? bottom,
-//     double? left,
-//     double? right,
-//   }) {
-//
-//             _buildSubtitle(s),
-//
-//           isAddingToWorkout
-//               ? s.tap_to_add_exercise
-//               : ExerciseHelpers.getSectionDescription(s, sectionName),
-//
-// class _AppBarPatternPainter extends CustomPainter {
-//
-//       canvas.drawLine(
-//         paint,
-//
-//
-//         canvas.drawCircle(Offset(x + 20, y + 20), 2, dotPaint);
-//
-//   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 class SectionAppBar extends StatefulWidget {
   final String sectionName;
   final bool isAddingToWorkout;

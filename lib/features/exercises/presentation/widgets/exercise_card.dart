@@ -5,46 +5,6 @@ import '../../../../core/theming/app_colors.dart';
 import '../../../../generated/l10n.dart';
 import '../../data/models/exercise_model.dart';
 
-//
-//
-//
-//                   ? Colors.black.withValues(alpha: 0.3)
-//                   : Colors.black.withValues(alpha: 0.08),
-//                 ? ColorsManager.getPrimaryGreen(context).withValues(alpha: 0.3)
-//                 : ColorsManager.info.withValues(alpha: isDark ? 0.3 : 0.2),
-//             _buildExerciseImage(context, isDark),
-//             _buildExerciseInfo(context, isDark),
-//             _buildTrailing(context, isDark),
-//
-//             ? ColorsManager.getPrimaryGreen(
-//                 context,
-//               ).withValues(alpha: isDark ? 0.2 : 0.1)
-//             : ColorsManager.info.withValues(alpha: isDark ? 0.2 : 0.1),
-//           ? ClipRRect(
-//                   Icons.fitness_center,
-//                       ? ColorsManager.getPrimaryGreen(context)
-//                       : ColorsManager.info,
-//           : Icon(
-//               Icons.fitness_center,
-//                   ? ColorsManager.getPrimaryGreen(context)
-//                   : ColorsManager.info,
-//
-//                   exercise.name,
-//             _buildDifficultyRow(context, isDark),
-//             _buildEquipmentRow(context, isDark),
-//
-//           context,
-//         ).withValues(alpha: isDark ? 0.2 : 0.1),
-//
-//           Icons.trending_up,
-//           exercise.difficultyLevel!,
-//
-//           Icons.fitness_center,
-//             exercise.equipment!,
-//
-//           Icons.chevron_right,
-//
-//   Color _getDifficultyColor(String difficulty, context) {
 class ExerciseCard extends StatelessWidget {
   final ExerciseModel exercise;
   final VoidCallback onTap;

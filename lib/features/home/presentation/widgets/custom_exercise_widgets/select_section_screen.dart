@@ -9,45 +9,6 @@ import '../../../../exercises/presentation/cubit/sections_cubit.dart';
 import '../../../../exercises/presentation/cubit/sections_state.dart';
 import '../section_selection_card.dart';
 
-//
-//   State<SelectSectionScreen> createState() => _SelectSectionScreenState();
-//
-// class _SelectSectionScreenState extends State<SelectSectionScreen> {
-//     context.read<SectionsCubit>().loadSections();
-//
-//
-//
-//   AppBar _buildAppBar(S s) {
-//
-//
-//
-//
-//
-//             _buildHeader(s),
-//             _buildSectionsGrid(sections),
-//
-//             s.select_category_for_custom_exercise,
-//
-//
-//
-//                     (index % 2 == 0 ? -30 : 30) * (1 - value),
-//                     40 * (1 - value),
-//               HapticFeedback.lightImpact();
-//               _navigateToCreateExercise(sections[index].id);
-//
-//     // Navigate directly to your existing CreateCustomExerciseScreen
-//     Navigator.pushNamed(
-//       context,
-//       Routes.createCustomExercise,
-//     ).then((created) {
-//       // If exercise was created, pop back to CustomExercisesScreen with refresh flag
-//         Navigator.pop(context, true); // Return true to refresh list
-//
-//
-//               message,
-//             ElevatedButton.icon(
-//                 HapticFeedback.mediumImpact();
-//                 context.read<SectionsCubit>().loadSections();
 class SelectSectionScreen extends StatefulWidget {
   const SelectSectionScreen({super.key});
 

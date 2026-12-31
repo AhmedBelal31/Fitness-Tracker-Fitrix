@@ -82,11 +82,6 @@ class RegisterCubit extends Cubit<RegisterState> {
   /// Extract field errors from error message if it contains validation errors
   /// This is a helper method to parse error messages that might contain field-specific errors
   Map<String, String>? _extractFieldErrors(String errorMessage) {
-    // If the error message contains field-specific information, parse it
-    // This is optional and depends on how your backend formats validation errors
-
-    // For now, return null and let the ErrorResponseModel handle it
-    // You can enhance this if needed based on your error format
     return null;
   }
 

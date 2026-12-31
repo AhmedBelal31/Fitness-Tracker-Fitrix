@@ -5,18 +5,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../generated/l10n.dart';
 import '../../../theming/app_colors.dart';
 
-//
-//
-//
-//         onImagePicked(File(pickedFile.path));
-//     } catch (e) {
-//       ScaffoldMessenger.of(context).showSnackBar(
-//
-//             ? ClipRRect(
-//             : Column(
-//                     Icons.add_photo_alternate,
-//                     S.of(context).tap_to_add_image,
-
 class AppImagePicker extends StatelessWidget {
   final File? selectedImage;
   final bool enabled;

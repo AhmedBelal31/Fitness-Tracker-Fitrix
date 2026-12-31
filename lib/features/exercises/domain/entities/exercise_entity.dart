@@ -1,4 +1,3 @@
-//
 class ExerciseEntity {
   final String id;
   final String sectionId;

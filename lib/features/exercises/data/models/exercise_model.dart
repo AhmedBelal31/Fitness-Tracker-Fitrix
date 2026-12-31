@@ -1,26 +1,6 @@
 import '../../../../core/helpers/image_url_helper.dart';
 import '../../domain/entities/exercise_entity.dart';
 
-//
-//   factory ExerciseModel.fromJson(Map<String, dynamic> json) {
-//       // ✅ Use helper to get full image URL
-//
-//
-//
-//
-//
-//       'id': id,
-//       'sectionId': sectionId,
-//       'name': name,
-//       'description': description,
-//       'instructions': instructions,
-//       'equipment': equipment,
-//       'imageUrl': imageUrl,
-//       'difficultyLevel': difficultyLevel,
-//       'defaultSets': defaultSets,
-//       'defaultReps': defaultReps,
-//       'createdAtUtc': createdAtUtc,
-//       'isCustomExercise': isCustomExercise,
 class ExerciseModel extends ExerciseEntity {
   ExerciseModel({
     required super.id,

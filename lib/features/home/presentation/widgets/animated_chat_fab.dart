@@ -60,20 +60,6 @@ class _AnimatedChatFABState extends State<AnimatedChatFAB>
       child: AnimatedBuilder(
         animation: _pulseAnimation,
         builder: (context, child) {
-          //             context,
-          //           ).withValues(alpha: 0.4),
-          //         Navigator.pushNamed(context, Routes.conversations);
-          //           // Lottie Animation
-          //           Lottie.asset(
-          //
-          //           // Unread Badge
-          //               top: -8.h,
-          //               right: -8.w,
-          //                         ? ColorsManager.darkScaffold
-          //                         : Colors.white,
-          //                   widget.unreadCount! > 9
-          //                       ? '9+'
-          //                       : '${widget.unreadCount}',
           return InkWell(
             onTap: () {
               Navigator.pushNamed(context, Routes.conversations);

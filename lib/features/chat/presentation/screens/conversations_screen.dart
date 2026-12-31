@@ -587,11 +587,6 @@ class _ConversationsScreenBodyState extends State<ConversationsScreenBody>
     );
   }
 }
-// lib/features/chat/presentation/screens/conversations_screen.dart
-
-// Add this widget class at the end of the file
-
-// lib/features/chat/presentation/screens/conversations_screen.dart
 
 class _TrainerTile extends StatelessWidget {
   final Trainer trainer;

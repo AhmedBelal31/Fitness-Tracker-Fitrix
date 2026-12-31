@@ -12,21 +12,6 @@ import '../widgets/view_history_button.dart';
 import '../widgets/section_header.dart';
 import '../widgets/celebration_overlay.dart';
 
-//
-//
-//
-//                 // Measurement Cards
-//
-//                 // View History Button
-//
-//                 // Goals Section
-//
-//                 // Statistics Section
-//
-//         // Celebration Overlay
-//             state.celebrationMessage != null &&
-//             state.celebrationProgress != null)
-
 class ProgressLoadedContent extends StatelessWidget {
   final ProgressLoaded state;
   final bool Function()? isVisible; // ✅ Add visibility callback

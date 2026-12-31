@@ -1,12 +1,3 @@
-//
-//
-//   factory SectionModel.fromJson(Map<String, dynamic> json) {
-//
-//       'id': id,
-//       'name': name,
-//       'description': description,
-//       'iconName': iconName,
-//       'exerciseCount': exerciseCount,
 import '../../domain/entities/section_entity.dart';
 
 class SectionModel extends SectionEntity {

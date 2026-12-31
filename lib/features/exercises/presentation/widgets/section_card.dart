@@ -4,69 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
 
-//
-//
-//
-//                   ? ColorsManager.darkBorder.withValues(alpha: 0.3)
-//                   : ColorsManager.lightBorder.withValues(alpha: 0.5),
-//                     ? Colors.black.withValues(alpha: 0.4)
-//                     : ColorsManager.getPrimaryGreen(
-//                         context,
-//                       ).withValues(alpha: 0.08),
-//               Positioned.fill(
-//                 top: -20,
-//                 right: -20,
-//                         ColorsManager.getPrimaryGreen(
-//                           context,
-//                         ).withValues(alpha: isDark ? 0.15 : 0.08),
-//                         Colors.transparent,
-//                     _buildIconBadge(context, isDark),
-//                     _buildTitle(context, isDark),
-//                       _buildDescription(context, isDark),
-//                     _buildBottomRow(context, isDark),
-//
-//               ? [
-//                   ColorsManager.darkPrimaryGreen,
-//                   ColorsManager.darkSecondaryGreen,
-//               : [ColorsManager.primaryGreen, ColorsManager.secondaryGreen],
-//               context,
-//             ).withValues(alpha: isDark ? 0.4 : 0.3),
-//         _getSectionIcon(),
-//
-//       section.name ?? '',
-//
-//       section.description ?? '',
-//
-//               context,
-//             ).withValues(alpha: isDark ? 0.2 : 0.1),
-//                 context,
-//               ).withValues(alpha: 0.3),
-//                 Icons.fitness_center,
-//                 section.allExerciseNumber.toString(),
-//               context,
-//             ).withValues(alpha: isDark ? 0.15 : 0.08),
-//             Icons.arrow_forward,
-//
-//   IconData _getSectionIcon() {
-//
-//
-//
-// class _ModernPatternPainter extends CustomPainter {
-//
-//
-//
-//
-//         canvas.drawCircle(Offset(x, y), 2, dotPaint);
-//
-//           color.withValues(alpha: isDark ? 0.08 : 0.05),
-//           Colors.transparent,
-//       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-//
-//     canvas.drawRect(
-//       Rect.fromLTWH(0, 0, size.width, size.height),
-//       gradientPaint,
-//
-//   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 class SectionCard extends StatefulWidget {
   final dynamic section;
   final VoidCallback onTap;

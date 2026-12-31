@@ -4,49 +4,6 @@ import '../../data/models/exercise_model.dart';
 import '../../domain/repositories/exercise_repository.dart';
 import 'custom_exercises_state.dart';
 
-//
-//
-//
-//
-//     result.fold(
-//       (failure) => emit(CustomExercisesError(failure.errorMessage)),
-//       (exercises) => emit(CustomExercisesLoaded(exercises)),
-//
-//   /// Create a new custom exercise
-//
-//
-//     result.fold((failure) => emit(CustomExercisesError(failure.errorMessage)), (
-//       exercise,
-//     ) {
-//       // Reload list after creation
-//       loadCustomExercises();
-//
-//   /// Update an existing custom exercise
-//   }) async {
-//       exerciseId,
-//       sectionId,
-//       request,
-//
-//     result.fold((failure) => emit(CustomExercisesError(failure.errorMessage)), (
-//       _,
-//     ) {
-//       // Reload list after update
-//       loadCustomExercises();
-//
-//     // Preserve current exercises during deletion
-//
-//       currentExercises = (state as CustomExercisesLoaded).exercises;
-//       currentExercises = (state as CustomExercisesError).exercises ?? [];
-//
-//
-//     result.fold(
-//       (failure) {
-//         // Keep the list visible when deletion fails
-//             failure.errorMessage,
-//       (_) {
-//         // Only reload on successful deletion
-//         loadCustomExercises();
-
 class CustomExercisesCubit extends Cubit<CustomExercisesState> {
   final ExerciseRepository _repository;
 

@@ -27,12 +27,6 @@ class ExercisesCubit extends Cubit<ExercisesState> {
     );
   }
 
-  //
-  //
-  //   result.fold(
-  //     (failure) => emit(ExercisesError(failure.errorMessage)),
-  //     (exercise) => emit(ExerciseDetailsLoaded(exercise)),
-
   Future<ExerciseModel?> getExerciseById(String exerciseId) async {
     try {
       return await _repository.getExerciseById(exerciseId);

@@ -1,12 +1,5 @@
 import 'package:flutter/material.dart';
 
-//
-//
-//     // ✅ Fix: Ensure intervals stay within 0.0 to 1.0
-//
-//
-//         Tween<Offset>(begin: const Offset(0, 0.2), end: Offset.zero).animate(
-//
 class AnimatedCardWrapper extends StatelessWidget {
   final Widget child;
   final int index;

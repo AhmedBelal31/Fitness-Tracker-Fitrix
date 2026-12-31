@@ -27,12 +27,6 @@ class MeasurementHistoryScreen extends StatelessWidget {
   }
 }
 
-// class _MeasurementHistoryView extends StatelessWidget {
-//
-//
-//
-//
-//
 class _MeasurementHistoryView extends StatelessWidget {
   const _MeasurementHistoryView();
 

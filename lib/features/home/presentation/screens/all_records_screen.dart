@@ -89,12 +89,6 @@ class _AllRecordsView extends StatelessWidget {
     );
   }
 
-  //   BuildContext context,
-  //   AchievementsResponse achievements,
-  // ) {
-  //       _buildStatsSummary(achievements, context),
-  //       ...achievements.milestones.asMap().entries.map((entry) {
-  //
   Widget _buildRecordsList(
     BuildContext context,
     AchievementsResponse achievements,

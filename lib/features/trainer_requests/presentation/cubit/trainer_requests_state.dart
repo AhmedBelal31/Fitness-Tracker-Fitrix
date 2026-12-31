@@ -1,14 +1,5 @@
 import '../../data/models/trainee_request_model.dart';
 
-//
-//
-//
-//
-//   TrainerRequestsData copyWith({
-//     bool? isLoading,
-//     String? error,
-//   }) {
-//
 abstract class TrainerRequestsState {}
 
 class TrainerRequestsInitial extends TrainerRequestsState {}

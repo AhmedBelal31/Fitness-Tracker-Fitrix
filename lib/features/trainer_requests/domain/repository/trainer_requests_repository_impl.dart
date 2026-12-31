@@ -7,42 +7,6 @@ import '../../../../core/networking/error/failures.dart';
 import '../../data/models/trainee_request_model.dart';
 import '../../domain/repository/trainer_requests_repository.dart';
 
-//
-//     implements TrainerRequestsRepository {
-//
-//
-//     int pageSize = 10,
-//     int pageNumber = 1,
-//   }) => execute(() async {
-//       ApiEndpoints.receivedTrainerRequests,
-//
-//
-//       throw Exception('Invalid response format: ${response.data}');
-//
-//
-//       throw Exception('Missing "requests" key in response');
-//
-//
-//       throw Exception(
-//
-//         .map((json) => TraineeRequest.fromJson(json as Map<String, dynamic>))
-//         .where((request) => request.isPending)
-//         .toList();
-//
-//       execute(() async {
-//             ApiEndpoints.acceptTrainerRequest(requestId),
-//           throw DioException(requestOptions: res.requestOptions, response: res);
-//         } catch (e) {
-//                 return;
-//           rethrow;
-//
-//       execute(() async {
-//             ApiEndpoints.rejectTrainerRequest(requestId),
-//           throw DioException(requestOptions: res.requestOptions, response: res);
-//         } catch (e) {
-//                 return;
-//           rethrow;
-
 class TrainerRequestsRepositoryImpl extends RepositoryHelper
     implements TrainerRequestsRepository {
   final ApiService _apiService;

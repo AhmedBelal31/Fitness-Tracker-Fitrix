@@ -92,10 +92,6 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     });
 
     await Future.delayed(const Duration(milliseconds: 400));
-
-    // _tutorialCoachMark = ProfileTutorial.createTutorial(
-    //     await prefs.setBool('has_seen_profile_tutorial', true);
-    // _tutorialCoachMark?.show(context: context);
   }
 
   void _showReorderBottomSheet() {

@@ -8,24 +8,6 @@ import '../cubit/user_requests_state.dart';
 import 'empty_state_widget.dart';
 import 'trainer_card.dart';
 
-//
-//
-//   State<AllTrainersTab> createState() => _AllTrainersTabState();
-//
-// class _AllTrainersTabState extends State<AllTrainersTab> {
-//
-//                 Icons.search_rounded,
-//                   ? IconButton(
-//                         Icons.clear,
-//                         widget.searchController.clear();
-//                         context.read<UserRequestsCubit>().getAllTrainers();
-//                   : null,
-//
-//                         ColorsManager.getPrimaryGreen(context),
-//
-//
-//
-//
 import '../../../../core/helpers/snackbar_manager.dart';
 
 class AllTrainersTab extends StatefulWidget {

@@ -1,15 +1,3 @@
-//
-//
-//   factory UserRequest.fromJson(Map<String, dynamic> json) {
-//           ? DateTime.parse(json['respondedAtUtc'])
-//           : null,
-//
-//   // Helper getter for display
-//   String? get image => trainerImage;
-//
-//   bool get isPending => status == 1;
-//   bool get isAccepted => status == 2;
-//   bool get isRejected => status == 3;
 class UserRequestResponse {
   final int totalCount;
   final int pendingCount;

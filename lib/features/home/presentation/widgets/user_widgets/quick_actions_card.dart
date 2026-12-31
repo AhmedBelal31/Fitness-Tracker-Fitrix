@@ -5,24 +5,6 @@ import '../../../../../core/routing/routes.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
 
-//
-//
-//       Navigator.pushNamed(context, Routes.trainerRequests);
-//       Navigator.pushNamed(context, Routes.userRequests);
-//
-//
-//             ColorsManager.getPrimaryGreen(
-//               context,
-//             ).withValues(alpha: isDark ? 0.15 : 0.08),
-//             ColorsManager.getSecondaryGreen(
-//               context,
-//             ).withValues(alpha: isDark ? 0.12 : 0.06),
-//                         ColorsManager.getSecondaryGreen(context),
-//                         ColorsManager.getPrimaryGreen(context),
-//                     Icons.people_outline_rounded,
-//                         s.view_requests,
-//                   Icons.arrow_forward_ios_rounded,
-
 class QuickActionsCard extends StatelessWidget {
   const QuickActionsCard({super.key});
 

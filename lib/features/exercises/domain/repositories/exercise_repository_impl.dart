@@ -97,13 +97,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
   }
 
   // @override
-  //   String exerciseId,
-  // ) async {
-  //       ApiEndpoints.getExerciseById,
-  //
-  //         ExerciseModel.fromJson(response.data as Map<String, dynamic>),
-  //   } on DioException catch (e) {
-  //   } catch (e) {
 
   @override
   Future<Either<Failure, List<ExerciseModel>>> getCustomExercises({

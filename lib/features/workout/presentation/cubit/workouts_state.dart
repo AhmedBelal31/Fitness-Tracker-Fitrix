@@ -1,31 +1,5 @@
 import '../../data/workout_session_model.dart';
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
 abstract class WorkoutsState {}
 
 class WorkoutsInitial extends WorkoutsState {}

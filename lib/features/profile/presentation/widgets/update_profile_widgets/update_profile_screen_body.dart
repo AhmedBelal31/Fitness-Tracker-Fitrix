@@ -9,24 +9,6 @@ import '../../cubits/update_profile_cubit/update_profile_cubit.dart';
 import '../../cubits/update_profile_cubit/update_profile_state.dart';
 import 'update_profile_form.dart';
 
-//
-//   State<UpdateProfileScreenBody> createState() =>
-//       _UpdateProfileScreenBodyState();
-//
-// class _UpdateProfileScreenBodyState extends State<UpdateProfileScreenBody> {
-//
-//     _controller = UpdateProfileFormController();
-//
-//     _controller.dispose();
-//
-//
-//
-//           // Initialize form with current profile data
-//             _controller.initializeWithProfile(state.currentProfile!);
-//
-//                   // Text(s.updateProfile, style: TextStyles.headline2),
-//                   // SizedBox(height: 8.h),
-//                     s.updateYourProfileInformation,
 class UpdateProfileScreenBody extends StatefulWidget {
   const UpdateProfileScreenBody({super.key});
 

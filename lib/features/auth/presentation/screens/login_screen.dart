@@ -5,25 +5,6 @@ import '../cubits/login/login_cubit.dart';
 import '../widgets/login_widgets/login_listener.dart';
 import '../widgets/login_widgets/login_screen_body.dart';
 
-//
-//
-//             String route;
-//               route = Routes.userHostScreen;
-//               route = Routes.trainerHostScreen;
-//               route = Routes.userHostScreen;
-//
-//
-//               context.pushReplacementNamed(route);
-//
-//             ScaffoldMessenger.of(context).showSnackBar(
-//
-//             await Future.delayed(const Duration(milliseconds: 500));
-//
-//               context.pushReplacementNamed(Routes.completeProfileScreen);
-//             ScaffoldMessenger.of(context).showSnackBar(
-//                         state.errorMessage!,
-//                     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 

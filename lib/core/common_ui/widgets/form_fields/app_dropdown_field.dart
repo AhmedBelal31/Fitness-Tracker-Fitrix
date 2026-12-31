@@ -2,20 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../theming/app_colors.dart';
 
-//
-//
-//   State<AppDropdownField> createState() => _AppDropdownFieldState();
-//
-// class _AppDropdownFieldState extends State<AppDropdownField> {
-//   bool _isOpen = false;
-//
-//           widget.isRequired ? '${widget.label} *' : widget.label,
-//                 ? [
-//                 : [],
-//               widget.hintText,
-//                   item,
-//             }).toList(),
-//                 Icons.arrow_drop_down,
 class AppDropdownField extends StatefulWidget {
   final String label;
   final String hintText;

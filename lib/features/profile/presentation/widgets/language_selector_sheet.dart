@@ -6,38 +6,6 @@ import '../../../../generated/l10n.dart';
 import '../cubits/localization/locale_cubit/locale_cubit.dart';
 import '../cubits/localization/locale_cubit/locale_state.dart';
 
-//
-//
-//           // Handle bar
-//
-//           // Title
-//
-//           // Language Options
-//           BlocBuilder<LocaleCubit, LocaleState>(
-//                   _buildLanguageOption(
-//                     context,
-//                       context.read<LocaleCubit>().changeLocale('en');
-//                       Navigator.pop(context);
-//                   _buildLanguageOption(
-//                     context,
-//                       context.read<LocaleCubit>().changeLocale('ar');
-//                       Navigator.pop(context);
-//
-//     BuildContext context, {
-//   }) {
-//
-//               ? ColorsManager.primaryGreen.withValues(alpha: 0.1)
-//               : (isDark ? ColorsManager.scaffoldBackground : Colors.grey[100]),
-//             // Flag
-//                     ? ColorsManager.primaryGreen.withValues(alpha: 0.2)
-//                     : ColorsManager.lightText.withValues(alpha: 0.1),
-//                     title,
-//                           ? ColorsManager.primaryGreen
-//                           : (isDark
-//                                 ? ColorsManager.primaryText
-//                                 : ColorsManager.lightPrimaryText),
-//                 Icons.check_circle,
-
 class LanguageSelectorSheet extends StatelessWidget {
   const LanguageSelectorSheet({super.key});
 

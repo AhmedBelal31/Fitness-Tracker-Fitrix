@@ -1,18 +1,3 @@
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 import 'package:equatable/equatable.dart';
 
 import '../../data/models/exercise_model.dart';

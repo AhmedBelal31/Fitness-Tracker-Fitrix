@@ -1,20 +1,3 @@
-//
-//
-//   factory MeasurementCardsResponse.fromJson(Map<String, dynamic> json) {
-//
-//
-//
-//   factory WeightCard.fromJson(Map<String, dynamic> json) {
-//
-//
-//
-//   factory BodyFatCard.fromJson(Map<String, dynamic> json) {
-//
-//
-//
-//   factory MuscleMassCard.fromJson(Map<String, dynamic> json) {
-//
-// // Enum for card types
 class MeasurementCardsResponse {
   final WeightCard weightCard;
   final BodyFatCard bodyFatCard;

@@ -3,21 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../core/helpers/notification_service.dart';
 import 'notifications_state.dart';
 
-//
-//     : super(NotificationsInitial()) {
-//     loadNotificationSettings();
-//
-//     SharedPreferences prefs = await SharedPreferences.getInstance();
-//
-//     } catch (e) {
-//
-//         await _notificationService.enableNotifications();
-//         await _notificationService.disableNotifications();
-//
-//     } catch (e) {
-//       // Reload previous state
-//       loadNotificationSettings();
-
 class NotificationsCubit extends Cubit<NotificationsState> {
   final NotificationService _notificationService;
 

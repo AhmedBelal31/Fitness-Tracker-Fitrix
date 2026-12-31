@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
 
-//
-//
-//
-//               s.view_all,
 class UserHomeSectionHeader extends StatelessWidget {
   final String? title;
   final VoidCallback? onSeeAll;

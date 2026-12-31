@@ -1,42 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../generated/l10n.dart';
 
-//   String? validateRequired(
-//     String? value,
-//     String fieldName,
-//     BuildContext context,
-//   ) {
-//
-//
-//   String? validateGender(String? gender, BuildContext context) {
-//
-//
-//   String? validatePhone(String? value, BuildContext context) {
-//
-//
-//
-//
-//
-//
-//   String? validateWeight(String? value, BuildContext context) {
-//
-//
-//
-//
-//
-//   String? validateHeight(String? value, BuildContext context) {
-//
-//
-//
-//
-//
-//   String? validateBodyFat(String? value, BuildContext context) {
-//
-//
-//
-//   String? validateMuscleMass(String? value, BuildContext context) {
-//
-//
 class UpdateProfileValidators {
   String? validateRequired(
     String? value,

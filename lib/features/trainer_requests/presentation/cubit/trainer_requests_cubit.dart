@@ -2,23 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'trainer_requests_state.dart';
 import '../../domain/repository/trainer_requests_repository.dart';
 
-//
-//
-//
-//
-//     result.fold(
-//       (failure) {
-//             (state as TrainerRequestsData).copyWith(
-//       (requests) {
-//             (state as TrainerRequestsData).copyWith(
-//
-//     result.fold((failure) {
-//           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//     }, (_) => getSentRequests());
-//
-//     result.fold((failure) {
-//           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//     }, (_) => getSentRequests());
 import 'dart:async';
 
 class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {

@@ -8,104 +8,6 @@ import '../../../../core/networking/api_constants.dart';
 import '../../data/trainer.dart';
 import 'user_requests_repository.dart';
 
-//
-//
-//   // ✅ Send a request to a trainer
-//   // ✅ Send a request to a trainer
-//   // ✅ Send a request to a trainer
-//     String trainerId, {
-//     String? message,
-//   }) async {
-//
-//         ApiEndpoints.sendUserRequest,
-//           'message': message, // ✅ Optional message from user
-//
-//           res.statusCode == 201 ||
-//           res.statusCode == 204) {
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Get all sent requests (with pagination)
-//   // ✅ Get all sent requests (sent by the user)
-//     int pageSize = 10,
-//     int pageNumber = 1,
-//   }) async {
-//
-//         ApiEndpoints.sentUserRequests,
-//
-//         // ✅ Parse the wrapper object
-//
-//             .map((json) => UserRequest.fromJson(json))
-//             .toList();
-//
-//           ServerFailure.fromResponse(response.statusCode, response.data),
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Get all received requests (with pagination)
-//   // ✅ Get all received requests (from trainers)
-//     int pageSize = 10,
-//     int pageNumber = 1,
-//   }) async {
-//
-//         ApiEndpoints.receivedUserRequests,
-//
-//
-//             .map((json) => UserRequest.fromJson(json))
-//             .where((request) => request.isPending) // ✅ Only pending
-//             .toList();
-//
-//           ServerFailure.fromResponse(response.statusCode, response.data),
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Cancel a sent request
-//
-//         ApiEndpoints.cancelUserRequest(requestId),
-//
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Accept a received request
-//
-//         ApiEndpoints.acceptUserRequest(requestId),
-//
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Reject a received request
-//
-//         ApiEndpoints.rejectUserRequest(requestId),
-//
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Get all trainers (with search and pagination)
-//     String searchTerm = '',
-//     int pageSize = 10,
-//     int pageNumber = 1,
-//   }) async {
-//
-//         ApiEndpoints.allTrainers,
-//           'searchTerm': searchTerm,
-//           'pageSize': pageSize,
-//           'pageNumber': pageNumber,
-//
-//             .map((json) => Trainer.fromJson(json))
-//             .toList();
-//
-//           ServerFailure.fromResponse(response.statusCode, response.data),
-//     } on DioException catch (e) {
-//     } catch (e) {
-//
-//   // ✅ Get request details by ID
-//
-//         ApiEndpoints.getUserRequestById(requestId),
-//
-//           ServerFailure.fromResponse(response.statusCode, response.data),
-//     } on DioException catch (e) {
-//     } catch (e) {
-
 class UserRequestsRepositoryImpl extends RepositoryHelper
     implements UserRequestsRepository {
   final ApiService _apiService;
@@ -133,13 +35,6 @@ class UserRequestsRepositoryImpl extends RepositoryHelper
   });
 
   // @override
-  //   int pageSize = 10,
-  //   int pageNumber = 1,
-  // }) => execute(() async {
-  //     ApiEndpoints.receivedUserRequests,
-  //       .map((json) => UserRequest.fromJson(json))
-  //       .where((request) => request.isPending)
-  //       .toList();
   @override
   Future<Either<Failure, List<UserRequest>>> getReceivedRequests({
     int pageSize = 10,

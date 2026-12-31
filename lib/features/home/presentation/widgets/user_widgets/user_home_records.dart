@@ -9,89 +9,11 @@ import '../../cubit/achievements_state.dart';
 import '../../screens/all_records_screen.dart';
 import 'user_home_section_header.dart';
 
-//
-//
-//                 ? () {
-//                     // Navigate to full records screen
-//                 : null,
-//             _buildRecordsList(context, records)
-//           else
-//             _buildEmptyState(s.no_personal_records_yet),
-//
-//
-//                       Icons.emoji_events,
-//                           record.exerciseName,
-//                     Icons.chevron_right,
-//         }).toList(),
-//
-//               Icons.inbox_outlined,
 import 'package:intl/intl.dart';
 import '../../screens/record_detail_screen.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitrix/core/di/get_it.dart';
-
-//
-//
-//                       ? () {
-//                           Navigator.push(
-//                             context,
-//                       : null,
-//                 _buildContent(context, state, s),
-//
-//   bool _shouldShowSeeAll(AchievementsState state) {
-//
-//           _buildMilestonesList(context, milestones),
-//
-//
-//             ? [
-//             : [
-//
-//
-//           context,
-//         ).withValues(alpha: isDark ? 0.2 : 0.1),
-//
-//
-//             ? [
-//             : [
-//             message,
-//               context.read<AchievementsCubit>().loadAchievements();
-//                   ? ColorsManager.darkScaffold
-//                   : Colors.white,
-//               s.retry,
-//
-//     BuildContext context,
-//   ) {
-//
-//       }).toList(),
-//
-//     BuildContext context,
-//     MilestoneModel milestone,
-//     int index,
-//   ) {
-//       ColorsManager.orange,
-//       ColorsManager.getPrimaryGreen(context),
-//       ColorsManager.info,
-//
-//         Navigator.push(
-//           context,
-//               color.withValues(alpha: isDark ? 0.2 : 0.12),
-//               color.withValues(alpha: isDark ? 0.1 : 0.04),
-//               right: -10.w,
-//               top: -10.h,
-//                       milestone.icon,
-//                           milestone.title,
-//                           milestone.description,
-//                               Icons.calendar_today_rounded,
-//
-//
-//             ? [
-//             : [
-//               Icons.emoji_events_outlined,
-//                 context,
-//               ).withValues(alpha: 0.5),
-//               message,
-//
 
 class UserHomeRecords extends StatelessWidget {
   const UserHomeRecords({super.key});

@@ -1,50 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 
-//
-//   String? selectedGender;
-//   bool isInitialized = false;
-//
-//
-//     firstNameController.text = profile.firstName ?? '';
-//     lastNameController.text = profile.lastName ?? '';
-//     phoneController.text = profile.phoneNumber ?? '';
-//     weightController.text = profile.lastWeightKg?.toString() ?? '';
-//     heightController.text = profile.heightCm?.toString() ?? '';
-//     bodyFatController.text = profile.lastBodyFatPercent?.toString() ?? '';
-//     muscleMassController.text = profile.lastMuscleMassKg?.toString() ?? '';
-//     selectedGender = profile.genderString; // "Male" or "Female"
-//
-//     isInitialized = true;
-//
-//     selectedGender = gender;
-//
-//       'firstName': firstNameController.text.trim(),
-//       'lastName': lastNameController.text.trim(),
-//       'gender': selectedGender,
-//       'phoneNumber': phoneController.text.trim(),
-//       'weightKg': weightController.text.isNotEmpty
-//           ? double.tryParse(weightController.text)
-//           : null,
-//       'heightCm': heightController.text.isNotEmpty
-//           ? double.tryParse(heightController.text)
-//           : null,
-//       'bodyFatPercent': bodyFatController.text.isNotEmpty
-//           ? double.tryParse(bodyFatController.text)
-//           : null,
-//       'muscleMassKg': muscleMassController.text.isNotEmpty
-//           ? double.tryParse(muscleMassController.text)
-//           : null,
-//
-//     firstNameController.dispose();
-//     lastNameController.dispose();
-//     phoneController.dispose();
-//     weightController.dispose();
-//     heightController.dispose();
-//     bodyFatController.dispose();
-//     muscleMassController.dispose();
-// presentation/controllers/update_profile_form_controller.dart
-
 class UpdateProfileFormController {
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();

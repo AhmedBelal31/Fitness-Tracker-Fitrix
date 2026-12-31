@@ -1,35 +1,3 @@
-//
-// }) {
-//
-//   showModalBottomSheet(
-//           _buildSortOption(
-//             ctx,
-//             Icons.sort_by_alpha,
-//             s.name_a_z,
-//             currentSort == 'name',
-//             onSortChanged,
-//           _buildSortOption(
-//             ctx,
-//             Icons.trending_up,
-//             s.difficulty,
-//             currentSort == 'difficulty',
-//             onSortChanged,
-//
-//   BuildContext ctx,
-//   IconData icon,
-//   String title,
-//   String value,
-//   bool isSelected,
-//   ValueChanged<String> onSortChanged,
-// ) {
-//       icon,
-//       title,
-//             ? ColorsManager.primaryGreen
-//             : ColorsManager.primaryText,
-//         ? const Icon(Icons.check, color: ColorsManager.primaryGreen)
-//         : null,
-//       onSortChanged(value);
-//       Navigator.pop(ctx);
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';

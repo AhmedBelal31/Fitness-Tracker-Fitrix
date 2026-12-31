@@ -1,13 +1,3 @@
-//
-//
-//   factory WorkoutSessionModel.fromJson(Map<String, dynamic> json) {
-//           ? DateTime.parse(json['startTime'])
-//           : null,
-//       workoutExercises:
-//           (json['workoutExercises'] as List?)
-//               ?.map((e) => WorkoutExerciseModel.fromJson(e))
-//               .toList() ??
-//           [],
 import '../domain/entities/exercise_set_entity.dart';
 import '../domain/entities/workout_exercise_entity.dart';
 import '../domain/entities/workout_session_entity.dart';
@@ -152,16 +142,3 @@ class ExerciseSetModel extends ExerciseSetEntity {
     };
   }
 }
-
-//
-//
-//   factory WorkoutExerciseModel.fromJson(Map<String, dynamic> json) {
-//       sets:
-//           (json['sets'] as List?)
-//               ?.map((e) => ExerciseSetModel.fromJson(e))
-//               .toList() ??
-//           [],
-
-//
-//
-//   factory ExerciseSetModel.fromJson(Map<String, dynamic> json) {

@@ -13,18 +13,6 @@ import '../../../trainer/presentation/cubits/trainees_cubit.dart';
 import '../../../trainer/presentation/screens/trainer_clients_screen.dart';
 import '../cubits/host_cubit.dart';
 
-//
-//   State<TrainerHostScreen> createState() => _TrainerHostScreenState();
-//
-// class _TrainerHostScreenState extends State<TrainerHostScreen> {
-//   int _currentIndex = 0;
-//
-//
-//
-//               _currentIndex = index;
-
-//
-// Update TrainerHostScreen to use similar structure
 class TrainerHostScreen extends StatelessWidget {
   const TrainerHostScreen({super.key});
 

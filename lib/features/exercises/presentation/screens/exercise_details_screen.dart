@@ -137,9 +137,6 @@ class _ExerciseDetailsScreenState extends State<ExerciseDetailsScreen>
         ],
       ),
 
-      // floatingActionButton: !widget.exercise.isCustomExercise
-      //     ? _buildFloatingProgressButton(s)
-      //     : null,
       floatingActionButton: _buildFloatingProgressButton(s),
     );
   }
@@ -179,10 +176,6 @@ class _ExerciseDetailsScreenState extends State<ExerciseDetailsScreen>
       pinned: true,
       backgroundColor: ColorsManager.getPrimaryGreen(context),
       leading: _buildBackButton(),
-      // actions: !widget.exercise.isCustomExercise
-      //     ? [
-      //               Icons.show_chart,
-      //     : null,
       actions: [
         IconButton(
           onPressed: () => _navigateToProgress(context),

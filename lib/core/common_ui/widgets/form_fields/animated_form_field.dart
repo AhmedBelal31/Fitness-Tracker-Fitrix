@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
 
-//
-//
-//   State<AnimatedFormField> createState() => _AnimatedFormFieldState();
-//
-// class _AnimatedFormFieldState extends State<AnimatedFormField>
-//     with SingleTickerProviderStateMixin {
-//
-//     _setupAnimations();
-//
-//     _controller = AnimationController(
-//
-//     _fadeAnimation = Tween<double>(
-//     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-//
-//     _slideAnimation = Tween<Offset>(
-//     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-//
-//     Future.delayed(Duration(milliseconds: widget.index * 100), () {
-//
-//     _controller.dispose();
-//
 class AnimatedFormField extends StatefulWidget {
   final Widget child;
   final int index;

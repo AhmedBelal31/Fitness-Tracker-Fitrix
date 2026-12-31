@@ -12,35 +12,6 @@ import 'exercise_card.dart';
 import 'exercise_helpers.dart';
 import 'section_exercise_widgets.dart';
 
-//
-//
-//
-//
-//
-//             state.exercises,
-//             sortBy,
-//
-//
-//
-//     BuildContext context,
-//     S s,
-//   ) {
-//
-//           ...customExercises.asMap().entries.map((entry) {
-//           }).toList(),
-//           ...publicExercises.asMap().entries.map((entry) {
-//           }).toList(),
-//
-//     BuildContext context,
-//     ExerciseModel exercise,
-//     int index,
-//   ) {
-//               ? Icon(
-//                   Icons.add_circle,
-//               : null,
-//
-//       context.read<WorkoutsCubit>().addExerciseToWorkout(
-//       Navigator.pushNamed(context, Routes.exerciseDetails, arguments: exercise);
 class ExercisesListSection extends StatelessWidget {
   final String sortBy;
   final bool isAddingToWorkout;

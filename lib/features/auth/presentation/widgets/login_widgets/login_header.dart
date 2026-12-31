@@ -3,10 +3,6 @@ import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
 import 'animated_fitness_icon.dart';
 
-//
-//
-//           l10n.signInToContinue,
-
 class LoginHeader extends StatelessWidget {
   const LoginHeader({super.key});
 

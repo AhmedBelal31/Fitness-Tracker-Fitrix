@@ -8,16 +8,6 @@ import '../cubit/exercises_state.dart';
 import 'section_exercise_widgets.dart';
 import 'sort_options_sheet.dart';
 
-//
-//
-//
-//           _buildFilterChips(s),
-//           _buildCountAndSort(s, context),
-//
-//
-//
-//             TweenAnimationBuilder<int>(
-//                   showSortOptionsSheet(
 class SearchAndFiltersSection extends StatelessWidget {
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<String> onFilterChanged;

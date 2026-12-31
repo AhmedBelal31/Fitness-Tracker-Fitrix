@@ -3,55 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theming/app_colors.dart';
 import 'exercise_detail_animated_value.dart';
 
-//
-//
-//   State<QuickInfoCard> createState() => _QuickInfoCardState();
-//
-// class _QuickInfoCardState extends State<QuickInfoCard>
-//     with TickerProviderStateMixin {
-//
-//
-//     _setupAnimations();
-//     _startAnimations();
-//
-//     // Entry animation controller (plays once)
-//     _entryController = AnimationController(
-//
-//     // Continuous animation controller (loops forever)
-//     _continuousController = AnimationController(
-//     )..repeat(reverse: true);
-//
-//     // Entry animations
-//     _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-//
-//     _fadeAnimation = Tween<double>(
-//     ).animate(CurvedAnimation(parent: _entryController, curve: Curves.easeOut));
-//
-//     _slideAnimation = Tween<double>(
-//     ).animate(CurvedAnimation(parent: _entryController, curve: Curves.easeOut));
-//
-//     // Continuous pulse animation
-//     _continuousPulse = Tween<double>(begin: 1.0, end: 1.15).animate(
-//
-//     Future.delayed(Duration(milliseconds: widget.index * 150), () {
-//         _entryController.forward();
-//
-//     _entryController.dispose();
-//     _continuousController.dispose();
-//
-//                 // Continuously animated icon
-//                 _buildAnimatedIcon(),
-//
-//                 // Title
-//                   widget.title,
-//
-//                 // Animated value
-//
-//             // Pulsing glow effect
-//
-//             // Icon with scale and rotation
-//             Transform.scale(
-
 class QuickInfoCard extends StatefulWidget {
   final IconData icon;
   final String title;

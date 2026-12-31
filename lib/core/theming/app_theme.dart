@@ -2,18 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
-//
-//
-//
-//
-//
-//         ? ColorsManager.lightPrimaryText
-//         : ColorsManager.darkPrimaryText;
-//
-//         ? ColorsManager.lightSecondaryText
-//         : ColorsManager.darkSecondaryText;
-//
-
 import 'dark_theme_variant.dart';
 
 class AppTheme {

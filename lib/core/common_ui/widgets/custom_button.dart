@@ -2,44 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../theming/app_colors.dart';
 
-//
-//
-//
-//         // 🎨 Adaptive gradient
-//         gradient: !isOutlined && !isDisabled
-//             ? ColorsManager.getButtonGradient(context)
-//             : null,
-//         // 🎨 Adaptive shadow/glow
-//         boxShadow: !isOutlined && !isDisabled
-//             ? [
-//                       ? ColorsManager.darkPrimaryGreen.withValues(alpha: 0.3)
-//                       : ColorsManager.primaryGreen.withValues(alpha: 0.3),
-//             : null,
-//         // 🎨 Adaptive disabled background
-//             ? Colors.transparent
-//             : isDisabled
-//             ? (isDark ? ColorsManager.darkSurface : const Color(0xFFE0E0E0))
-//             : null,
-//                   ? Border.all(
-//                   : null,
-//                   ? SizedBox(
-//                           isOutlined
-//                               ? ColorsManager.getPrimaryGreen(context)
-//                               : (isDark
-//                                     ? ColorsManager.darkScaffold
-//                                     : Colors.white),
-//                   : Row(
-//                             icon,
-//                                 ? ColorsManager.getPrimaryGreen(context)
-//                                 : (isDark
-//                                       ? ColorsManager.darkScaffold
-//                                       : Colors.white),
-//                           text,
-//                                 ? ColorsManager.getPrimaryGreen(context)
-//                                 : (isDark
-//                                       ? ColorsManager.darkScaffold
-//                                       : Colors.white),
-
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

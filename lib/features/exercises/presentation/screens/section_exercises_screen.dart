@@ -12,67 +12,6 @@ import '../widgets/search_and_filters_section.dart';
 
 import '../widgets/section_app_bar.dart';
 
-//
-//
-//   State<SectionExercisesScreen> createState() => _SectionExercisesScreenState();
-//
-// class _SectionExercisesScreenState extends State<SectionExercisesScreen>
-//     with TickerProviderStateMixin {
-//   String _searchQuery = '';
-//   String _filterDifficulty = 'all';
-//   String _sortBy = 'none';
-//
-//
-//   String? _lastNotificationId;
-//
-//   bool get isAddingToWorkout => widget.workoutId != null;
-//
-//     _loadExercises();
-//     _setupFabAnimation();
-//
-//     _fabController = AnimationController(
-//
-//     // ✅ Elastic scale animation
-//     _fabScaleAnimation = CurvedAnimation(
-//
-//     // ✅ Rotation animation
-//     _fabRotationAnimation = Tween<double>(
-//     ).animate(CurvedAnimation(parent: _fabController, curve: Curves.easeInOut));
-//
-//     // ✅ Start animation after delay
-//     Future.delayed(const Duration(milliseconds: 1000), () {
-//
-//     _fabController.dispose();
-//
-//     context.read<ExercisesCubit>().loadExercisesBySection(
-//
-//     _loadExercises();
-//
-//     _loadExercises();
-//
-//
-//     IconData icon = Icons.info,
-//   }) {
-//     _lastNotificationId = message;
-//
-//     ScaffoldMessenger.of(context).clearSnackBars();
-//
-//     ScaffoldMessenger.of(context).showSnackBar(
-//             ScaffoldMessenger.of(context).hideCurrentSnackBar();
-//             _lastNotificationId = null;
-//           Future.delayed(const Duration(seconds: 4), () {
-//               _lastNotificationId = null;
-//
-//
-//           _showSnackBar(
-//           _showSnackBar(
-//         floatingActionButton: !isAddingToWorkout ? _buildFAB(s) : null,
-//
-//   // ✅ Updated FAB with elastic bounce and rotation
-//             Navigator.pushNamed(
-//               context,
-//               Routes.createCustomExercise,
-//             ).then((_) => _loadExercises());
 class SectionExercisesScreen extends StatefulWidget {
   final String sectionId;
   final String sectionName;

@@ -378,10 +378,6 @@ class TrainerCard extends StatelessWidget {
               ),
             ),
           ),
-          // Action Button
-          // Update only the button section in TrainerCard
-
-          // Action Button
           Padding(
             padding: EdgeInsets.all(16.w),
             child: SizedBox(

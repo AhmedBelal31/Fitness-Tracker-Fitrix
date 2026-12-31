@@ -1,9 +1,3 @@
-//
-//
-//       'email': email,
-//       'token': token,
-//       'newPassword': newPassword,
-//       'confirmPassword': confirmPassword,
 class ChangePasswordRequest {
   final String currentPassword;
   final String newPassword;
