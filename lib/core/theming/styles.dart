@@ -4,9 +4,7 @@ import 'app_colors.dart';
 import 'font_weight_helper.dart';
 
 class TextStyles {
-  // =================================================================
   // 🎯 SEMANTIC TEXT STYLES (Recommended for UI consistency)
-  // =================================================================
 
   /// Large headlines for splash screens and main titles
   static TextStyle get headline1 => TextStyle(
@@ -111,9 +109,7 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
   );
 
-  // =================================================================
   // 🏋️‍♀️ FITNESS-SPECIFIC TEXT STYLES
-  // =================================================================
 
   /// Workout titles
   static TextStyle get workoutTitle => TextStyle(
@@ -159,10 +155,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.bold,
     fontFeatures: [FontFeature.tabularFigures()],
   );
-
-  // =================================================================
-  // 🎨 COLOR-BASED TEXT STYLES
-  // =================================================================
 
   // Primary Green Styles
   static TextStyle get font32PrimaryGreenBold => TextStyle(
@@ -369,9 +361,7 @@ class TextStyles {
     fontWeight: FontWeightHelper.bold,
   );
 
-  // =================================================================
   // 📱 SIZE-BASED TEXT STYLES
-  // =================================================================
 
   // Extra Large Styles (30sp+)
   static TextStyle get font36Bold =>
@@ -477,10 +467,6 @@ class TextStyles {
     color: ColorsManager.whiteText,
     fontWeight: FontWeightHelper.bold,
   );
-
-  // =================================================================
-  // 🎯 UTILITY METHODS
-  // =================================================================
 
   /// Create a custom text style with specific color
   static TextStyle withColor(TextStyle baseStyle, Color color) {

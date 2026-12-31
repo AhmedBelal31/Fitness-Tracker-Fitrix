@@ -16,8 +16,6 @@ class ProgressCubit extends Cubit<ProgressState> {
     : _repository = repository,
       super(ProgressInitial());
 
-  // ========== PROGRESS SCREEN METHODS ==========
-
   /// Load all progress data (cards + statistics)
   Future<void> loadProgress() async {
     emit(ProgressLoading());
@@ -120,8 +118,6 @@ class ProgressCubit extends Cubit<ProgressState> {
     }
   }
 
-  // ========== CHART SCREEN METHODS ==========
-
   /// Load measurement charts for history screen
   Future<void> loadMeasurementCharts({int days = 30}) async {
     emit(ChartLoading());
@@ -165,8 +161,6 @@ class ProgressCubit extends Cubit<ProgressState> {
       emit((state as ChartLoaded).copyWith(selectedChartType: chartType));
     }
   }
-
-  // ========== EXERCISE PROGRESS METHODS ==========
 
   String? _currentExerciseId;
 
@@ -222,8 +216,6 @@ class ProgressCubit extends Cubit<ProgressState> {
       emit(currentState.copyWith(selectedChartType: chartType));
     }
   }
-
-  // ========== HELPER METHODS ==========
 
   /// Check and celebrate progress achievements
   void _checkAndCelebrate(MeasurementCardsResponse cards) async {

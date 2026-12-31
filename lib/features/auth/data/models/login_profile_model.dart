@@ -36,7 +36,6 @@ class LoginProfileModel extends Equatable {
   @HiveField(9)
   final String? phoneNumber;
 
-  // ✅ Add goal fields
   @HiveField(10)
   final double? weightGoal;
 
@@ -86,7 +85,6 @@ class LoginProfileModel extends Equatable {
           ? (json['lastBodyFatPercent'] as num).toDouble()
           : null,
       phoneNumber: json['phoneNumber'] as String?,
-      // ✅ Parse goal fields with correct API field names
       weightGoal: json['lastWeightGoal'] != null
           ? (json['lastWeightGoal'] as num).toDouble()
           : null,

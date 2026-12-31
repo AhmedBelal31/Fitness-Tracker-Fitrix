@@ -89,42 +89,12 @@ class _AllRecordsView extends StatelessWidget {
     );
   }
 
-  // Widget _buildRecordsList(
   //   BuildContext context,
   //   AchievementsResponse achievements,
   // ) {
-  //   return ListView(
-  //     padding: EdgeInsets.all(20.w),
-  //     children: [
   //       _buildStatsSummary(achievements, context),
-  //       SizedBox(height: 24.h),
   //       ...achievements.milestones.asMap().entries.map((entry) {
-  //         final index = entry.key;
-  //         final milestone = entry.value;
   //
-  //         return TweenAnimationBuilder(
-  //           duration: Duration(milliseconds: 400 + (index * 100)),
-  //           tween: Tween<double>(begin: 0, end: 1),
-  //           curve: Curves.easeOutCubic,
-  //           builder: (context, double value, child) {
-  //             final clampedValue = value.clamp(0.0, 1.0);
-  //             return Opacity(
-  //               opacity: clampedValue,
-  //               child: Transform.translate(
-  //                 offset: Offset(30 * (1 - clampedValue), 0),
-  //                 child: child,
-  //               ),
-  //             );
-  //           },
-  //           child: Padding(
-  //             padding: EdgeInsets.only(bottom: 12.h),
-  //             child: _buildMilestoneCard(context, milestone, index),
-  //           ),
-  //         );
-  //       }),
-  //     ],
-  //   );
-  // }
   Widget _buildRecordsList(
     BuildContext context,
     AchievementsResponse achievements,
@@ -385,7 +355,6 @@ class _AnimatedMilestonesListState extends State<_AnimatedMilestonesList>
       return CurvedAnimation(parent: controller, curve: Curves.easeOutCubic);
     }).toList();
 
-    // ✅ Increased delay from 100ms to 200ms
     for (int i = 0; i < count; i++) {
       Future.delayed(Duration(milliseconds: i * 200), () {
         if (mounted) _controllers[i].forward();
@@ -432,7 +401,6 @@ class _AnimatedMilestonesListState extends State<_AnimatedMilestonesList>
   }
 }
 
-// ✅ Extract milestone card to separate widget
 class _MilestoneCard extends StatelessWidget {
   final MilestoneModel milestone;
   final int index;

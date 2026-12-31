@@ -31,7 +31,6 @@ class CompleteProfileValidators {
     return null;
   }
 
-  // 👇 UPDATED: Weight is now required
   String? validateWeight(String? value, BuildContext context) {
     final s = S.of(context);
 

@@ -25,7 +25,6 @@ class SoundCubit extends Cubit<SoundState> {
 
       final newValue = !currentValue;
 
-      // ✅ Add delay to see loading animation (600ms)
       await Future.wait([
         _soundService.setSoundEnabled(newValue),
         Future.delayed(const Duration(milliseconds: 600)),

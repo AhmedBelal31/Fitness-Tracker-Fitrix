@@ -1,20 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 
-// class UpdateProfileFormController {
-//   final firstNameController = TextEditingController();
-//   final lastNameController = TextEditingController();
-//   final phoneController = TextEditingController();
-//   final weightController = TextEditingController();
-//   final heightController = TextEditingController();
-//   final bodyFatController = TextEditingController();
-//   final muscleMassController = TextEditingController();
 //
 //   String? selectedGender;
 //   bool isInitialized = false;
 //
-//   void initializeWithProfile(LoginProfileModel profile) {
-//     if (isInitialized) return;
 //
 //     firstNameController.text = profile.firstName ?? '';
 //     lastNameController.text = profile.lastName ?? '';
@@ -26,14 +16,9 @@ import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 //     selectedGender = profile.genderString; // "Male" or "Female"
 //
 //     isInitialized = true;
-//   }
 //
-//   void setGender(String? gender) {
 //     selectedGender = gender;
-//   }
 //
-//   Map<String, dynamic> getFormData() {
-//     return {
 //       'firstName': firstNameController.text.trim(),
 //       'lastName': lastNameController.text.trim(),
 //       'gender': selectedGender,
@@ -50,10 +35,7 @@ import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 //       'muscleMassKg': muscleMassController.text.isNotEmpty
 //           ? double.tryParse(muscleMassController.text)
 //           : null,
-//     };
-//   }
 //
-//   void dispose() {
 //     firstNameController.dispose();
 //     lastNameController.dispose();
 //     phoneController.dispose();
@@ -61,8 +43,6 @@ import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 //     heightController.dispose();
 //     bodyFatController.dispose();
 //     muscleMassController.dispose();
-//   }
-// }
 // presentation/controllers/update_profile_form_controller.dart
 
 class UpdateProfileFormController {
@@ -74,7 +54,6 @@ class UpdateProfileFormController {
   final TextEditingController bodyFatController = TextEditingController();
   final TextEditingController muscleMassController = TextEditingController();
 
-  // ✅ Add goal controllers
   final TextEditingController weightGoalController = TextEditingController();
   final TextEditingController bodyFatGoalController = TextEditingController();
   final TextEditingController muscleMassGoalController =
@@ -95,7 +74,6 @@ class UpdateProfileFormController {
     bodyFatController.text = profile.lastBodyFatPercent?.toString() ?? '';
     muscleMassController.text = profile.lastMuscleMassKg?.toString() ?? '';
 
-    // ✅ Initialize goal fields
     weightGoalController.text = profile.weightGoal?.toString() ?? '';
     bodyFatGoalController.text = profile.bodyFatGoal?.toString() ?? '';
     muscleMassGoalController.text = profile.muscleMassGoal?.toString() ?? '';
@@ -124,7 +102,6 @@ class UpdateProfileFormController {
       'heightCm': double.tryParse(heightController.text.trim()),
       'bodyFatPercent': double.tryParse(bodyFatController.text.trim()),
       'muscleMassKg': double.tryParse(muscleMassController.text.trim()),
-      // ✅ Add goal fields
       'weightGoal': double.tryParse(weightGoalController.text.trim()),
       'bodyFatGoal': double.tryParse(bodyFatGoalController.text.trim()),
       'muscleMassGoal': double.tryParse(muscleMassGoalController.text.trim()),
@@ -140,7 +117,6 @@ class UpdateProfileFormController {
     heightController.dispose();
     bodyFatController.dispose();
     muscleMassController.dispose();
-    // ✅ Dispose goal controllers
     weightGoalController.dispose();
     bodyFatGoalController.dispose();
     muscleMassGoalController.dispose();

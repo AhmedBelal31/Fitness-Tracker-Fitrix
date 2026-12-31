@@ -263,7 +263,6 @@ class _FramedStatCardState extends State<FramedStatCard>
               ],
             ),
             child: ClipRRect(
-              // ✅ Clip entire card
               borderRadius: BorderRadius.circular(16.r),
               child: Column(
                 children: [
@@ -294,7 +293,6 @@ class _FramedStatCardState extends State<FramedStatCard>
 
                   // Main Content - FIXED ✅
                   Expanded(
-                    // ✅ Use Expanded instead of Flexible
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.w,

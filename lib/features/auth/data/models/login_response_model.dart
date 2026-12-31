@@ -11,7 +11,6 @@ class LoginResponseModel extends Equatable {
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
     return LoginResponseModel(
       token: TokenModel.fromJson(json['token']),
-      // 👇 Handle missing profile (for new users)
       profile: json['profile'] != null
           ? LoginProfileModel.fromJson(json['profile'] as Map<String, dynamic>)
           : null,

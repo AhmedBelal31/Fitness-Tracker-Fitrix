@@ -57,7 +57,6 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
           ),
           SizedBox(height: 24.h),
 
-          // ✅ Compact reorderable list
           ReorderableListView(
             shrinkWrap: true,
             onReorderItem: (oldIndex, newIndex) {

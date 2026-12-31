@@ -88,32 +88,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
           SizedBox(height: 16.h),
 
           // Tabs
-          // Container(
-          //   margin: EdgeInsets.symmetric(horizontal: 16.w),
-          //   decoration: BoxDecoration(
-          //     color: Theme.of(context).cardTheme.color,
-          //     borderRadius: BorderRadius.circular(16.r),
-          //   ),
-          //   child: TabBar(
-          //     controller: _tabController,
-          //     indicator: BoxDecoration(
-          //       color: ColorsManager.getPrimaryGreen(context),
-          //       borderRadius: BorderRadius.circular(16.r),
-          //     ),
-          //     dividerColor: Colors.transparent,
-          //     labelColor: Colors.white,
-          //     unselectedLabelColor: ColorsManager.getSecondaryText(context),
-          //     labelStyle: TextStyle(
-          //       fontSize: 13.sp,
-          //       fontWeight: FontWeight.bold,
-          //     ),
-          //     tabs: const [
-          //       Tab(text: 'Active'),
-          //       Tab(text: 'Requests'),
-          //       Tab(text: 'Find'),
-          //     ],
-          //   ),
-          // ),
           Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),

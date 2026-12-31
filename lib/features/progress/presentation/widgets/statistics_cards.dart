@@ -124,7 +124,6 @@ class _StatisticsCardsState extends State<StatisticsCards>
           ],
         ),
 
-        // Optional: Personal Bests Section
         if (stats.personalBestWeight > 0) ...[
           SizedBox(height: 16.h),
           _buildPersonalBestsCard(stats),

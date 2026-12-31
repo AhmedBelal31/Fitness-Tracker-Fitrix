@@ -60,13 +60,6 @@ class PageTransitions {
 
         return SlideTransition(
           position: animation.drive(slideTween),
-          // child: FadeTransition(
-          //   opacity: animation.drive(fadeTween),
-          //   child: ScaleTransition(
-          //     scale: animation.drive(scaleTween),
-          //     child: child,
-          //   ),
-          // ),
           child: ScaleTransition(
             scale: animation.drive(scaleTween),
             child: child,

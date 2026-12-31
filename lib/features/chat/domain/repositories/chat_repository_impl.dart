@@ -158,7 +158,6 @@ class ChatRepositoryImpl implements ChatRepository {
           name: 'ChatRepository',
         );
         return Right(<ChatMessage>[]);
-        // return Left(ServerFailure('Invalid response format'));
       }
 
       final messages = (response.data as List)

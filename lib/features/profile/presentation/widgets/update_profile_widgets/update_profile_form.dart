@@ -10,7 +10,6 @@ import 'measurements_section.dart';
 import 'section_reorder_bottom_sheet.dart';
 import 'update_profile_form_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'dart:convert';
 import '../../../../../../core/theming/app_colors.dart';
 import '../../../../../../core/common_ui/widgets/custom_button.dart';
@@ -95,16 +94,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     await Future.delayed(const Duration(milliseconds: 400));
 
     // _tutorialCoachMark = ProfileTutorial.createTutorial(
-    //   context: context,
-    //   heightKey: _heightKey,
-    //   weightKey: _weightKey,
-    //   bodyFatKey: _bodyFatKey,
-    //   muscleMassKey: _muscleMassKey,
-    //   onFinish: () async {
-    //     final prefs = await SharedPreferences.getInstance();
     //     await prefs.setBool('has_seen_profile_tutorial', true);
-    //   },
-    // );
     // _tutorialCoachMark?.show(context: context);
   }
 

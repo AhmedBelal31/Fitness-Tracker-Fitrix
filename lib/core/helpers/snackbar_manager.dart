@@ -57,7 +57,6 @@ class SnackBarManager {
   }) {
     final now = DateTime.now();
 
-    // ✅ Prevent duplicate within 500ms
     if (_lastMessage == message &&
         _lastShownTime != null &&
         now.difference(_lastShownTime!) < const Duration(milliseconds: 500)) {
@@ -67,7 +66,6 @@ class SnackBarManager {
     _lastMessage = message;
     _lastShownTime = now;
 
-    // ✅ Clear previous snackbars
     ScaffoldMessenger.of(context).clearSnackBars();
 
     ScaffoldMessenger.of(context).showSnackBar(

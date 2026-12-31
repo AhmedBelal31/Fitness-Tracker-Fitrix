@@ -89,7 +89,6 @@ class SplashScreenBody extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // 🎯 Logo with adaptive styling
                       _buildLogo(context, isDark),
 
                       const SizedBox(height: 50),
@@ -99,7 +98,6 @@ class SplashScreenBody extends StatelessWidget {
 
                       const SizedBox(height: 70),
 
-                      // 🔄 Loading indicator
                       _buildLoadingIndicator(context, isDark),
 
                       const SizedBox(height: 50),
@@ -120,7 +118,6 @@ class SplashScreenBody extends StatelessWidget {
     );
   }
 
-  // 🎨 Build background gradient based on theme
   LinearGradient _buildBackgroundGradient(BuildContext context, bool isDark) {
     if (isDark) {
       return LinearGradient(
@@ -171,7 +168,6 @@ class SplashScreenBody extends StatelessWidget {
     }
   }
 
-  // 🎯 Build logo with adaptive styling
   Widget _buildLogo(BuildContext context, bool isDark) {
     return FadeTransition(
       opacity: _logoFadeAnimation,
@@ -307,7 +303,6 @@ class SplashScreenBody extends StatelessWidget {
     );
   }
 
-  // 🔄 Build loading indicator with adaptive styling
   Widget _buildLoadingIndicator(BuildContext context, bool isDark) {
     return FadeTransition(
       opacity: _textFadeAnimation,

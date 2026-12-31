@@ -13,84 +13,17 @@ import '../../../trainer/presentation/cubits/trainees_cubit.dart';
 import '../../../trainer/presentation/screens/trainer_clients_screen.dart';
 import '../cubits/host_cubit.dart';
 
-// class TrainerHostScreen extends StatefulWidget {
-//   const TrainerHostScreen({super.key});
 //
-//   @override
 //   State<TrainerHostScreen> createState() => _TrainerHostScreenState();
-// }
 //
 // class _TrainerHostScreenState extends State<TrainerHostScreen> {
 //   int _currentIndex = 0;
 //
-//   final List<Widget> _screens = [
-//     const TrainerHomeScreen(),
-//     const TrainerTraineesScreen(),
-//     UserProgressScreen(isVisible: () => _currentIndex == 2),
-//     const UserProfileScreen(),
-//   ];
 //
-//   @override
-//   Widget build(BuildContext context) {
-//     final s = S.of(context);
 //
-//     return Scaffold(
-//       body: IndexedStack(index: _currentIndex, children: _screens),
-//       bottomNavigationBar: Container(
-//         decoration: BoxDecoration(boxShadow: ColorsManager.cardShadow),
-//         child: BottomNavigationBar(
-//           currentIndex: _currentIndex,
-//           onTap: (index) {
-//             setState(() {
 //               _currentIndex = index;
-//             });
-//           },
-//           type: BottomNavigationBarType.fixed,
-//           backgroundColor: ColorsManager.cardBackground,
-//           selectedItemColor: ColorsManager.primaryGreen,
-//           unselectedItemColor: ColorsManager.lightText,
-//           selectedFontSize: 12,
-//           unselectedFontSize: 12,
-//           elevation: 8,
-//           items: [
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.home_outlined),
-//               activeIcon: const Icon(Icons.home),
-//               label: s.home,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.people_outline),
-//               activeIcon: const Icon(Icons.people),
-//               label: s.trainees,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.fitness_center_outlined),
-//               activeIcon: const Icon(Icons.fitness_center),
-//               label: s.workouts,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.person_outline),
-//               activeIcon: const Icon(Icons.person),
-//               label: s.profile,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
 
-// class TrainerHostScreen extends StatelessWidget {
-//   const TrainerHostScreen({super.key});
 //
-//   @override
-//   Widget build(BuildContext context) {
-//     return MultiBlocProvider(
-//       providers: [BlocProvider(create: (context) => di.get<HostCubit>())],
-//       child: const UserHostScreenBody(),
-//     );
-//   }
-// }
 // Update TrainerHostScreen to use similar structure
 class TrainerHostScreen extends StatelessWidget {
   const TrainerHostScreen({super.key});
@@ -126,7 +59,6 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
       const TrainerHomeScreen(), // Dashboard
       const TrainerClientsScreen(), // Manage clients
       UserWorkoutsScreen(),
-      // const TrainerWorkoutsScreen(), // NEW: Separate workouts screen with tabs
       UserProgressScreen(isVisible: () => _currentIndex == 3),
       const UserProfileScreen(),
     ];
@@ -141,7 +73,6 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      // body: IndexedStack(index: _currentIndex, children: _screens),
       body: _screens[_currentIndex],
       bottomNavigationBar: Container(
         color: Colors.transparent,

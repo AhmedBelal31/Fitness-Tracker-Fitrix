@@ -73,7 +73,6 @@ class ApiEndpoints {
       '/Progress/charts/exercise/$exerciseId';
   static const String recordsAchievements = '/Records/achievements';
 
-  // ✅ User Requests Endpoints (Complete)
   static const String sendUserRequest = '/UserRequest/send';
   static const String sentUserRequests = '/UserRequest/sent';
   static const String receivedUserRequests = '/UserRequest/received';

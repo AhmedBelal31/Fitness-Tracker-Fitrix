@@ -87,7 +87,6 @@ class _AllTraineesTabState extends State<AllTraineesTab> {
         ),
         Expanded(
           child: BlocConsumer<TrainerRequestsCubit, TrainerRequestsState>(
-            // ✅ ADD LISTENER FOR ERRORS
             listener: (context, state) {
               if (state is TrainerRequestsData && state.error != null) {
                 SnackBarManager.showError(context, state.error!);

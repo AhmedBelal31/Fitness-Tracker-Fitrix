@@ -164,7 +164,6 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
                             )
                           : null,
                     ),
-                    // 🎯 Icon rotation in separate AnimatedBuilder
                     child: AnimatedBuilder(
                       animation: _rotationController,
                       builder: (context, child) {
@@ -224,163 +223,57 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 }
 
 //
-// class PulsingFitnessIcon extends StatefulWidget {
-//   final double size;
-//   final double iconSize;
 //
-//   const PulsingFitnessIcon({super.key, this.size = 100, this.iconSize = 50});
 //
-//   @override
 //   State<PulsingFitnessIcon> createState() => _PulsingFitnessIconState();
-// }
 //
 // class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 //     with TickerProviderStateMixin {
-//   late AnimationController _rotationController;
-//   late AnimationController _pulseController;
-//   late Animation<double> _rotationAnimation;
-//   late Animation<double> _pulseAnimation;
 //
-//   @override
-//   void initState() {
-//     super.initState();
 //     _setupAnimations();
 //     _startAnimations();
-//   }
 //
-//   void _setupAnimations() {
 //     _rotationController = AnimationController(
-//       duration: const Duration(seconds: 3),
-//       vsync: this,
-//     );
 //
 //     _pulseController = AnimationController(
-//       duration: const Duration(seconds: 2),
-//       vsync: this,
-//     );
 //
 //     _rotationAnimation = Tween<double>(begin: 0.0, end: 2 * math.pi).animate(
-//       CurvedAnimation(parent: _rotationController, curve: Curves.linear),
-//     );
 //
 //     _pulseAnimation = Tween<double>(begin: 0.8, end: 1.2).animate(
-//       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-//     );
-//   }
 //
-//   void _startAnimations() {
 //     _rotationController.repeat();
 //     _pulseController.repeat(reverse: true);
-//   }
 //
-//   @override
-//   void dispose() {
 //     _rotationController.dispose();
 //     _pulseController.dispose();
-//     super.dispose();
-//   }
 //
-//   @override
-//   Widget build(BuildContext context) {
 //     // 🎨 Detect current theme
-//     final isDark = Theme.of(context).brightness == Brightness.dark;
 //
-//     return AnimatedBuilder(
-//       animation: Listenable.merge([_rotationController, _pulseController]),
-//       builder: (context, child) {
-//         return Stack(
-//           alignment: Alignment.center,
-//           children: [
 //             // 🌟 Outer glow ring (more prominent in dark mode)
-//             if (isDark)
-//               Container(
-//                 width: widget.size + 40,
-//                 height: widget.size + 40,
-//                 decoration: BoxDecoration(
-//                   shape: BoxShape.circle,
-//                   gradient: RadialGradient(
-//                     colors: [
 //                       ColorsManager.darkPrimaryGreen.withValues(alpha:
 //                         0.2 * _pulseAnimation.value,
-//                       ),
 //                       ColorsManager.darkSecondaryGreen.withValues(alpha:
 //                         0.1 * _pulseAnimation.value,
-//                       ),
 //                       Colors.transparent,
-//                     ],
-//                     stops: const [0.0, 0.6, 1.0],
-//                   ),
-//                 ),
-//               ),
 //
 //             // Main icon container with adaptive styling
 //             Transform.scale(
-//               scale: _pulseAnimation.value,
-//               child: Container(
-//                 width: widget.size,
-//                 height: widget.size,
-//                 decoration: BoxDecoration(
-//                   borderRadius: BorderRadius.circular(20),
 //                   // 🎨 Adaptive gradient
-//                   gradient: ColorsManager.getLogoGradient(context),
 //                   // 🎨 Adaptive shadow/glow effect
-//                   boxShadow: [
-//                     BoxShadow(
-//                       color: ColorsManager.getPrimaryGreen(context).withValues(alpha:
 //                         isDark
 //                             ? 0.4 * _pulseAnimation.value
 //                             : 0.3 * _pulseAnimation.value,
-//                       ),
-//                       blurRadius: isDark
 //                           ? 30 * _pulseAnimation.value
 //                           : 25 * _pulseAnimation.value,
-//                       spreadRadius: isDark
 //                           ? 4 * _pulseAnimation.value
 //                           : 3 * _pulseAnimation.value,
-//                       offset: isDark ? const Offset(0, 0) : const Offset(0, 8),
-//                     ),
 //                     // Additional light glow for dark mode
-//                     if (isDark)
-//                       BoxShadow(
-//                         color: ColorsManager.darkAccentGreen.withValues(alpha:
 //                           0.2 * _pulseAnimation.value,
-//                         ),
-//                         blurRadius: 15 * _pulseAnimation.value,
-//                         spreadRadius: 1 * _pulseAnimation.value,
-//                         offset: const Offset(0, 0),
-//                       ),
-//                   ],
-//                 ),
-//                 child: Container(
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(20),
 //                     // 🎨 Subtle border for dark mode
-//                     border: isDark
 //                         ? Border.all(
-//                             color: ColorsManager.darkAccentGreen.withValues(alpha:
 //                               0.3,
-//                             ),
-//                             width: 2,
-//                           )
 //                         : null,
-//                   ),
-//                   child: Transform.rotate(
-//                     angle: _rotationAnimation.value,
-//                     child: Icon(
 //                       Icons.fitness_center,
-//                       size: widget.iconSize,
 //                       // 🎨 Adaptive icon color
-//                       color: isDark
 //                           ? ColorsManager.darkScaffold
 //                           : ColorsManager.whiteText,
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           ],
-//         );
-//       },
-//     );
-//   }
-// }

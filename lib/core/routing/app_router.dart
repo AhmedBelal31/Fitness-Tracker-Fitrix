@@ -76,24 +76,11 @@ class AppRouter {
         screen = TrainerHomeScreen();
         break;
 
-      // ========== SECTION EXERCISES SCREEN ==========
-      // case Routes.sectionExercises:
-      //   final section = settings.arguments as SectionModel;
-      //   return MaterialPageRoute(
-      //     builder: (_) => BlocProvider(
-      //       create: (context) => di.get<ExercisesCubit>(),
-      //       child: SectionExercisesScreen(
-      //         sectionId: section.id,
-      //         sectionName: section.name,
-      //       ),
-      //     ),
-      //   );
       // In your routes configuration
       case Routes.sectionExercises:
         final args = settings.arguments;
 
         if (args is Map<String, dynamic>) {
-          // ✅ Coming from workout with context
           final section = args['section'];
           final workoutId = args['workoutId'] as String?;
           final workoutsCubit = args['workoutsCubit'] as WorkoutsCubit?;
@@ -101,9 +88,7 @@ class AppRouter {
           return MaterialPageRoute(
             builder: (_) => MultiBlocProvider(
               providers: [
-                // ✅ Always provide ExercisesCubit
                 BlocProvider(create: (_) => di.get<ExercisesCubit>()),
-                // ✅ Provide existing WorkoutsCubit if available
                 if (workoutsCubit != null)
                   BlocProvider.value(value: workoutsCubit),
               ],
@@ -115,7 +100,6 @@ class AppRouter {
             ),
           );
         } else {
-          // ✅ Coming from home screen (no workout context)
           final section = args as dynamic;
           return MaterialPageRoute(
             builder: (_) => BlocProvider(
@@ -128,14 +112,12 @@ class AppRouter {
           );
         }
 
-      // ========== EXERCISE DETAILS SCREEN ==========
       case Routes.exerciseDetails:
         final exercise = settings.arguments as ExerciseModel;
         return MaterialPageRoute(
           builder: (_) => ExerciseDetailsScreen(exercise: exercise),
         );
 
-      // ========== CUSTOM EXERCISES SCREEN ==========
       case Routes.customExercises:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
@@ -152,7 +134,6 @@ class AppRouter {
           ),
         );
 
-      // ========== CREATE CUSTOM EXERCISE SCREEN ==========
       case Routes.createCustomExercise:
         final sectionId = settings.arguments as String;
         return MaterialPageRoute(

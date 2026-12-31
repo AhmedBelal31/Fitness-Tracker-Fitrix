@@ -63,7 +63,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ✅ Label with required indicator
         SizedBox(
           height: 44,
           child: Align(

@@ -1,44 +1,8 @@
-// class UserRequest {
-//   final String id;
-//   final String trainerId;
-//   final String trainerName;
-//   final String? trainerImage;
-//   final String traineeId;
-//   final String traineeName;
-//   final int status; // 1 = Pending, 2 = Accepted, 3 = Rejected
-//   final String? message;
-//   final DateTime createdAt;
-//   final DateTime? respondedAt;
 //
-//   UserRequest({
-//     required this.id,
-//     required this.trainerId,
-//     required this.trainerName,
-//     this.trainerImage,
-//     required this.traineeId,
-//     required this.traineeName,
-//     required this.status,
-//     this.message,
-//     required this.createdAt,
-//     this.respondedAt,
-//   });
 //
 //   factory UserRequest.fromJson(Map<String, dynamic> json) {
-//     return UserRequest(
-//       id: json['requestId'] ?? '',
-//       trainerId: json['trainerId'] ?? '',
-//       trainerName: json['trainerFullName'] ?? 'Unknown Trainer',
-//       trainerImage: json['trainerImage'],
-//       traineeId: json['traineeId'] ?? '',
-//       traineeName: json['traineeFullName'] ?? 'Unknown User',
-//       status: json['status'] ?? 0,
-//       message: json['message'],
-//       createdAt: DateTime.parse(json['createdAtUtc']),
-//       respondedAt: json['respondedAtUtc'] != null
 //           ? DateTime.parse(json['respondedAtUtc'])
 //           : null,
-//     );
-//   }
 //
 //   // Helper getter for display
 //   String? get image => trainerImage;
@@ -46,7 +10,6 @@
 //   bool get isPending => status == 1;
 //   bool get isAccepted => status == 2;
 //   bool get isRejected => status == 3;
-// }
 class UserRequestResponse {
   final int totalCount;
   final int pendingCount;

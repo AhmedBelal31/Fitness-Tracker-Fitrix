@@ -4,7 +4,6 @@ import 'cubit/theme_cubit.dart';
 import 'dark_theme_variant.dart';
 
 class ColorsManager {
-  // 🎨 LIGHT MODE COLORS
   static const Color primaryGreen = Color(0xFF48BB78);
   static const Color secondaryGreen = Color(0xFF38A169);
   static const Color lightGreen = Color(0xFF68D391);
@@ -25,9 +24,6 @@ class ColorsManager {
   static const Color lightInputBackground = Color(0xFFF7FAFC);
   static const Color lightBorder = Color(0xFFE2E8F0);
 
-  // 🌙 DARK MODE COLOR VARIANTS
-
-  // ===== Classic Dark (Default - Neon Green) =====
   static const Color classicDarkScaffold = Color(0xFF0A0E14);
   static const Color classicDarkSurface = Color(0xFF151B26);
   static const Color classicDarkSurfaceElevated = Color(0xFF1E2530);
@@ -35,7 +31,6 @@ class ColorsManager {
   static const Color classicDarkSecondaryGreen = Color(0xFF4ADE80);
   static const Color classicDarkAccentGreen = Color(0xFF7FFFA8);
 
-  // ===== Midnight Blue Dark =====
   static const Color midnightDarkScaffold = Color(0xFF0D1117);
   static const Color midnightDarkSurface = Color(0xFF161B22);
   static const Color midnightDarkSurfaceElevated = Color(0xFF21262D);
@@ -43,7 +38,6 @@ class ColorsManager {
   static const Color midnightDarkSecondary = Color(0xFF4A5FDC);
   static const Color midnightDarkAccent = Color(0xFF8BA3FF);
 
-  // ===== AMOLED Black =====
   static const Color amoledDarkScaffold = Color(0xFF000000);
   static const Color amoledDarkSurface = Color(0xFF0A0A0A);
   static const Color amoledDarkSurfaceElevated = Color(0xFF151515);
@@ -51,7 +45,6 @@ class ColorsManager {
   static const Color amoledDarkSecondary = Color(0xFF64B5F6);
   static const Color amoledDarkAccent = Color(0xFFBBDEFB);
 
-  // ===== Sunset Dark =====
   static const Color sunsetDarkScaffold = Color(0xFF1A0A14);
   static const Color sunsetDarkSurface = Color(0xFF2A1426);
   static const Color sunsetDarkSurfaceElevated = Color(0xFF3A1E36);
@@ -59,7 +52,6 @@ class ColorsManager {
   static const Color sunsetDarkSecondary = Color(0xFFB946FF);
   static const Color sunsetDarkAccent = Color(0xFFFF9A9A);
 
-  // ===== Forest Night Dark =====
   static const Color forestDarkScaffold = Color(0xFF0A1410);
   static const Color forestDarkSurface = Color(0xFF0F1E1A);
   static const Color forestDarkSurfaceElevated = Color(0xFF152824);
@@ -74,15 +66,12 @@ class ColorsManager {
   static const Color darkInputBackground = Color(0xFF1A1F26);
   static const Color darkBorder = Color(0xFF2D3748);
 
-  // 🔄 BACKWARD COMPATIBILITY ALIASES
   static const Color darkScaffold = classicDarkScaffold;
   static const Color darkSurface = classicDarkSurface;
   static const Color darkSurfaceElevated = classicDarkSurfaceElevated;
   static const Color darkPrimaryGreen = classicDarkPrimaryGreen;
   static const Color darkSecondaryGreen = classicDarkSecondaryGreen;
   static const Color darkAccentGreen = classicDarkAccentGreen;
-
-  // 🎯 ADAPTIVE GETTERS WITH VARIANT SUPPORT
 
   static Color getScaffoldBackground(
     BuildContext context, {
@@ -250,8 +239,6 @@ class ColorsManager {
     return isDark ? Colors.white.withValues(alpha: 0.6) : grey500;
   }
 
-  // 🎨 ADAPTIVE GRADIENTS WITH VARIANTS
-
   static LinearGradient getBackgroundGradient(
     BuildContext context, {
     DarkThemeVariant? variant,
@@ -405,8 +392,6 @@ class ColorsManager {
     }
   }
 
-  // 🎨 ADAPTIVE SHADOWS
-
   static List<BoxShadow> getLogoShadow(
     BuildContext context, {
     DarkThemeVariant? variant,
@@ -477,8 +462,6 @@ class ColorsManager {
     }
   }
 
-  // 🎨 STATIC GRADIENTS (Backward Compatibility)
-
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [primaryGreen, secondaryGreen],
     begin: Alignment.topLeft,
@@ -547,15 +530,11 @@ class ColorsManager {
     ),
   ];
 
-  // 🎨 TEXT COLORS
-
   static const Color primaryText = Color(0xFF2D3748);
   static const Color secondaryText = Color(0xFF4A5568);
   static const Color lightText = Color(0xFF718096);
   static const Color placeholderText = Color(0xFF9CA3AF);
   static const Color whiteText = Colors.white;
-
-  // 🎨 BACKGROUND COLORS
 
   static const Color scaffoldBackground = Colors.white;
   static const Color cardBackground = Colors.white;
@@ -563,20 +542,14 @@ class ColorsManager {
   static const Color inputBackground = Color(0xFFF7FAFC);
   static const Color overlayBackground = Color(0x80000000);
 
-  // 🎨 BORDER COLORS
-
   static const Color primaryBorder = primaryGreen;
   static const Color inputBorder = Color(0xFFCBD5E0);
   static const Color focusedBorder = primaryGreen;
-
-  // 🎨 STATUS COLORS
 
   static const Color success = Color(0xFF48BB78);
   static const Color warning = Colors.orange;
   static const Color error = Color(0xFFE53E3E);
   static const Color info = Color(0xFF4299E1);
-
-  // 🎨 STANDARD COLORS
 
   static const Color white = Colors.white;
   static const Color black = Colors.black;
@@ -585,8 +558,6 @@ class ColorsManager {
   static const Color blue = Color(0xFF4299E1);
   static const Color yellow = Color(0xFFFBD38D);
   static const Color orange = Color(0xFFED8936);
-
-  // 🎨 GREY SCALE
 
   static const Color grey50 = Color(0xFFF9FAFB);
   static const Color grey100 = Color(0xFFF3F4F6);
@@ -598,8 +569,6 @@ class ColorsManager {
   static const Color grey700 = Color(0xFF374151);
   static const Color grey800 = Color(0xFF1F2937);
   static const Color grey900 = Color(0xFF111827);
-
-  // 🎨 LEGACY COLORS (Backward Compatibility)
 
   static const Color lightGray = grey100;
   static const Color grey = grey400;
@@ -613,8 +582,6 @@ class ColorsManager {
   static const Color lightGreen2 = lightGreen;
   static const Color darkGreen2 = darkGreen;
 
-  // 🎨 FITNESS-SPECIFIC COLORS
-
   static const Color caloriesBurned = Color(0xFFFF6B6B);
   static const Color stepsColor = Color(0xFF4ECDC4);
   static const Color waterIntake = Color(0xFF45B7D1);
@@ -624,21 +591,15 @@ class ColorsManager {
   static const Color carbsColor = Color(0xFFE17055);
   static const Color fatsColor = Color(0xFFF39C12);
 
-  // 🎨 PROGRESS COLORS
-
   static const Color progressLow = Color(0xFFFF7675);
   static const Color progressMedium = Color(0xFFFFDA79);
   static const Color progressHigh = Color(0xFF00B894);
   static const Color progressComplete = primaryGreen;
 
-  // 🎨 DIFFICULTY LEVELS
-
   static const Color beginnerLevel = Color(0xFF74B9FF);
   static const Color intermediateLevel = Color(0xFFFFDA79);
   static const Color advancedLevel = Color(0xFFFF7675);
   static const Color expertLevel = Color(0xFF6C5CE7);
-
-  // 🎨 ENHANCED FITNESS CARD COLORS
 
   static const Color muscleMassOrange = Color(0xFFFF8C42);
   static const Color muscleMassDark = Color(0xFFE67E30);
@@ -647,8 +608,6 @@ class ColorsManager {
 
   static const Color buttonDisabledBackground = Color(0xFF444444);
   static const Color darkCardBackground = classicDarkSurface;
-
-  // 🎨 CARD STYLE GRADIENTS
 
   static const LinearGradient weightCardGradient = LinearGradient(
     colors: [primaryGreen, Color(0xFF2F9B63)],
@@ -667,8 +626,6 @@ class ColorsManager {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
-
-  // 🎯 HELPER METHODS
 
   static Color withOpacity(Color color, double opacity) {
     return color.withValues(alpha: opacity);

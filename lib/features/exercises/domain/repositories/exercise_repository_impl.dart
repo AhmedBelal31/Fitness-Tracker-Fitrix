@@ -14,7 +14,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
 
   ExerciseRepositoryImpl(this._apiService);
 
-  // ========== GET SECTIONS ==========
   @override
   Future<Either<Failure, List<SectionModel>>> getSections() async {
     try {
@@ -38,7 +37,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== GET EXERCISES BY SECTION (FIXED) ==========
   @override
   Future<Either<Failure, List<ExerciseModel>>> getExercisesBySection({
     required String sectionId,
@@ -98,38 +96,15 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== GET EXERCISE BY ID ==========
   // @override
-  // Future<Either<Failure, ExerciseModel>> getExerciseById(
   //   String exerciseId,
   // ) async {
-  //   try {
-  //     final response = await _apiService.get(
   //       ApiEndpoints.getExerciseById,
-  //       queryParameters: {'exerciseId': exerciseId},
-  //     );
   //
-  //     if (response.statusCode == 200) {
-  //       return Right(
   //         ExerciseModel.fromJson(response.data as Map<String, dynamic>),
-  //       );
-  //     } else if (response.statusCode == 401) {
-  //       return Left(ServerFailure('Unauthorized. Please login again.'));
-  //     } else {
-  //       return Left(
-  //         ServerFailure(
-  //           'Failed to load exercise details: ${response.statusMessage}',
-  //         ),
-  //       );
-  //     }
   //   } on DioException catch (e) {
-  //     return Left(ServerFailure(_handleDioError(e)));
   //   } catch (e) {
-  //     return Left(ServerFailure('Unexpected error: ${e.toString()}'));
-  //   }
-  // }
 
-  // ========== GET CUSTOM EXERCISES ==========
   @override
   Future<Either<Failure, List<ExerciseModel>>> getCustomExercises({
     String? difficulty,
@@ -167,7 +142,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== CREATE CUSTOM EXERCISE ==========
   @override
   Future<Either<Failure, ExerciseModel>> createCustomExercise(
     CreateCustomExerciseRequest request,
@@ -218,7 +192,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== UPDATE CUSTOM EXERCISE ==========
   @override
   Future<Either<Failure, bool>> updateCustomExercise(
     String exerciseId,
@@ -310,7 +283,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== CREATE SECTION GROUP ==========
   @override
   Future<Either<Failure, SectionGroupModel>> createSectionGroup({
     required String sectionId,
@@ -353,7 +325,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== GET ALL SECTION GROUPS ==========
   @override
   Future<Either<Failure, List<SectionGroupModel>>> getAllSectionGroups(
     String sectionId,
@@ -389,7 +360,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== ADD EXERCISE TO SECTION GROUP ==========
   @override
   Future<Either<Failure, SectionGroupModel>> addExerciseToSectionGroup({
     required String groupId,
@@ -458,7 +428,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // ========== ERROR HANDLER ==========
   String _handleDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:

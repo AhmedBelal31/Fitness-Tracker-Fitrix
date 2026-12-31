@@ -16,7 +16,6 @@ class Assets {
   static const appName = "$_baseImage/app_name.svg";
   static const achieversLogo = "achievers-logo icon.png";
   static const splashScreenGIF = "$_baseImage/achievers-splash-screen.gif";
-  // static const loadingAnimation = "$_baseImage/loading_animation.gif";
   static const loadingAnimation = "$_baseImage/loadingAnimation.webp";
   static const crownIcon = "$_baseImage/avatars/crown1.png";
   // Buttons & Icons
@@ -40,13 +39,6 @@ class Assets {
   static const homeHeaderBackground = "$_baseImage/home_header.svg";
   static const homeSportChallenge = "$_baseImage/sport_challenge.png";
   static const yourChallengesArrow = "$_baseImage/your_challenges_arrow.svg";
-  // static const homeUser = "$_baseImage/home_user.png";
-  // static const homeViewAll = "$_baseImage/home_view_all.jpg";
-  // static const homeMale = "$_baseImage/male.png";
-  // static const homeFemale = "$_baseImage/female.png";
-  // static const drinkWaterChallenge = "$_baseImage/drink_water.svg";
-  // static const joinTeamChallenge = "$_baseImage/join_team.svg";
-  // static const joinChallenge = "$_baseImage/join_challenge.svg";
 
   // Interests / Categories
   static const questionsWork = "$_baseImage/questions_work.png";

@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../../../generated/l10n.dart';
 
-// ========== ANIMATED EXERCISE CARD ==========
 class AnimatedExerciseCard extends StatefulWidget {
   final Widget child;
   final int index;
@@ -65,7 +64,6 @@ class _AnimatedExerciseCardState extends State<AnimatedExerciseCard>
   }
 }
 
-// ========== STAT CARD ==========
 class WorkoutStatCard extends StatelessWidget {
   final IconData icon;
   final String value;
@@ -148,7 +146,6 @@ class WorkoutStatCard extends StatelessWidget {
   }
 }
 
-// ========== SET ROW ==========
 class SetRow extends StatefulWidget {
   final int setNumber;
   final int reps;

@@ -18,7 +18,6 @@ abstract class TrainerRequestsRepository {
 
   Future<Either<Failure, void>> rejectRequest(String requestId);
 
-  // ✅ ADD THIS
   Future<Either<Failure, void>> sendRequest(
     String traineeId, {
     String? message,

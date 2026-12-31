@@ -458,13 +458,11 @@ class _ConversationsScreenBodyState extends State<ConversationsScreenBody>
 
     return RefreshIndicator(
       onRefresh: () async {
-        // ✅ Use getAllTrainers from UserRequestsCubit
         await context.read<UserRequestsCubit>().getAllTrainers(pageSize: 50);
       },
       color: ColorsManager.getPrimaryGreen(context),
       child: BlocBuilder<UserRequestsCubit, UserRequestsState>(
         builder: (context, state) {
-          // ✅ Check if state is UserRequestsData
           if (state is UserRequestsData) {
             // Show loading if trainers are being loaded
             if (state.isTrainersLoading &&

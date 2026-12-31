@@ -28,42 +28,11 @@ class MeasurementHistoryScreen extends StatelessWidget {
 }
 
 // class _MeasurementHistoryView extends StatelessWidget {
-//   const _MeasurementHistoryView();
 //
-//   @override
-//   Widget build(BuildContext context) {
-//     final s = S.of(context);
 //
-//     return Scaffold(
-//       backgroundColor: ColorsManager.scaffoldBackground,
-//       appBar: AppBar(
-//         title: Text(s.measurement_history, style: TextStyles.headline3),
-//         backgroundColor: ColorsManager.scaffoldBackground,
-//         elevation: 0,
-//       ),
-//       body: BlocBuilder<ProgressCubit, ProgressState>(
-//         builder: (context, state) {
-//           if (state is ChartLoading) {
-//             return const Center(
-//               child: CircularProgressIndicator(
-//                 color: ColorsManager.primaryGreen,
-//               ),
-//             );
-//           }
 //
-//           if (state is ChartError) {
-//             return _buildErrorState(context, state.message, s);
-//           }
 //
-//           if (state is ChartLoaded) {
-//             return _buildChartView(context, state, s);
-//           }
 //
-//           return const SizedBox.shrink();
-//         },
-//       ),
-//     );
-//   }
 class _MeasurementHistoryView extends StatelessWidget {
   const _MeasurementHistoryView();
 
@@ -187,8 +156,6 @@ Widget _buildChartView(BuildContext context, ChartLoaded state, S s) {
                       child: Text(
                         _getMetricTitle(state.selectedMetric, s),
                         maxLines: 1,
-                        // minFontSize: 14,
-                        // maxFontSize: 18,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,

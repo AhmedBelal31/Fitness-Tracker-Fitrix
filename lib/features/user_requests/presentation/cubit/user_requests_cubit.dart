@@ -17,7 +17,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     return UserRequestsData();
   }
 
-  // ✅ Fetch received requests
   Future<void> getReceivedRequests({
     int pageSize = 10,
     int pageNumber = 1,
@@ -50,7 +49,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     );
   }
 
-  // ✅ Accept request
   Future<void> acceptRequest(String requestId) async {
     final result = await _repository.acceptRequest(requestId);
     result.fold(
@@ -64,7 +62,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     );
   }
 
-  // ✅ Reject request
   Future<void> rejectRequest(String requestId) async {
     final result = await _repository.rejectRequest(requestId);
     result.fold(
@@ -78,7 +75,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     );
   }
 
-  // ✅ Send request
   Future<void> sendRequest(String trainerId, {String? message}) async {
     final result = await _repository.sendRequest(trainerId, message: message);
 
@@ -93,7 +89,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     );
   }
 
-  // ✅ Get all trainers with search (debounced)
   void searchTrainers(
     String searchTerm, {
     int pageSize = 20,
@@ -109,7 +104,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     });
   }
 
-  // ✅ Fetch trainers (called after debounce)
   Future<void> _fetchTrainers({
     String searchTerm = '',
     int pageSize = 20,
@@ -144,7 +138,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
     );
   }
 
-  // ✅ Get trainers without debounce (initial load)
   Future<void> getAllTrainers({int pageSize = 20, int pageNumber = 1}) async {
     await _fetchTrainers(
       searchTerm: '',

@@ -101,7 +101,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                 ),
                 child: Column(
                   children: [
-                    // ✅ Animated Icon with glow
                     Container(
                       padding: EdgeInsets.all(12.w),
                       decoration: BoxDecoration(
@@ -123,7 +122,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                     ),
                     SizedBox(height: 12.h),
 
-                    // ✅ Value with pulse effect
                     Text(
                       widget.value,
                       style: TextStyles.headline2.copyWith(

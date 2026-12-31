@@ -20,7 +20,6 @@ class AuthCheckCubit extends Cubit<AuthCheckState> {
     emit(AuthCheckLoading());
 
     try {
-      // 👇 CHECK SESSION FLAG FIRST
       final isSessionRemembered = await _tokenManager.isSessionRemembered();
 
       if (!isSessionRemembered) {

@@ -78,15 +78,12 @@ class _LoginScreenBodyState extends State<LoginScreenBody>
 
   @override
   Widget build(BuildContext context) {
-    // 🎨 Detect theme
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      // 🎨 Adaptive background color
       backgroundColor: ColorsManager.getScaffoldBackground(context),
       body: Container(
         decoration: BoxDecoration(
-          // 🎨 Adaptive gradient background
           gradient: ColorsManager.getBackgroundGradient(context),
         ),
         child: SafeArea(

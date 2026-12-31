@@ -48,7 +48,6 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen>
       vsync: this,
     );
 
-    // ✅ Add header animation controller
     _headerController = AnimationController(
       duration: const Duration(seconds: 4),
       vsync: this,
@@ -219,7 +218,6 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen>
       children: [
         CustomScrollView(
           slivers: [
-            // ✅ Use the new header with animation
             SliverPersistentHeader(
               pinned: true,
               delegate: WorkoutHeaderSection(
@@ -362,7 +360,6 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen>
   }
 }
 
-// ✨ Custom Paint for Animated Progress Indicator
 class AnimatedProgressPainter extends CustomPainter {
   final double progress;
   final Color color;

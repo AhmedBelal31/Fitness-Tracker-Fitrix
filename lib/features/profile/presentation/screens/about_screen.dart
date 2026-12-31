@@ -93,10 +93,6 @@ class _AboutScreenState extends State<AboutScreen>
             ),
             SizedBox(height: 24.h),
             // _AnimatedItem(
-            //   controller: _controller,
-            //   index: 4,
-            //   child: _buildSocialLinks(s, isDark),
-            // ),
             SizedBox(height: 24.h),
             _AnimatedItem(
               controller: _controller,
@@ -334,7 +330,6 @@ class _AboutScreenState extends State<AboutScreen>
       debugPrint('Error: $e');
     }
   }
-
 }
 
 class _AnimatedItem extends StatelessWidget {

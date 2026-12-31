@@ -27,10 +27,8 @@ class WorkoutHeaderSection extends SliverPersistentHeaderDelegate {
       children: [
         // Background - Simple when collapsed
         if (isCollapsed)
-          // ✅ Flat background when collapsed
           Container(color: ColorsManager.getSecondaryGreen(context))
         else
-          // ✅ Animated background when expanded
           AnimatedBuilder(
             animation: animation,
             builder: (context, child) {

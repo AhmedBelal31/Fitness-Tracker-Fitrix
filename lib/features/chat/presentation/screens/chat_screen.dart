@@ -121,7 +121,6 @@ class _ChatScreenBodyState extends State<ChatScreenBody> {
       await SignalRService.instance.connect();
 
       if (SignalRService.instance.isConnected) {
-        // CRITICAL: Set up the listener BEFORE joining
         SignalRService.instance.onReceiveMessage((messageData) {
           final message = ChatMessage.fromJson(messageData);
 

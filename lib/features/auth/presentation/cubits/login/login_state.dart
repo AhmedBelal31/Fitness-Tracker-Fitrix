@@ -30,7 +30,6 @@ class LoginState extends Equatable {
   bool get shouldNavigateToHome =>
       hasProfile && !needsProfileCompletion && isLoginSuccessful;
 
-  // 👇 Navigate to complete profile if needed
   bool get shouldNavigateToCompleteProfile =>
       needsProfileCompletion && isLoginSuccessful;
 

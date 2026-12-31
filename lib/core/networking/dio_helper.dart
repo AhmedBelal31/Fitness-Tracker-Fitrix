@@ -40,7 +40,6 @@ class ApiService {
     ]);
   }
 
-  // ========== GET REQUEST ==========
   Future<Response> get(
     String endpoint, {
     Map<String, dynamic>? queryParameters,
@@ -59,7 +58,6 @@ class ApiService {
     );
   }
 
-  // ========== POST REQUEST (JSON) ==========
   Future<Response> postRequest(
     String endpoint, {
     dynamic data,
@@ -80,7 +78,6 @@ class ApiService {
     );
   }
 
-  // ========== POST REQUEST (FormData) ==========
   Future<Response> postRequestWithFormData(
     String endpoint,
     FormData formData, {
@@ -121,7 +118,6 @@ class ApiService {
     );
   }
 
-  // ========== PUT REQUEST (JSON) ==========
   Future<Response> putRequest(
     String endpoint, {
     dynamic data,
@@ -142,7 +138,6 @@ class ApiService {
     );
   }
 
-  // ========== PUT REQUEST (FormData) ==========
   Future<Response> putRequestWithFormData(
     String endpoint,
     FormData formData, {
@@ -161,7 +156,6 @@ class ApiService {
     );
   }
 
-  // ========== PATCH REQUEST (JSON) ==========
   Future<Response> patchRequest(
     String endpoint, {
     dynamic data,
@@ -182,7 +176,6 @@ class ApiService {
     );
   }
 
-  // ========== PATCH REQUEST (URL Encoded) ==========
   Future<Response> patchRequestWithUrlEncoded(
     String endpoint, {
     dynamic data,
@@ -195,7 +188,6 @@ class ApiService {
       data: data,
       queryParameters: queryParameters,
       options: Options(
-        // ✅ Use application/x-www-form-urlencoded
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           ...?headers,
@@ -225,7 +217,6 @@ class ApiService {
     );
   }
 
-  // ========== DELETE REQUEST ==========
   Future<Response> deleteRequest(
     String endpoint, {
     dynamic data,
@@ -246,7 +237,6 @@ class ApiService {
     );
   }
 
-  // ========== DOWNLOAD FILE ==========
   Future<Response> downloadFile(
     String endpoint,
     String savePath, {
@@ -263,7 +253,6 @@ class ApiService {
     );
   }
 
-  // ========== UPLOAD FILE ==========
   Future<Response> uploadFile(
     String endpoint,
     String filePath, {

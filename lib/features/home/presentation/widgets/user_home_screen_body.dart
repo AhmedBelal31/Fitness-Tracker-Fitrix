@@ -71,15 +71,6 @@ class _UserHomeScreenBodyState extends State<UserHomeScreenBody>
                 ),
               ),
 
-              // SliverToBoxAdapter(
-              //   child: Padding(
-              //     padding: EdgeInsets.symmetric(
-              //       horizontal: 20.w,
-              //       vertical: 24.h,
-              //     ),
-              //     child: _buildMotivationalBanner(),
-              //   ),
-              // ),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 20.h),
@@ -103,15 +94,6 @@ class _UserHomeScreenBodyState extends State<UserHomeScreenBody>
           ),
         ),
       ),
-      // floatingActionButton: BlocProvider(
-      //   create: (_) => di.get<ChatCubit>()..getUnreadCount(),
-      //   child: BlocBuilder<ChatCubit, ChatState>(
-      //     builder: (context, state) {
-      //       final unreadCount = state is UnreadCountLoaded ? state.count : null;
-      //       return AnimatedChatFAB(unreadCount: unreadCount);
-      //     },
-      //   ),
-      // ),
     );
   }
 }

@@ -10,7 +10,6 @@ import '../../data/models/workout_session_res.dart';
 import 'trainer_repository.dart';
 
 // Move from: lib/features/trainer/domain/repositories/trainer_repository_impl.dart
-// To: lib/features/trainer/data/repositories/trainer_repository_impl.dart
 
 class TrainerRepositoryImpl implements TrainerRepository {
   final ApiService _apiService;

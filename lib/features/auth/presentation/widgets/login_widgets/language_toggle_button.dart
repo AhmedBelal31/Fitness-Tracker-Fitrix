@@ -21,7 +21,6 @@ class LanguageToggleButton extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
-              // 🎨 Adaptive background
               color: isDark
                   ? ColorsManager.darkSurface.withValues(alpha: 0.8)
                   : ColorsManager.lightBackground,

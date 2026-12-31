@@ -9,7 +9,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
 
   WorkoutsCubit({required this.repository}) : super(WorkoutsInitial());
 
-  // ✅ Module 1: Session Creation
   Future<void> createWorkoutSession({
     required DateTime date,
     String? notes,
@@ -26,7 +25,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     });
   }
 
-  // ✅ Module 2: Session Loading
   Future<void> loadWorkoutHistory({
     int pageSize = 20,
     int pageNumber = 1,
@@ -59,7 +57,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     });
   }
 
-  // ✅ Module 3: Exercise Management
   Future<void> addExerciseToWorkout({
     required String sessionId,
     String? exerciseId,
@@ -87,7 +84,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     });
   }
 
-  // ✅ Module 4: Session Control
   Future<void> startWorkoutSession(String sessionId) async {
     final result = await repository.startWorkoutSession(sessionId);
 
@@ -129,7 +125,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     );
   }
 
-  // ✅ Module 5: Set Management
   Future<void> addSetToExercise({
     required String sessionId,
     required String exerciseId,

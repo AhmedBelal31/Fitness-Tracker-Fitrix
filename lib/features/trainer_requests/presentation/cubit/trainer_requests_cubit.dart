@@ -2,76 +2,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'trainer_requests_state.dart';
 import '../../domain/repository/trainer_requests_repository.dart';
 
-// class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
-//   final TrainerRequestsRepository _repository;
 //
-//   TrainerRequestsCubit(this._repository) : super(TrainerRequestsInitial());
 //
-//   Future<void> getSentRequests({int pageSize = 10, int pageNumber = 1}) async {
-//     if (state is TrainerRequestsData) {
-//       emit((state as TrainerRequestsData).copyWith(isLoading: true));
-//     } else {
-//       emit(TrainerRequestsData(isLoading: true));
-//     }
 //
-//     final result = await _repository.getSentRequests(
-//       pageSize: pageSize,
-//       pageNumber: pageNumber,
-//     );
 //
 //     result.fold(
 //       (failure) {
-//         if (state is TrainerRequestsData) {
-//           emit(
 //             (state as TrainerRequestsData).copyWith(
-//               isLoading: false,
-//               error: failure.errorMessage,
-//             ),
-//           );
-//         } else {
-//           emit(
-//             TrainerRequestsData(isLoading: false, error: failure.errorMessage),
-//           );
-//         }
-//       },
 //       (requests) {
-//         if (state is TrainerRequestsData) {
-//           emit(
 //             (state as TrainerRequestsData).copyWith(
-//               requests: requests,
-//               isLoading: false,
-//               error: null,
-//             ),
-//           );
-//         } else {
-//           emit(TrainerRequestsData(requests: requests, isLoading: false));
-//         }
-//       },
-//     );
-//   }
 //
-//   Future<void> acceptRequest(String requestId) async {
-//     final result = await _repository.acceptRequest(requestId);
 //     result.fold((failure) {
-//       if (state is TrainerRequestsData) {
-//         emit(
 //           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//         );
-//       }
 //     }, (_) => getSentRequests());
-//   }
 //
-//   Future<void> rejectRequest(String requestId) async {
-//     final result = await _repository.rejectRequest(requestId);
 //     result.fold((failure) {
-//       if (state is TrainerRequestsData) {
-//         emit(
 //           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//         );
-//       }
 //     }, (_) => getSentRequests());
-//   }
-// }
 import 'dart:async';
 
 class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
@@ -117,7 +64,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  // ✅ Accept trainee request
   Future<void> acceptRequest(String requestId) async {
     final result = await _repository.acceptRequest(requestId);
     result.fold(
@@ -131,7 +77,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  // ✅ Reject trainee request
   Future<void> rejectRequest(String requestId) async {
     final result = await _repository.rejectRequest(requestId);
     result.fold(
@@ -144,7 +89,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  // ✅ Get all trainees with search (debounced)
   void searchTrainees(
     String searchTerm, {
     int pageSize = 20,
@@ -160,7 +104,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     });
   }
 
-  // ✅ Fetch trainees
   Future<void> _fetchTrainees({
     String searchTerm = '',
     int pageSize = 20,
@@ -195,7 +138,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  // ✅ Get trainees without debounce (initial load)
   Future<void> getAllTrainees({int pageSize = 20, int pageNumber = 1}) async {
     await _fetchTrainees(
       searchTerm: '',
@@ -206,7 +148,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
 
   // Add to TrainerRequestsCubit
 
-  // ✅ Send invitation request to trainee
   Future<void> sendRequest(String traineeId, {String? message}) async {
     final result = await _repository.sendRequest(traineeId, message: message);
 

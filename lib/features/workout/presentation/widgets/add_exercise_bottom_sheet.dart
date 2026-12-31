@@ -235,7 +235,6 @@ class AddExerciseBottomSheet extends StatelessWidget {
     );
   }
 
-  // ✅ Get localized section name
   String _getLocalizedSectionName(S s, String sectionName) {
     switch (sectionName.toLowerCase()) {
       case 'chest':

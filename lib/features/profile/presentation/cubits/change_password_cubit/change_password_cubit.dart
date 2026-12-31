@@ -15,14 +15,12 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
   }) async {
     emit(ChangePasswordLoading());
 
-    // ✅ Create request model
     final request = ChangePasswordRequest(
       currentPassword: currentPassword,
       newPassword: newPassword,
       confirmPassword: confirmPassword,
     );
 
-    // ✅ Pass model to repository
     final result = await _profileRepository.changePassword(request);
 
     result.fold(
