@@ -1,10 +1,10 @@
+import '../widgets/chat/chat_message_bubble.dart';
 // lib/features/chat/presentation/screens/chat_screen.dart
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import '../../../../core/di/get_it.dart';
 import '../../../../core/networking/token_manager.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -422,7 +422,7 @@ class _ChatScreenBodyState extends State<ChatScreenBody> {
                     return Column(
                       children: [
                         if (showDate) _buildDateDivider(message.sentAt),
-                        _MessageBubble(message: message, isMine: isMine),
+                        ChatMessageBubble(message: message, isMine: isMine),
                       ],
                     );
                   },
@@ -499,137 +499,10 @@ class _ChatScreenBodyState extends State<ChatScreenBody> {
     );
   }
 
-  Widget _buildDateDivider(DateTime date) {
-    final now = DateTime.now();
-    final isToday = _isSameDay(date, now);
-    final isYesterday = _isSameDay(date, now.subtract(const Duration(days: 1)));
+  Widget _buildDateDivider(DateTime date) => ChatDateDivider(date: date);
 
-    String label;
-    if (isToday) {
-      label = S.of(context).today;
-    } else if (isYesterday) {
-      label = S.of(context).yesterday;
-    } else {
-      label = DateFormat('MMM d, yyyy').format(date);
-    }
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Divider(
-              color: ColorsManager.getSecondaryText(
-                context,
-              ).withValues(alpha: 0.3),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: ColorsManager.getSecondaryText(context),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Divider(
-              color: ColorsManager.getSecondaryText(
-                context,
-              ).withValues(alpha: 0.3),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
-  }
-}
-
-class _MessageBubble extends StatelessWidget {
-  final ChatMessage message;
-  final bool isMine;
-
-  const _MessageBubble({required this.message, required this.isMine});
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Align(
-      alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: EdgeInsets.only(bottom: 8.h),
-        constraints: BoxConstraints(maxWidth: 280.w),
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: isMine
-              ? ColorsManager.getPrimaryGreen(context)
-              : (isDark
-                    ? ColorsManager.darkCardBackground
-                    : Colors.grey.shade200),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16.r),
-            topRight: Radius.circular(16.r),
-            bottomLeft: isMine ? Radius.circular(16.r) : Radius.zero,
-            bottomRight: isMine ? Radius.zero : Radius.circular(16.r),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              message.content,
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: isMine
-                    ? (isDark ? ColorsManager.darkScaffold : Colors.white)
-                    : ColorsManager.getPrimaryText(context),
-              ),
-            ),
-            SizedBox(height: 4.h),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  DateFormat('HH:mm').format(message.sentAt),
-                  style: TextStyle(
-                    fontSize: 10.sp,
-                    color: isMine
-                        ? (isDark
-                              ? ColorsManager.darkScaffold.withValues(
-                                  alpha: 0.7,
-                                )
-                              : Colors.white.withValues(alpha: 0.7))
-                        : ColorsManager.getSecondaryText(context),
-                  ),
-                ),
-                if (isMine) ...[
-                  SizedBox(width: 4.w),
-                  Icon(
-                    message.isRead ? Icons.done_all : Icons.done,
-                    size: 14.sp,
-                    color: message.isRead
-                        ? ColorsManager.info
-                        : (isDark
-                              ? ColorsManager.darkScaffold.withValues(
-                                  alpha: 0.7,
-                                )
-                              : Colors.white.withValues(alpha: 0.7)),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  bool _isSameDay(DateTime date1, DateTime date2) =>
+      date1.year == date2.year &&
+      date1.month == date2.month &&
+      date1.day == date2.day;
 }
