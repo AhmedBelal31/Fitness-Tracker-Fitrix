@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/routing/routes.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../exercises/presentation/cubit/sections_cubit.dart';
 import '../../../../exercises/presentation/cubit/sections_state.dart';

@@ -2,10 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:fitrix/core/theming/app_colors.dart';
-import 'package:fitrix/core/theming/styles.dart';
 import 'package:fitrix/generated/l10n.dart';
 import '../../data/achievements_models.dart';
 

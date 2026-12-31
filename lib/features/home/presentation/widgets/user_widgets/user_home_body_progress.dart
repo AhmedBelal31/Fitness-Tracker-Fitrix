@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
-import '../../../../host/presentation/widgets/progress_chart_widget.dart';
 import '../../../data/mock_data.dart';
 import 'user_home_section_header.dart';
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 import '../../../../core/routing/routes.dart';
-import '../../../../core/theming/app_colors.dart';
 
 class AnimatedChatFAB extends StatefulWidget {
   final int? unreadCount;
@@ -56,9 +55,6 @@ class _AnimatedChatFABState extends State<AnimatedChatFAB>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final hasUnread = widget.unreadCount != null && widget.unreadCount! > 0;
-
     return ScaleTransition(
       scale: _scaleAnimation,
       child: AnimatedBuilder(

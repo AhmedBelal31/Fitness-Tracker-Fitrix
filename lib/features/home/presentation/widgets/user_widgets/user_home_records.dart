@@ -1,12 +1,9 @@
 import 'package:fitrix/core/routing/export_routes.dart';
-import 'package:fitrix/core/routing/navigation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../data/achievements_models.dart';
-import '../../../data/mock_data.dart';
 import '../../cubit/achievements_cubit.dart';
 import '../../cubit/achievements_state.dart';
 import '../../screens/all_records_screen.dart';
@@ -149,18 +146,10 @@ import 'user_home_section_header.dart';
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:fitrix/core/theming/app_colors.dart';
-import 'package:fitrix/core/theming/styles.dart';
-import 'package:fitrix/generated/l10n.dart';
 import '../../screens/record_detail_screen.dart';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import 'package:fitrix/core/di/get_it.dart';
 
 // class UserHomeRecords extends StatelessWidget {

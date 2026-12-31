@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/get_it.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
-import '../../../../generated/l10n.dart';
 
 // class UserHomeScreenBodyBody extends StatelessWidget {
 //   const UserHomeScreenBodyBody({super.key});
@@ -356,13 +352,7 @@ import '../../../../generated/l10n.dart';
 // }
 
 import '../../../exercises/presentation/cubit/sections_cubit.dart';
-import '../../../exercises/presentation/cubit/sections_state.dart';
 import '../widgets/user_home_screen_body.dart';
-import '../widgets/user_widgets/user_home_body_progress.dart';
-import '../widgets/user_widgets/user_home_custom_exercises.dart';
-import '../widgets/user_widgets/user_home_header.dart';
-import '../widgets/user_widgets/user_home_records.dart';
-import '../widgets/user_widgets/user_home_sections.dart';
 
 class UserHomeScreen extends StatelessWidget {
   const UserHomeScreen({super.key});

@@ -29,15 +29,15 @@ import '../../../../../generated/l10n.dart';
 //           colors: [
 //             ColorsManager.getPrimaryGreen(
 //               context,
-//             ).withOpacity(isDark ? 0.15 : 0.08),
+//             ).withValues(alpha: isDark ? 0.15 : 0.08),
 //             ColorsManager.getSecondaryGreen(
 //               context,
-//             ).withOpacity(isDark ? 0.12 : 0.06),
+//             ).withValues(alpha: isDark ? 0.12 : 0.06),
 //           ],
 //         ),
 //         borderRadius: BorderRadius.circular(20.r),
 //         border: Border.all(
-//           color: ColorsManager.getPrimaryGreen(context).withOpacity(0.2),
+//           color: ColorsManager.getPrimaryGreen(context).withValues(alpha: 0.2),
 //           width: 1.5,
 //         ),
 //       ),

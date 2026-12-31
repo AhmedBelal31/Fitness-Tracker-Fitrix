@@ -114,7 +114,7 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
               await Navigator.pushNamed(context, Routes.notifications);
 
               // Refresh count when returning
-              if (mounted) {
+              if (context.mounted) {
                 context.read<NotificationsCubit>().fetchUnreadCount();
               }
             },
@@ -128,7 +128,7 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
                   BoxShadow(
                     color: ColorsManager.getPrimaryGreen(
                       context,
-                    ).withOpacity(hasUnread ? 0.3 : 0.1),
+                    ).withValues(alpha: hasUnread ? 0.3 : 0.1),
                     blurRadius: hasUnread ? 12 : 8,
                     offset: const Offset(0, 4),
                   ),
