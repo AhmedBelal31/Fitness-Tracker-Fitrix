@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:confetti/confetti.dart';
-import 'package:fitrix/core/theming/styles.dart';
 import 'dart:math';
 import '../../../../core/services/sound_service.dart';
 import '../../../../core/theming/app_colors.dart';

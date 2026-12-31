@@ -14,6 +14,7 @@ class TimePeriodSelector extends StatelessWidget {
     required this.onPeriodChanged,
   });
 
+  @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;

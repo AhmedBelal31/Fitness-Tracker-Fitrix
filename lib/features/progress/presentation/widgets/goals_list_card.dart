@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitrix/generated/l10n.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../data/models/progress_models.dart';
-import 'dart:developer' as developer;
 
 class GoalsListCard extends StatefulWidget {
   final MeasurementCardsResponse cards;
@@ -110,10 +109,6 @@ class _GoalsListCardState extends State<GoalsListCard>
     final goal = widget.cards.weightCard.weightGoal;
 
     if (goal == null || goal == 0) return 0.0;
-
-    print(
-      'Weight: $current / $goal = ${(current / goal * 100).toStringAsFixed(1)}%',
-    );
     return (current / goal) * 100; // Don't clamp
   }
 
@@ -122,10 +117,6 @@ class _GoalsListCardState extends State<GoalsListCard>
     final goal = widget.cards.bodyFatCard.bodyFatGoal;
 
     if (goal == null || goal == 0) return 0.0;
-
-    print(
-      'Body Fat: $current / $goal = ${(current / goal * 100).toStringAsFixed(1)}%',
-    );
     return (current / goal) * 100; // Don't clamp
   }
 
@@ -134,10 +125,6 @@ class _GoalsListCardState extends State<GoalsListCard>
     final goal = widget.cards.muscleMassCard.muscleMassGoal;
 
     if (goal == null || goal == 0) return 0.0;
-
-    print(
-      'Muscle: $current / $goal = ${(current / goal * 100).toStringAsFixed(1)}%',
-    );
     return (current / goal) * 100; // Don't clamp
   }
 

@@ -57,8 +57,9 @@ class ProgressAreaChart extends StatelessWidget {
                 interval: _getBottomInterval(),
                 getTitlesWidget: (value, meta) {
                   final index = value.toInt();
-                  if (index < 0 || index >= data.length)
+                  if (index < 0 || index >= data.length) {
                     return const SizedBox();
+                  }
                   final date = data[index].date;
                   return Padding(
                     padding: EdgeInsets.only(top: 8.h),
@@ -108,9 +109,9 @@ class ProgressAreaChart extends StatelessWidget {
                 show: true,
                 gradient: LinearGradient(
                   colors: [
-                    areaColor.withOpacity(0.5),
-                    areaColor.withOpacity(0.2),
-                    areaColor.withOpacity(0.0),
+                    areaColor.withValues(alpha: 0.5),
+                    areaColor.withValues(alpha: 0.2),
+                    areaColor.withValues(alpha: 0.0),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,

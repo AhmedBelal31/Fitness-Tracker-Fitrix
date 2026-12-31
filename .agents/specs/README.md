@@ -21,7 +21,7 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-04` | Home (`features/home`) | 37 | `[x]` | Cleared all 51 analyzer issues (6 `withOpacity` -> `withValues(alpha:)`, 39 unused/duplicate/unnecessary imports, dead `_buildMilestoneCard` & `_buildMotivationalBanner`, unused locals, `context.mounted` guard in `user_home_header.dart`), added `home_models_test.dart`. |
 | `SPEC-05` | Exercises (`features/exercises`) | 44 | `[x]` | Cleared all 33 analyzer issues (3 `withOpacity`, 25 unused/duplicate imports, unreachable default, unused local/paint, unnecessary cast, snake_case painter rename), added `exercises_models_test.dart`. |
 | `SPEC-06` | Workout (`features/workout`) | 25 | `[x]` | Cleared all 47 analyzer issues (5 `withOpacity`, 18 unused/duplicate imports, dead null-aware expressions, unused locals, spread/brace lints, `context.mounted` guards), added `workout_models_test.dart`. |
-| `SPEC-07` | Progress (`features/progress`) | 29 | `[ ]` | Chart widget isolation, date/number formatting, empty/error states, modular widgets & tests. |
+| `SPEC-07` | Progress (`features/progress`) | 29 | `[x]` | Cleared all 29 analyzer issues (13 `withOpacity`, 7 unused imports, 3 `print()` calls removed, curly braces, missing `@override`s, unused local), added `progress_models_test.dart`. |
 | `SPEC-08` | Profile (`features/profile`) | 52 | `[ ]` | Split oversized screens, image picker/cropper error handling, Hive cache sync & logout clearing, tests. |
 | `SPEC-09` | Notifications (`features/notifications`) | 10 | `[ ]` | FCM/local notification dedup, permission handling, list pagination/cancel safety, tests. |
 | `SPEC-10` | Chat & SignalR (`features/chat`) | 8 | `[ ]` | SignalR stream cleanup, reconnect resilience, message deduplication, disposal safety, tests. |
@@ -30,6 +30,6 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-06` (**7 / 14 specs closed**)
-- **Next Up**: `SPEC-07` — Progress (`features/progress`)
-- **Remaining**: `SPEC-07` through `SPEC-13` (7 specs)
+- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-07` (**8 / 14 specs closed**)
+- **Next Up**: `SPEC-08` — Profile (`features/profile`)
+- **Remaining**: `SPEC-08` through `SPEC-13` (6 specs)

@@ -97,7 +97,7 @@ class _AnimatedGoalsCardState extends State<AnimatedGoalsCard>
                 Container(
                   padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(goal.icon, style: TextStyle(fontSize: 20.sp)),
@@ -137,8 +137,8 @@ class _AnimatedGoalsCardState extends State<AnimatedGoalsCard>
                         ? ColorsManager.primaryGradient
                         : LinearGradient(
                             colors: [
-                              color.withOpacity(0.2),
-                              color.withOpacity(0.1),
+                              color.withValues(alpha: 0.2),
+                              color.withValues(alpha: 0.1),
                             ],
                           ),
                     borderRadius: BorderRadius.circular(20.r),
@@ -175,12 +175,12 @@ class _AnimatedGoalsCardState extends State<AnimatedGoalsCard>
                       gradient: LinearGradient(
                         colors: goal.isAchieved
                             ? [ColorsManager.success, ColorsManager.success]
-                            : [color, color.withOpacity(0.7)],
+                            : [color, color.withValues(alpha: 0.7)],
                       ),
                       borderRadius: BorderRadius.circular(5.r),
                       boxShadow: [
                         BoxShadow(
-                          color: color.withOpacity(0.3),
+                          color: color.withValues(alpha: 0.3),
                           blurRadius: 4,
                           offset: const Offset(0, 2),
                         ),
@@ -234,7 +234,7 @@ class _AnimatedGoalsCardState extends State<AnimatedGoalsCard>
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(6.r),
       ),
       child: Column(

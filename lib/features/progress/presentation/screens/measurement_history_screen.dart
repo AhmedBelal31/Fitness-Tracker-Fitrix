@@ -95,8 +95,9 @@ class _MeasurementHistoryView extends StatelessWidget {
               ),
             );
           }
-          if (state is ChartError)
+          if (state is ChartError) {
             return _buildErrorState(context, state.message, s);
+          }
           if (state is ChartLoaded) return _buildChartView(context, state, s);
           return const SizedBox.shrink();
         },

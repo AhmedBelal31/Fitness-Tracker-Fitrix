@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:fitrix/core/theming/styles.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
@@ -60,8 +59,9 @@ class ProgressLineChart extends StatelessWidget {
                 interval: _getBottomInterval(),
                 getTitlesWidget: (value, meta) {
                   final index = value.toInt();
-                  if (index < 0 || index >= data.length)
+                  if (index < 0 || index >= data.length) {
                     return const SizedBox();
+                  }
                   final date = data[index].date;
                   return Padding(
                     padding: EdgeInsets.only(top: 8.h),
@@ -109,7 +109,7 @@ class ProgressLineChart extends StatelessWidget {
                   .toList(),
               isCurved: true,
               gradient: LinearGradient(
-                colors: [lineColor, lineColor.withOpacity(0.7)],
+                colors: [lineColor, lineColor.withValues(alpha: 0.7)],
               ),
               barWidth: 3,
               isStrokeCapRound: true,
@@ -128,8 +128,8 @@ class ProgressLineChart extends StatelessWidget {
                 show: true,
                 gradient: LinearGradient(
                   colors: [
-                    lineColor.withOpacity(0.3),
-                    lineColor.withOpacity(0.0),
+                    lineColor.withValues(alpha: 0.3),
+                    lineColor.withValues(alpha: 0.0),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,

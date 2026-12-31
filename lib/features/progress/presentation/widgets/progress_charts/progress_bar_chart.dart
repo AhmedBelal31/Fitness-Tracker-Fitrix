@@ -110,7 +110,7 @@ class ProgressBarChart extends StatelessWidget {
                 BarChartRodData(
                   toY: entry.value.value ?? 0,
                   gradient: LinearGradient(
-                    colors: [barColor, barColor.withOpacity(0.7)],
+                    colors: [barColor, barColor.withValues(alpha: 0.7)],
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                   ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fitrix/core/theming/styles.dart';
 import 'package:fitrix/generated/l10n.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../screens/measurement_history_screen.dart';
@@ -8,6 +7,7 @@ import '../screens/measurement_history_screen.dart';
 class ViewHistoryButton extends StatelessWidget {
   const ViewHistoryButton({super.key});
 
+  @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
