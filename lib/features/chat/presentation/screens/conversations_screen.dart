@@ -16,15 +16,8 @@ import '../../../user_requests/presentation/cubit/user_requests_state.dart';
 import '../../data/models/chat_conversation.dart';
 import '../cubits/chat_cubit.dart';
 // lib/features/chat/presentation/screens/conversations_screen.dart
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import '../../../../core/networking/token_manager.dart';
-import '../../../../core/routing/routes.dart';
-import '../../../../generated/l10n.dart';
 import '../../../trainer/presentation/cubits/trainees_cubit.dart';
-import '../cubits/chat_cubit.dart';
 
 class ConversationsScreen extends StatelessWidget {
   const ConversationsScreen({super.key});
@@ -100,8 +93,6 @@ class _ConversationsScreenBodyState extends State<ConversationsScreenBody>
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
@@ -669,11 +660,12 @@ class _TrainerTile extends StatelessWidget {
         );
 
         // Hide loading
-        if (context.mounted) Navigator.pop(context);
+        if (!context.mounted) return;
+        Navigator.pop(context);
 
         final state = context.read<ChatCubit>().state;
 
-        if (state is MessagesLoaded && context.mounted) {
+        if (state is MessagesLoaded) {
           Navigator.pushNamed(
             context,
             Routes.chat,
@@ -930,11 +922,12 @@ class _TraineeTile extends StatelessWidget {
         );
 
         // Hide loading
-        if (context.mounted) Navigator.pop(context);
+        if (!context.mounted) return;
+        Navigator.pop(context);
 
         final state = context.read<ChatCubit>().state;
 
-        if (state is MessagesLoaded && context.mounted) {
+        if (state is MessagesLoaded) {
           Navigator.pushNamed(
             context,
             Routes.chat,

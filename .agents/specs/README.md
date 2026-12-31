@@ -22,14 +22,14 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-05` | Exercises (`features/exercises`) | 44 | `[x]` | Cleared all 33 analyzer issues (3 `withOpacity`, 25 unused/duplicate imports, unreachable default, unused local/paint, unnecessary cast, snake_case painter rename), added `exercises_models_test.dart`. |
 | `SPEC-06` | Workout (`features/workout`) | 25 | `[x]` | Cleared all 47 analyzer issues (5 `withOpacity`, 18 unused/duplicate imports, dead null-aware expressions, unused locals, spread/brace lints, `context.mounted` guards), added `workout_models_test.dart`. |
 | `SPEC-07` | Progress (`features/progress`) | 29 | `[x]` | Cleared all 29 analyzer issues (13 `withOpacity`, 7 unused imports, 3 `print()` calls removed, curly braces, missing `@override`s, unused local), added `progress_models_test.dart`. |
-| `SPEC-08` | Profile (`features/profile`) | 52 | `[ ]` | Split oversized screens, image picker/cropper error handling, Hive cache sync & logout clearing, tests. |
-| `SPEC-09` | Notifications (`features/notifications`) | 10 | `[ ]` | FCM/local notification dedup, permission handling, list pagination/cancel safety, tests. |
-| `SPEC-10` | Chat & SignalR (`features/chat`) | 8 | `[ ]` | SignalR stream cleanup, reconnect resilience, message deduplication, disposal safety, tests. |
+| `SPEC-08` | Profile (`features/profile`) | 52 | `[x]` | Cleared all 51 analyzer issues (14 `withOpacity`, `onReorderItem`, `SharePlus.instance.share`, 24 unused/spread/brace fixes, dead `_buildSocialLinks`/`_buildSocialButton`/`_launchWhatsApp`, `isClosed` guards in `LocaleCubit` & `NotificationsCubit`), added `profile_models_test.dart`. |
+| `SPEC-09` | Notifications (`features/notifications`) | 10 | `[x]` | Cleared all 22 analyzer issues (16 `withOpacity`, 6 unused/duplicate imports), added `notifications_models_test.dart`. |
+| `SPEC-10` | Chat & SignalR (`features/chat`) | 8 | `[x]` | Cleared all 11 analyzer issues (7 duplicate imports, unused local, `mounted` & `context.mounted` guards), added `chat_models_test.dart`. |
 | `SPEC-11` | Trainer & Trainees (`features/trainer`, `features/trainees`) | 39 | `[ ]` | Merge/clarify boundaries, Clean Arch + DI module hygiene, modular widgets, tests. |
 | `SPEC-12` | Trainer Requests (`features/trainer_requests`) | 12 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-07` (**8 / 14 specs closed**)
-- **Next Up**: `SPEC-08` — Profile (`features/profile`)
-- **Remaining**: `SPEC-08` through `SPEC-13` (6 specs)
+- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-10` (**11 / 14 specs closed**)
+- **Next Up**: `SPEC-11` — Trainer & Trainees (`features/trainer`, `features/trainees`)
+- **Remaining**: `SPEC-11` through `SPEC-13` (3 specs)

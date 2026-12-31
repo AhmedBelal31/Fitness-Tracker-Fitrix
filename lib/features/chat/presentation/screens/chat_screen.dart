@@ -205,6 +205,7 @@ class _ChatScreenBodyState extends State<ChatScreenBody> {
         content: content,
       );
 
+      if (!mounted) return;
       final state = context.read<ChatCubit>().state;
 
       if (state is MessageSent) {
