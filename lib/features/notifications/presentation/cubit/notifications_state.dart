@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:logger/logger.dart';
 import '../../data/models/notification_model.dart';
 
 abstract class NotificationsState extends Equatable {

@@ -157,7 +157,7 @@ class _EmptyNotificationsWidgetState extends State<EmptyNotificationsWidget>
                             BoxShadow(
                               color: ColorsManager.getPrimaryGreen(
                                 context,
-                              ).withOpacity(0.3),
+                              ).withValues(alpha: 0.3),
                               blurRadius: 40,
                               spreadRadius: 10,
                             ),
@@ -262,7 +262,7 @@ class _EmptyNotificationsWidgetState extends State<EmptyNotificationsWidget>
                       BoxShadow(
                         color: ColorsManager.getPrimaryGreen(
                           context,
-                        ).withOpacity(0.5),
+                        ).withValues(alpha: 0.5),
                         blurRadius: 8,
                         spreadRadius: 2,
                       ),
@@ -320,7 +320,7 @@ class ParticlesPainter extends CustomPainter {
       final y = center.dy + particle.y + math.sin(particle.angle) * distance;
 
       final opacity = 1.0 - progress;
-      paint.color = primaryColor.withOpacity(opacity * 0.6);
+      paint.color = primaryColor.withValues(alpha: opacity * 0.6);
 
       canvas.drawCircle(Offset(x, y), particle.size, paint);
     }
@@ -372,7 +372,7 @@ class Enhanced3DBellPainter extends CustomPainter {
 
   void _drawShadow(Canvas canvas, Offset center) {
     final shadowPaint = Paint()
-      ..color = Colors.black.withOpacity(0.15)
+      ..color = Colors.black.withValues(alpha: 0.15)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 20);
 
     // Use drawOval instead of drawEllipse
@@ -420,7 +420,11 @@ class Enhanced3DBellPainter extends CustomPainter {
     final gradient = LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [primaryColor, primaryColor.withOpacity(0.8), secondaryColor],
+      colors: [
+        primaryColor,
+        primaryColor.withValues(alpha: 0.8),
+        secondaryColor,
+      ],
       stops: const [0.0, 0.5, 1.0],
     );
 
@@ -434,7 +438,7 @@ class Enhanced3DBellPainter extends CustomPainter {
 
     // Outline
     final outlinePaint = Paint()
-      ..color = primaryColor.withOpacity(isDark ? 0.8 : 0.5)
+      ..color = primaryColor.withValues(alpha: isDark ? 0.8 : 0.5)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round
@@ -447,7 +451,7 @@ class Enhanced3DBellPainter extends CustomPainter {
     final rimPaint = Paint()
       ..shader =
           LinearGradient(
-            colors: [primaryColor.withOpacity(0.9), secondaryColor],
+            colors: [primaryColor.withValues(alpha: 0.9), secondaryColor],
           ).createShader(
             Rect.fromCenter(
               center: Offset(center.dx, center.dy + 25),
@@ -473,7 +477,7 @@ class Enhanced3DBellPainter extends CustomPainter {
   void _drawClapper(Canvas canvas, Offset center) {
     // Clapper string
     final stringPaint = Paint()
-      ..color = secondaryColor.withOpacity(0.6)
+      ..color = secondaryColor.withValues(alpha: 0.6)
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
 
@@ -486,8 +490,8 @@ class Enhanced3DBellPainter extends CustomPainter {
     // Clapper ball with gradient
     final clapperGradient = RadialGradient(
       colors: [
-        secondaryColor.withOpacity(0.9),
-        secondaryColor.withOpacity(0.6),
+        secondaryColor.withValues(alpha: 0.9),
+        secondaryColor.withValues(alpha: 0.6),
       ],
     );
 
@@ -499,13 +503,13 @@ class Enhanced3DBellPainter extends CustomPainter {
     canvas.drawCircle(Offset(center.dx, center.dy + 20), 8, clapperPaint);
 
     // Clapper highlight
-    final highlightPaint = Paint()..color = Colors.white.withOpacity(0.6);
+    final highlightPaint = Paint()..color = Colors.white.withValues(alpha: 0.6);
     canvas.drawCircle(Offset(center.dx - 2, center.dy + 18), 3, highlightPaint);
   }
 
   void _drawHighlights(Canvas canvas, Offset center) {
     final highlightPaint = Paint()
-      ..color = Colors.white.withOpacity(isDark ? 0.3 : 0.5)
+      ..color = Colors.white.withValues(alpha: isDark ? 0.3 : 0.5)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
 
     // Left highlight
@@ -529,7 +533,7 @@ class Enhanced3DBellPainter extends CustomPainter {
         end: Alignment.bottomRight,
         colors: [
           Colors.transparent,
-          Colors.white.withOpacity(0.3),
+          Colors.white.withValues(alpha: 0.3),
           Colors.transparent,
         ],
         stops: [shimmerValue - 0.3, shimmerValue, shimmerValue + 0.3],
@@ -542,7 +546,7 @@ class Enhanced3DBellPainter extends CustomPainter {
   void _drawSoundWaves(Canvas canvas, Offset center) {
     for (int i = 0; i < 3; i++) {
       final wavePaint = Paint()
-        ..color = primaryColor.withOpacity(0.15 - (i * 0.04))
+        ..color = primaryColor.withValues(alpha: 0.15 - (i * 0.04))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3;
 

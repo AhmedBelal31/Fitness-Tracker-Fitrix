@@ -3,11 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../data/models/notification_model.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../data/models/notification_model.dart';
-
 class NotificationTypeIcon extends StatelessWidget {
   final NotificationType type;
 
@@ -72,12 +67,12 @@ class NotificationTypeIcon extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [_color, _color.withOpacity(0.7)],
+          colors: [_color, _color.withValues(alpha: 0.7)],
         ),
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
-            color: _color.withOpacity(0.3),
+            color: _color.withValues(alpha: 0.3),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
