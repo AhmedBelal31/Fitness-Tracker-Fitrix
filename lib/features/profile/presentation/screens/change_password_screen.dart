@@ -418,10 +418,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
             setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
       ),
       validator: (value) {
-        if (value == null || value.isEmpty)
+        if (value == null || value.isEmpty) {
           return s.please_confirm_new_password;
-        if (value != _newPasswordController.text)
+        }
+        if (value != _newPasswordController.text) {
           return s.passwords_do_not_match;
+        }
         return null;
       },
     );

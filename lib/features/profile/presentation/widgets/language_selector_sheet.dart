@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../cubits/localization/locale_cubit/locale_cubit.dart';
 import '../cubits/localization/locale_cubit/locale_state.dart';
@@ -97,7 +96,7 @@ import '../cubits/localization/locale_cubit/locale_state.dart';
 //         padding: EdgeInsets.all(16.w),
 //         decoration: BoxDecoration(
 //           color: isSelected
-//               ? ColorsManager.primaryGreen.withOpacity(0.1)
+//               ? ColorsManager.primaryGreen.withValues(alpha: 0.1)
 //               : (isDark ? ColorsManager.scaffoldBackground : Colors.grey[100]),
 //           borderRadius: BorderRadius.circular(12.r),
 //           border: Border.all(
@@ -112,8 +111,8 @@ import '../cubits/localization/locale_cubit/locale_state.dart';
 //               padding: EdgeInsets.all(10.w),
 //               decoration: BoxDecoration(
 //                 color: isSelected
-//                     ? ColorsManager.primaryGreen.withOpacity(0.2)
-//                     : ColorsManager.lightText.withOpacity(0.1),
+//                     ? ColorsManager.primaryGreen.withValues(alpha: 0.2)
+//                     : ColorsManager.lightText.withValues(alpha: 0.1),
 //                 borderRadius: BorderRadius.circular(10.r),
 //               ),
 //               child: Text(flag, style: TextStyle(fontSize: 28.sp)),

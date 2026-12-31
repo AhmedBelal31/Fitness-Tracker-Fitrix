@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/styles.dart';
 import '../../../../../../generated/l10n.dart';
 
 // class MeasurementDialogHelper {
@@ -178,8 +177,8 @@ import '../../../../../../generated/l10n.dart';
 //                     begin: Alignment.topLeft,
 //                     end: Alignment.bottomRight,
 //                     colors: isGoal
-//                         ? [ColorsManager.success.withOpacity(0.1), Colors.white]
-//                         : [ColorsManager.info.withOpacity(0.1), Colors.white],
+//                         ? [ColorsManager.success.withValues(alpha: 0.1), Colors.white]
+//                         : [ColorsManager.info.withValues(alpha: 0.1), Colors.white],
 //                   ),
 //                   borderRadius: BorderRadius.circular(24.r),
 //                 ),
@@ -197,7 +196,7 @@ import '../../../../../../generated/l10n.dart';
 //                                 (isGoal
 //                                         ? ColorsManager.success
 //                                         : ColorsManager.info)
-//                                     .withOpacity(0.15),
+//                                     .withValues(alpha: 0.15),
 //                             shape: BoxShape.circle,
 //                           ),
 //                           child: Icon(
@@ -236,7 +235,7 @@ import '../../../../../../generated/l10n.dart';
 //                             (isGoal
 //                                     ? ColorsManager.success
 //                                     : ColorsManager.info)
-//                                 .withOpacity(0.1),
+//                                 .withValues(alpha: 0.1),
 //                         borderRadius: BorderRadius.circular(20.r),
 //                       ),
 //                       child: Column(
@@ -282,7 +281,7 @@ import '../../../../../../generated/l10n.dart';
 //                                 (isGoal
 //                                         ? ColorsManager.success
 //                                         : ColorsManager.info)
-//                                     .withOpacity(0.2),
+//                                     .withValues(alpha: 0.2),
 //                             thumbColor: isGoal
 //                                 ? ColorsManager.success
 //                                 : ColorsManager.info,
@@ -290,7 +289,7 @@ import '../../../../../../generated/l10n.dart';
 //                                 (isGoal
 //                                         ? ColorsManager.success
 //                                         : ColorsManager.info)
-//                                     .withOpacity(0.2),
+//                                     .withValues(alpha: 0.2),
 //                             trackHeight: 8.h,
 //                             thumbShape: RoundSliderThumbShape(
 //                               enabledThumbRadius: 12.r,
@@ -313,10 +312,10 @@ import '../../../../../../generated/l10n.dart';
 //                     Container(
 //                       padding: EdgeInsets.all(12.w),
 //                       decoration: BoxDecoration(
-//                         color: ColorsManager.info.withOpacity(0.1),
+//                         color: ColorsManager.info.withValues(alpha: 0.1),
 //                         borderRadius: BorderRadius.circular(12.r),
 //                         border: Border.all(
-//                           color: ColorsManager.info.withOpacity(0.3),
+//                           color: ColorsManager.info.withValues(alpha: 0.3),
 //                         ),
 //                       ),
 //                       child: Row(

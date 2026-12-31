@@ -4,7 +4,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fitrix/generated/l10n.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -233,85 +232,6 @@ class _AboutScreenState extends State<AboutScreen>
     );
   }
 
-  Widget _buildSocialLinks(S s, bool isDark) {
-    return Column(
-      children: [
-        Text(
-          s.followUs,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: ColorsManager.getPrimaryText(context),
-          ),
-        ),
-        SizedBox(height: 16.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildSocialButton(
-              Icons.facebook,
-              () => _launchURL('https://www.facebook.com/abdo.shady.1420#'),
-              isDark,
-            ),
-            SizedBox(width: 16.w),
-            _buildSocialButton(
-              Icons.camera_alt,
-              () => _launchURL('https://www.instagram.com/abdo_m.shady550/'),
-              isDark,
-            ),
-            SizedBox(width: 16.w),
-            _buildSocialButton(
-              Icons.send,
-              () => _launchWhatsApp('+201068318382'),
-              isDark,
-            ),
-            SizedBox(width: 16.w),
-            _buildSocialButton(
-              Icons.link,
-              () => _launchURL('https://www.facebook.com/abdo.shady.1420#'),
-              isDark,
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSocialButton(IconData icon, VoidCallback onTap, bool isDark) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.8, end: 1.0),
-      duration: const Duration(milliseconds: 600),
-      builder: (context, value, child) {
-        return Transform.scale(
-          scale: value,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(12.r),
-            child: Container(
-              padding: EdgeInsets.all(12.w),
-              decoration: BoxDecoration(
-                color: ColorsManager.getPrimaryGreen(
-                  context,
-                ).withValues(alpha: isDark ? 0.2 : 0.1),
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(
-                  color: ColorsManager.getPrimaryGreen(
-                    context,
-                  ).withValues(alpha: 0.3),
-                ),
-              ),
-              child: Icon(
-                icon,
-                color: ColorsManager.getPrimaryGreen(context),
-                size: 24,
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   Widget _buildActionButtons(S s, BuildContext context, bool isDark) {
     return Column(
       children: [
@@ -403,24 +323,18 @@ class _AboutScreenState extends State<AboutScreen>
 
   Future<void> _shareApp(S s) async {
     try {
-      await Share.share(
-        '${s.appDescription}\n\nDownload Fitrix now:\nhttps://fitrix.com/download',
-        subject: 'Check out Fitrix!',
+      await SharePlus.instance.share(
+        ShareParams(
+          text:
+              '${s.appDescription}\n\nDownload Fitrix now:\nhttps://fitrix.com/download',
+          subject: 'Check out Fitrix!',
+        ),
       );
     } catch (e) {
       debugPrint('Error: $e');
     }
   }
 
-  Future<void> _launchWhatsApp(String phone) async {
-    final Uri uri = Uri.parse('https://wa.me/$phone');
-    try {
-      if (await canLaunchUrl(uri))
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (e) {
-      debugPrint('Error: $e');
-    }
-  }
 }
 
 class _AnimatedItem extends StatelessWidget {

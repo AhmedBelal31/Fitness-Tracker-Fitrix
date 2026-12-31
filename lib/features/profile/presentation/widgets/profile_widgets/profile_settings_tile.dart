@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 
 class ProfileSettingsTile extends StatelessWidget {
   final IconData icon;

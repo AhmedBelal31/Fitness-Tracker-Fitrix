@@ -338,8 +338,9 @@ class _ContactSupportScreenState extends State<ContactSupportScreen>
   Future<void> _launchWhatsApp(String phone) async {
     final Uri uri = Uri.parse('https://wa.me/$phone');
     try {
-      if (await canLaunchUrl(uri))
+      if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
     } catch (e) {
       debugPrint('Error: $e');
     }

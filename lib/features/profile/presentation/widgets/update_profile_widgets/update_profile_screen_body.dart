@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../auth/presentation/widgets/login_widgets/animated_fitness_icon.dart';
 import '../../cubits/update_profile_cubit/update_profile_cubit.dart';
@@ -119,7 +118,6 @@ class _UpdateProfileScreenBodyState extends State<UpdateProfileScreenBody>
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,

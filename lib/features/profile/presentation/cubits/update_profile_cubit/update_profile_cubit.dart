@@ -1,7 +1,6 @@
 import 'dart:developer' as dev;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitrix/core/services/hive_service.dart';
-import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
 import '../../../../auth/data/models/params/update_profile_params.dart';
 import '../../../../auth/domain/repositories/profile_repository/profile_repository.dart';
 import 'update_profile_state.dart';

@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../../../core/helpers/app_prefs.dart';
 import '../../../../../core/helpers/notification_service.dart';
 import 'notifications_state.dart';
 
@@ -51,7 +50,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   Future<void> loadNotificationSettings() async {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
-      final isEnabled = await prefs.getBool('notifications_enabled') ?? true;
+      final isEnabled = prefs.getBool('notifications_enabled') ?? true;
+      if (isClosed) return;
       emit(NotificationsLoaded(isEnabled: isEnabled));
     } catch (e) {
       emit(NotificationsError('Failed to load notification settings'));

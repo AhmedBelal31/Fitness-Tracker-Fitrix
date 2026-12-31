@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
-import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/styles.dart';
-import '../../../../../../generated/l10n.dart';
 
 // class ProfileTutorial {
 //   static TutorialCoachMark createTutorial({
@@ -159,7 +154,7 @@ import '../../../../../../generated/l10n.dart';
 //         borderRadius: BorderRadius.circular(16.r),
 //         boxShadow: [
 //           BoxShadow(
-//             color: Colors.black.withOpacity(0.2),
+//             color: Colors.black.withValues(alpha: 0.2),
 //             blurRadius: 20,
 //             offset: const Offset(0, 10),
 //           ),
@@ -172,7 +167,7 @@ import '../../../../../../generated/l10n.dart';
 //           Container(
 //             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
 //             decoration: BoxDecoration(
-//               color: color.withOpacity(0.1),
+//               color: color.withValues(alpha: 0.1),
 //               borderRadius: BorderRadius.circular(20.r),
 //             ),
 //             child: Text(
@@ -185,7 +180,7 @@ import '../../../../../../generated/l10n.dart';
 //           Container(
 //             padding: EdgeInsets.all(16.w),
 //             decoration: BoxDecoration(
-//               color: color.withOpacity(0.1),
+//               color: color.withValues(alpha: 0.1),
 //               shape: BoxShape.circle,
 //             ),
 //             child: Icon(icon, size: 40.sp, color: color),

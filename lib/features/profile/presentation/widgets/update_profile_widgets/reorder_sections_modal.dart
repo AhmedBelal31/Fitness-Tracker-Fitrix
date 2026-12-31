@@ -10,6 +10,7 @@ class ReorderSectionsModal extends StatefulWidget {
   final Function(List<String>) onReorder;
 
   const ReorderSectionsModal({
+    super.key,
     required this.sectionOrder,
     required this.onReorder,
   });
@@ -59,11 +60,8 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
           // ✅ Compact reorderable list
           ReorderableListView(
             shrinkWrap: true,
-            onReorder: (oldIndex, newIndex) {
+            onReorderItem: (oldIndex, newIndex) {
               setState(() {
-                if (oldIndex < newIndex) {
-                  newIndex -= 1;
-                }
                 final item = _currentOrder.removeAt(oldIndex);
                 _currentOrder.insert(newIndex, item);
               });

@@ -142,9 +142,8 @@ class _SectionReorderBottomSheetState extends State<SectionReorderBottomSheet>
               child: ReorderableListView.builder(
                 shrinkWrap: true,
                 itemCount: _tempOrder.length,
-                onReorder: (oldIndex, newIndex) {
+                onReorderItem: (oldIndex, newIndex) {
                   setState(() {
-                    if (newIndex > oldIndex) newIndex--;
                     final item = _tempOrder.removeAt(oldIndex);
                     _tempOrder.insert(newIndex, item);
                   });

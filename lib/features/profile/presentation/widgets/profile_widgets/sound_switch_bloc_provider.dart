@@ -36,7 +36,6 @@ class SoundSwitchBlocProvider extends StatelessWidget {
         },
         builder: (context, state) {
           final isEnabled = state is SoundLoaded ? state.isEnabled : true;
-          final isLoading = state is SoundLoading;
 
           return ProfileSettingsTile(
             icon: Icons.volume_up,

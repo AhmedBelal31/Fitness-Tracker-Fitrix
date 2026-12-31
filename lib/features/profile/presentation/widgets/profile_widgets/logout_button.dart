@@ -4,7 +4,6 @@ import 'package:fitrix/generated/l10n.dart';
 import 'package:fitrix/core/routing/routes.dart';
 import '../../../../../core/networking/token_manager.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key});
@@ -30,7 +29,6 @@ class LogoutButton extends StatelessWidget {
 
   void _showLogoutDialog(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     showDialog(
       context: context,

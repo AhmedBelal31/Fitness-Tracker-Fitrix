@@ -515,7 +515,6 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Stack(
       children: [
@@ -706,7 +705,7 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
                                         index: index,
                                       ),
                                     );
-                                  }).toList(),
+                                  }),
                                 ],
 
                                 SizedBox(height: 16.h),
