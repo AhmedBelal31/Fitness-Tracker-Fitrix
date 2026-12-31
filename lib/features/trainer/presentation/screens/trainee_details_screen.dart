@@ -97,7 +97,7 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
                     );
 
                     final state = cubit.state;
-                    if (state is MessagesLoaded && mounted) {
+                    if (state is MessagesLoaded && context.mounted) {
                       Navigator.pushNamed(
                         context,
                         Routes.chat,
@@ -212,7 +212,7 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
             arguments: widget.trainee,
           ).then((_) {
             // Reload workouts after creating new one
-            if (mounted) {
+            if (context.mounted) {
               context.read<WorkoutsCubit>().loadWorkoutHistoryForTrainee(
                 traineeId: widget.trainee.id,
               );
@@ -382,7 +382,7 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
                     );
 
                     // Clear flag and reload workouts after returning
-                    if (mounted) {
+                    if (context.mounted) {
                       setState(() {
                         _navigatingToWorkoutId = null;
                       });

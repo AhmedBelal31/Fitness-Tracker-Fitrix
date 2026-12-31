@@ -7,8 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/get_it.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../../../generated/l10n.dart';
-import '../../../trainer_requests/presentation/cubit/trainer_requests_cubit.dart'
-    hide TrainerRequestsCubit;
 import '../cubits/trainees_cubit.dart';
 import '../widgets/active_trainees_tab.dart';
 import '../widgets/find_clients_tab.dart';

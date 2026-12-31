@@ -1,6 +1,5 @@
 // lib/features/trainer/presentation/cubits/trainer_requests_cubit.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../generated/l10n.dart';
 import '../../data/models/trainer_request.dart';
 import '../../data/models/user_dto.dart';
 import '../../domain/repositories/trainer_repository.dart';

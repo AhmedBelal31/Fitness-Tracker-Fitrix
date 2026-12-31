@@ -15,7 +15,6 @@ class TrainerTraineesScreen extends StatefulWidget {
 
 class _TrainerTraineesScreenState extends State<TrainerTraineesScreen> {
   String _searchQuery = '';
-  String _filterStatus = 'all'; // all, active, inactive
 
   @override
   Widget build(BuildContext context) {
@@ -73,22 +72,18 @@ class _TrainerTraineesScreenState extends State<TrainerTraineesScreen> {
               SizedBox(height: 16.h),
 
               if (filteredTrainees.isNotEmpty)
-                ...filteredTrainees
-                    .asMap()
-                    .entries
-                    .map(
-                      (entry) => Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
-                        child: TraineeCard(
-                          trainee: entry.value,
-                          index: entry.key,
-                          onTap: () {
-                            _showTraineeDetails(context, entry.value);
-                          },
-                        ),
-                      ),
-                    )
-                    .toList()
+                ...filteredTrainees.asMap().entries.map(
+                  (entry) => Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: TraineeCard(
+                      trainee: entry.value,
+                      index: entry.key,
+                      onTap: () {
+                        _showTraineeDetails(context, entry.value);
+                      },
+                    ),
+                  ),
+                )
               else
                 _buildEmptyState(s),
             ],
@@ -265,9 +260,6 @@ class _TrainerTraineesScreenState extends State<TrainerTraineesScreen> {
                 ),
                 title: Text(s.all),
                 onTap: () {
-                  setState(() {
-                    _filterStatus = 'all';
-                  });
                   Navigator.pop(context);
                 },
               ),
@@ -278,9 +270,6 @@ class _TrainerTraineesScreenState extends State<TrainerTraineesScreen> {
                 ),
                 title: const Text('Active'),
                 onTap: () {
-                  setState(() {
-                    _filterStatus = 'active';
-                  });
                   Navigator.pop(context);
                 },
               ),
@@ -291,9 +280,6 @@ class _TrainerTraineesScreenState extends State<TrainerTraineesScreen> {
                 ),
                 title: const Text('Inactive'),
                 onTap: () {
-                  setState(() {
-                    _filterStatus = 'inactive';
-                  });
                   Navigator.pop(context);
                 },
               ),

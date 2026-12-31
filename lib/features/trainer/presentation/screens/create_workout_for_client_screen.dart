@@ -123,7 +123,7 @@ class _CreateWorkoutForClientScreenState
           Navigator.pop(context);
 
           Future.delayed(const Duration(milliseconds: 300), () {
-            if (mounted) {
+            if (context.mounted) {
               Navigator.pushNamed(
                 context,
                 Routes.workoutDetails,
