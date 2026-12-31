@@ -1,4 +1,5 @@
-import 'dart:math' as math;
+import '../widgets/change_password/change_password_chrome.dart';
+import '../widgets/change_password/password_strength_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -159,13 +160,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _AnimatedItem(
+                          ChangePasswordAnimatedItem(
                             controller: _controller,
                             index: 0,
                             child: _buildCurrentPasswordField(s, isDark),
                           ),
                           SizedBox(height: 24.h),
-                          _AnimatedItem(
+                          ChangePasswordAnimatedItem(
                             controller: _controller,
                             index: 1,
                             child: _buildNewPasswordField(s, isDark),
@@ -173,19 +174,19 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                           SizedBox(height: 16.h),
                           _buildPasswordStrengthIndicator(s),
                           SizedBox(height: 24.h),
-                          _AnimatedItem(
+                          ChangePasswordAnimatedItem(
                             controller: _controller,
                             index: 2,
                             child: _buildConfirmPasswordField(s, isDark),
                           ),
                           SizedBox(height: 16.h),
-                          _AnimatedItem(
+                          ChangePasswordAnimatedItem(
                             controller: _controller,
                             index: 3,
                             child: _buildPasswordRequirements(s, isDark),
                           ),
                           SizedBox(height: 32.h),
-                          _AnimatedItem(
+                          ChangePasswordAnimatedItem(
                             controller: _controller,
                             index: 4,
                             child: _buildChangePasswordButton(
@@ -253,7 +254,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
               animation: _headerController,
               builder: (context, child) {
                 return CustomPaint(
-                  painter: _HeaderPainter(
+                  painter: ChangePasswordHeaderPainter(
                     animation: _headerController.value,
                     isDark: isDark,
                   ),
@@ -348,57 +349,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
 
   Widget _buildPasswordStrengthIndicator(S s) {
     if (_newPasswordController.text.isEmpty) return const SizedBox();
-
-    return AnimatedOpacity(
-      opacity: _newPasswordController.text.isNotEmpty ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 300),
-      child: Container(
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: _getStrengthColor().withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: _getStrengthColor().withValues(alpha: 0.3),
-            width: 1.5,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  s.password_strength,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: _getStrengthColor(),
-                  ),
-                ),
-                Text(
-                  _getStrengthText(s),
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: _getStrengthColor(),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 12.h),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10.r),
-              child: LinearProgressIndicator(
-                value: _getPasswordStrength(),
-                backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                valueColor: AlwaysStoppedAnimation<Color>(_getStrengthColor()),
-                minHeight: 8.h,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return PasswordStrengthIndicator(
+      strength: _getPasswordStrength(),
+      label: _getStrengthText(s),
+      color: _getStrengthColor(),
     );
   }
 
@@ -429,109 +383,15 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     );
   }
 
-  Widget _buildPasswordRequirements(S s, bool isDark) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardTheme.color,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: isDark ? ColorsManager.darkBorder : ColorsManager.lightBorder,
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.3)
-                : Colors.black.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.info_outline,
-                size: 20.sp,
-                color: ColorsManager.getPrimaryGreen(context),
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                s.password_requirements,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: ColorsManager.getPrimaryGreen(context),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          _buildRequirement(s.at_least_6_characters, _hasMinLength, isDark),
-          SizedBox(height: 8.h),
-          _buildRequirement(s.contains_uppercase_letter, _hasUppercase, isDark),
-          SizedBox(height: 8.h),
-          _buildRequirement(s.contains_number, _hasNumber, isDark),
-          SizedBox(height: 8.h),
-          _buildRequirement(
-            s.contains_special_character,
-            _hasSpecialChar,
-            isDark,
-          ),
-          if (_confirmPasswordController.text.isNotEmpty) ...[
-            SizedBox(height: 8.h),
-            _buildRequirement(s.passwords_match, _passwordsMatch, isDark),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRequirement(String text, bool isMet, bool isDark) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: isMet
-            ? ColorsManager.success.withValues(alpha: 0.1)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Row(
-        children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: Icon(
-              isMet ? Icons.check_circle : Icons.circle_outlined,
-              key: ValueKey(isMet),
-              size: 20.sp,
-              color: isMet
-                  ? ColorsManager.success
-                  : ColorsManager.getSecondaryText(context),
-            ),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: isMet
-                    ? ColorsManager.success
-                    : ColorsManager.getSecondaryText(context),
-                decoration: isMet ? TextDecoration.lineThrough : null,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildPasswordRequirements(S s, bool isDark) =>
+      PasswordRequirementsCard(
+        hasMinLength: _hasMinLength,
+        hasUppercase: _hasUppercase,
+        hasNumber: _hasNumber,
+        hasSpecialChar: _hasSpecialChar,
+        showMatch: _confirmPasswordController.text.isNotEmpty,
+        passwordsMatch: _passwordsMatch,
+      );
 
   Widget _buildChangePasswordButton(
     BuildContext context,
@@ -553,77 +413,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                 );
               }
             },
-    );
-  }
-}
-
-class _HeaderPainter extends CustomPainter {
-  final double animation;
-  final bool isDark;
-
-  const _HeaderPainter({required this.animation, required this.isDark});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final color = isDark ? ColorsManager.darkScaffold : Colors.white;
-    final paint = Paint()
-      ..color = color.withValues(alpha: 0.08)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    for (int i = 0; i < 2; i++) {
-      final path = Path();
-      final offset = animation * size.width;
-      for (double x = -size.width; x < size.width * 2; x += 10) {
-        final y =
-            size.height * 0.5 + math.sin((x + offset) / 40 + (i * 0.5)) * 15;
-        if (x == -size.width) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _HeaderPainter oldDelegate) =>
-      animation != oldDelegate.animation;
-}
-
-class _AnimatedItem extends StatelessWidget {
-  final AnimationController controller;
-  final int index;
-  final Widget child;
-
-  const _AnimatedItem({
-    required this.controller,
-    required this.index,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final delay = (index * 0.08).clamp(0.0, 0.7);
-    final end = (delay + 0.3).clamp(delay + 0.1, 1.0);
-
-    final animation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: controller,
-        curve: Interval(delay, end, curve: Curves.easeOut),
-      ),
-    );
-
-    return FadeTransition(
-      opacity: animation,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0, 0.3),
-          end: Offset.zero,
-        ).animate(animation),
-        child: child,
-      ),
     );
   }
 }
