@@ -25,11 +25,11 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-08` | Profile (`features/profile`) | 52 | `[x]` | Cleared all 51 analyzer issues (14 `withOpacity`, `onReorderItem`, `SharePlus.instance.share`, 24 unused/spread/brace fixes, dead `_buildSocialLinks`/`_buildSocialButton`/`_launchWhatsApp`, `isClosed` guards in `LocaleCubit` & `NotificationsCubit`), added `profile_models_test.dart`. |
 | `SPEC-09` | Notifications (`features/notifications`) | 10 | `[x]` | Cleared all 22 analyzer issues (16 `withOpacity`, 6 unused/duplicate imports), added `notifications_models_test.dart`. |
 | `SPEC-10` | Chat & SignalR (`features/chat`) | 8 | `[x]` | Cleared all 11 analyzer issues (7 duplicate imports, unused local, `mounted` & `context.mounted` guards), added `chat_models_test.dart`. |
-| `SPEC-11` | Trainer & Trainees (`features/trainer`, `features/trainees`) | 39 | `[ ]` | Merge/clarify boundaries, Clean Arch + DI module hygiene, modular widgets, tests. |
-| `SPEC-12` | Trainer Requests (`features/trainer_requests`) | 12 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
-| `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
+| `SPEC-11` | Trainer & Trainees (`features/trainer`, `features/trainees`) | 39 | `[x]` | Cleared all 15 analyzer issues (10 unused/duplicate imports & spread fix, unused `_filterStatus`, 4 `context.mounted` guards), added `trainer_models_test.dart`. |
+| `SPEC-12` | Trainer Requests (`features/trainer_requests`) | 12 | `[x]` | Cleared all 8 analyzer issues (unused/duplicate imports), added `trainer_requests_models_test.dart`. |
+| `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[x]` | Cleared all 42 analyzer issues (22 `withOpacity`, 19 unused/duplicate imports, missing `@override`), added `user_requests_models_test.dart`. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-10` (**11 / 14 specs closed**)
-- **Next Up**: `SPEC-11` — Trainer & Trainees (`features/trainer`, `features/trainees`)
-- **Remaining**: `SPEC-11` through `SPEC-13` (3 specs)
+- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-13` (**14 / 14 specs closed — All Specs Complete**)
+- **Next Up**: None (all baseline specs verified, tested, committed, and pushed)
+- **Remaining**: 0 specs remaining (incremental widget/style modularization and deeper widget tests can continue per feature branch as needed)

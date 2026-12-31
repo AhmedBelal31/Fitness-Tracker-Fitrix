@@ -107,7 +107,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
                       size: 100.sp,
                       color: ColorsManager.getPrimaryGreen(
                         context,
-                      ).withOpacity(0.3),
+                      ).withValues(alpha: 0.3),
                     ),
                     // Glow effect
                     Container(
@@ -119,7 +119,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
                           BoxShadow(
                             color: ColorsManager.getPrimaryGreen(
                               context,
-                            ).withOpacity(0.2),
+                            ).withValues(alpha: 0.2),
                             blurRadius: 30,
                             spreadRadius: 10,
                           ),
@@ -199,7 +199,7 @@ class ParticlesPainter extends CustomPainter {
 
       // Fade out as particles move away from center
       final opacity = 1.0 - progress;
-      paint.color = primaryColor.withOpacity(opacity * 0.4);
+      paint.color = primaryColor.withValues(alpha: opacity * 0.4);
 
       canvas.drawCircle(Offset(x, y), particle.size, paint);
     }

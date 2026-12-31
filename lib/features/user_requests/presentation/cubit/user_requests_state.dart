@@ -1,4 +1,3 @@
-import 'package:equatable/equatable.dart';
 import '../../data/trainer.dart';
 import '../../data/user_request.dart';
 

@@ -115,16 +115,7 @@ import 'trainer_card.dart';
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/theming/app_colors.dart';
-import '../../../../../generated/l10n.dart';
 import '../../../../core/helpers/snackbar_manager.dart';
-import '../cubit/user_requests_cubit.dart';
-import '../cubit/user_requests_state.dart';
-import 'empty_state_widget.dart';
-import 'trainer_card.dart';
 
 class AllTrainersTab extends StatefulWidget {
   final TextEditingController searchController;

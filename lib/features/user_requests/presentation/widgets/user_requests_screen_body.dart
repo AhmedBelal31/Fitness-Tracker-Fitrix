@@ -110,7 +110,9 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
                   gradient: LinearGradient(
                     colors: [
                       Colors.transparent,
-                      ColorsManager.getPrimaryGreen(context).withOpacity(0.2),
+                      ColorsManager.getPrimaryGreen(
+                        context,
+                      ).withValues(alpha: 0.2),
                       Colors.transparent,
                     ],
                   ),

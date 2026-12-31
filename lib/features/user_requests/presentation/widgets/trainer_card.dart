@@ -28,7 +28,7 @@ class TrainerCard extends StatelessWidget {
               radius: 20.r,
               backgroundColor: ColorsManager.getPrimaryGreen(
                 context,
-              ).withOpacity(0.1),
+              ).withValues(alpha: 0.1),
               backgroundImage: trainer.image != null
                   ? NetworkImage(trainer.image!)
                   : null,
@@ -130,14 +130,14 @@ class TrainerCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: trainer.hasRequestPending
-              ? ColorsManager.warning.withOpacity(0.3)
-              : ColorsManager.getPrimaryGreen(context).withOpacity(0.15),
+              ? ColorsManager.warning.withValues(alpha: 0.3)
+              : ColorsManager.getPrimaryGreen(context).withValues(alpha: 0.15),
           width: 1.5,
         ),
         boxShadow: isDark
             ? [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -159,14 +159,14 @@ class TrainerCard extends StatelessWidget {
                         border: Border.all(
                           color: ColorsManager.getPrimaryGreen(
                             context,
-                          ).withOpacity(0.3),
+                          ).withValues(alpha: 0.3),
                           width: 2.5,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: ColorsManager.getPrimaryGreen(
                               context,
-                            ).withOpacity(0.2),
+                            ).withValues(alpha: 0.2),
                             blurRadius: 8,
                             spreadRadius: 1,
                           ),
@@ -176,7 +176,7 @@ class TrainerCard extends StatelessWidget {
                         radius: 36.r,
                         backgroundColor: ColorsManager.getPrimaryGreen(
                           context,
-                        ).withOpacity(0.1),
+                        ).withValues(alpha: 0.1),
                         backgroundImage: trainer.image != null
                             ? NetworkImage(trainer.image!)
                             : null,
@@ -210,7 +210,7 @@ class TrainerCard extends StatelessWidget {
                                   (trainer.gender == 1
                                           ? ColorsManager.blue
                                           : Colors.pink.shade400)
-                                      .withOpacity(0.3),
+                                      .withValues(alpha: 0.3),
                               blurRadius: 6,
                               spreadRadius: 1,
                             ),
@@ -255,13 +255,19 @@ class TrainerCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   colors: [
-                                    ColorsManager.warning.withOpacity(0.2),
-                                    ColorsManager.warning.withOpacity(0.15),
+                                    ColorsManager.warning.withValues(
+                                      alpha: 0.2,
+                                    ),
+                                    ColorsManager.warning.withValues(
+                                      alpha: 0.15,
+                                    ),
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(8.r),
                                 border: Border.all(
-                                  color: ColorsManager.warning.withOpacity(0.4),
+                                  color: ColorsManager.warning.withValues(
+                                    alpha: 0.4,
+                                  ),
                                   width: 1,
                                 ),
                               ),
@@ -296,7 +302,7 @@ class TrainerCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: ColorsManager.getPrimaryGreen(
                                   context,
-                                ).withOpacity(0.1),
+                                ).withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(6.r),
                               ),
                               child: Icon(
@@ -330,7 +336,7 @@ class TrainerCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: ColorsManager.getPrimaryGreen(
                                   context,
-                                ).withOpacity(0.1),
+                                ).withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(6.r),
                               ),
                               child: Icon(
@@ -366,7 +372,7 @@ class TrainerCard extends StatelessWidget {
                   Colors.transparent,
                   ColorsManager.getPrimaryGreen(
                     context,
-                  ).withOpacity(isDark ? 0.2 : 0.15),
+                  ).withValues(alpha: isDark ? 0.2 : 0.15),
                   Colors.transparent,
                 ],
               ),
