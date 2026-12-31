@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../theming/app_colors.dart';
-import '../../../theming/styles.dart';
 
 // class AppDropdownField extends StatefulWidget {
 //   final String label;
@@ -47,7 +46,7 @@ import '../../../theming/styles.dart';
 //             boxShadow: _isOpen
 //                 ? [
 //                     BoxShadow(
-//                       color: ColorsManager.primaryGreen.withOpacity(0.2),
+//                       color: ColorsManager.primaryGreen.withValues(alpha: 0.2),
 //                       blurRadius: 8,
 //                       spreadRadius: 2,
 //                     ),
@@ -178,7 +177,7 @@ class _AppDropdownFieldState extends State<AppDropdownField> {
                 : [],
           ),
           child: DropdownButtonFormField<String>(
-            value: widget.value,
+            initialValue: widget.value,
             hint: Text(
               widget.hintText,
               style: TextStyle(

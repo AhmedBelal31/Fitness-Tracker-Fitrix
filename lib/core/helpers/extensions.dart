@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:fitrix/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import '../enums/animation_type.dart';

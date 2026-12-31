@@ -57,7 +57,6 @@ class NotificationService {
                       log("⚠️ Timeout while subscribing to topic 'all'");
                     },
                   );
-              ;
               log("✅ Subscribed to topic 'all' after token refresh");
             }
           });
@@ -106,7 +105,6 @@ class NotificationService {
         priority: Priority.high,
       ),
     );
-    print("Notification: ${notification.title} ${notification.body}");
     await _flutterLocalNotificationsPlugin.show(
       0,
       notification.title,

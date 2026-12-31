@@ -12,7 +12,6 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/chat/presentation/screens/chat_screen.dart';
 import '../../features/chat/presentation/screens/conversations_screen.dart';
 import '../../features/exercises/data/models/exercise_model.dart';
-import '../../features/exercises/data/models/section_model.dart';
 import '../../features/exercises/presentation/cubit/custom_exercises_cubit.dart';
 import '../../features/exercises/presentation/cubit/exercises_cubit.dart';
 import '../../features/exercises/presentation/cubit/sections_cubit.dart';
@@ -31,8 +30,7 @@ import '../../features/profile/presentation/screens/about_screen.dart';
 import '../../features/profile/presentation/screens/change_password_screen.dart';
 import '../../features/profile/presentation/screens/contact_support_screen.dart';
 import '../../features/profile/presentation/screens/privacy_policy_screen.dart';
-import '../../features/profile/presentation/screens/terms_conditions_screen.dart'
-    hide PrivacyPolicyScreen;
+import '../../features/profile/presentation/screens/terms_conditions_screen.dart';
 import '../../features/profile/presentation/screens/update_profile.dart';
 import '../../features/trainer/data/models/trainee_data.dart';
 import '../../features/trainer/presentation/screens/create_workout_for_client_screen.dart';
@@ -47,7 +45,6 @@ import 'export_routes.dart';
 class AppRouter {
   Route generateRoute(RouteSettings settings) {
     final name = settings.name;
-    final args = settings.arguments;
 
     Widget screen;
 
@@ -164,9 +161,6 @@ class AppRouter {
             child: CreateCustomExerciseScreen(sectionId: sectionId),
           ),
         );
-
-      case Routes.customExercises:
-        return MaterialPageRoute(builder: (_) => const CustomExercisesScreen());
 
       case Routes.privacyPolicyScreen:
         return MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen());

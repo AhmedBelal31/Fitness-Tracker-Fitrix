@@ -41,8 +41,8 @@ import '../../theming/app_colors.dart';
 //             ? [
 //                 BoxShadow(
 //                   color: isDark
-//                       ? ColorsManager.darkPrimaryGreen.withOpacity(0.3)
-//                       : ColorsManager.primaryGreen.withOpacity(0.3),
+//                       ? ColorsManager.darkPrimaryGreen.withValues(alpha: 0.3)
+//                       : ColorsManager.primaryGreen.withValues(alpha: 0.3),
 //                   blurRadius: isDark ? 16 : 12,
 //                   spreadRadius: isDark ? 1 : 2,
 //                   offset: Offset(0, isDark ? 0 : 6),
@@ -124,7 +124,6 @@ import '../../theming/app_colors.dart';
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;

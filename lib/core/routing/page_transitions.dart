@@ -7,9 +7,9 @@ class PageTransitions {
     RouteSettings? settings,
   }) {
     return PageRouteBuilder(
-      pageBuilder: (_, __, ___) => screen,
+      pageBuilder: (_, _, _) => screen,
       transitionDuration: const Duration(milliseconds: 800),
-      transitionsBuilder: (_, animation, __, child) {
+      transitionsBuilder: (_, animation, _, child) {
         final slideTween = Tween(
           begin: const Offset(0.0, 1.0),
           end: Offset.zero,
@@ -52,11 +52,6 @@ class PageTransitions {
           begin: beginOffset,
           end: Offset.zero,
         ).chain(CurveTween(curve: Curves.easeInOutCubic));
-
-        final fadeTween = Tween(
-          begin: 0.0,
-          end: 1.0,
-        ).chain(CurveTween(curve: Curves.easeIn));
 
         final scaleTween = Tween(
           begin: 0.92,

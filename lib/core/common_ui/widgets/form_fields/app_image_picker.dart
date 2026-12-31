@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../generated/l10n.dart';
 import '../../../theming/app_colors.dart';
-import '../../../theming/styles.dart';
 
 // class AppImagePicker extends StatelessWidget {
 //   final File? selectedImage;
@@ -79,12 +78,6 @@ import '../../../theming/styles.dart';
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
-import '../../../../../core/theming/app_colors.dart';
-import '../../../../../generated/l10n.dart';
 
 class AppImagePicker extends StatelessWidget {
   final File? selectedImage;

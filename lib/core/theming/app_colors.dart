@@ -247,7 +247,7 @@ class ColorsManager {
 
   static Color getIconColor(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? Colors.white.withOpacity(0.6) : grey500;
+    return isDark ? Colors.white.withValues(alpha: 0.6) : grey500;
   }
 
   // 🎨 ADAPTIVE GRADIENTS WITH VARIANTS
@@ -437,13 +437,13 @@ class ColorsManager {
 
       return [
         BoxShadow(
-          color: glowColor.withOpacity(0.4),
+          color: glowColor.withValues(alpha: 0.4),
           blurRadius: 30,
           spreadRadius: 5,
           offset: const Offset(0, 0),
         ),
         BoxShadow(
-          color: glowColor.withOpacity(0.3),
+          color: glowColor.withValues(alpha: 0.3),
           blurRadius: 20,
           spreadRadius: 2,
           offset: const Offset(0, 0),
@@ -452,13 +452,13 @@ class ColorsManager {
     } else {
       return [
         BoxShadow(
-          color: primaryGreen.withOpacity(0.3),
+          color: primaryGreen.withValues(alpha: 0.3),
           blurRadius: 25,
           spreadRadius: 3,
           offset: const Offset(0, 8),
         ),
         BoxShadow(
-          color: lightGreen.withOpacity(0.15),
+          color: lightGreen.withValues(alpha: 0.15),
           blurRadius: 15,
           spreadRadius: 1,
           offset: const Offset(0, 4),
@@ -516,7 +516,7 @@ class ColorsManager {
 
   static final List<BoxShadow> primaryShadow = [
     BoxShadow(
-      color: primaryGreen.withOpacity(0.3),
+      color: primaryGreen.withValues(alpha: 0.3),
       blurRadius: 12,
       spreadRadius: 2,
       offset: const Offset(0, 6),
@@ -525,13 +525,13 @@ class ColorsManager {
 
   static final List<BoxShadow> cardShadow = [
     BoxShadow(
-      color: Colors.black.withOpacity(0.08),
+      color: Colors.black.withValues(alpha: 0.08),
       blurRadius: 15,
       spreadRadius: 1,
       offset: const Offset(0, 4),
     ),
     BoxShadow(
-      color: primaryGreen.withOpacity(0.1),
+      color: primaryGreen.withValues(alpha: 0.1),
       blurRadius: 8,
       spreadRadius: 0,
       offset: const Offset(0, 2),
@@ -540,7 +540,7 @@ class ColorsManager {
 
   static final List<BoxShadow> softShadow = [
     BoxShadow(
-      color: Colors.grey.withOpacity(0.1),
+      color: Colors.grey.withValues(alpha: 0.1),
       blurRadius: 10,
       spreadRadius: 1,
       offset: const Offset(0, 3),
@@ -671,7 +671,7 @@ class ColorsManager {
   // 🎯 HELPER METHODS
 
   static Color withOpacity(Color color, double opacity) {
-    return color.withOpacity(opacity);
+    return color.withValues(alpha: opacity);
   }
 
   static Color lighten(Color color, [double amount = 0.1]) {
