@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_colors.dart';
 
 enum DarkThemeVariant {
   classic, // Your current dark theme (green neon)
@@ -72,18 +73,26 @@ extension DarkThemeVariantExtension on DarkThemeVariant {
     }
   }
 
-  List<Color> get gradientColors {
-    switch (this) {
-      case DarkThemeVariant.classic:
-        return [const Color(0xFF5EF38C), const Color(0xFF4ADE80)];
-      case DarkThemeVariant.midnight:
-        return [const Color(0xFF6B8CFF), const Color(0xFF4A5FDC)];
-      case DarkThemeVariant.amoled:
-        return [Colors.grey.shade400, Colors.grey.shade600];
-      case DarkThemeVariant.sunset:
-        return [const Color(0xFFFF6B6B), const Color(0xFFB946FF)];
-      case DarkThemeVariant.forest:
-        return [const Color(0xFF2DD4BF), const Color(0xFF14B8A6)];
-    }
-  }
+  List<Color> get gradientColors => switch (this) {
+    DarkThemeVariant.classic => const [
+      ColorsManager.classicDarkPrimaryGreen,
+      ColorsManager.classicDarkSecondaryGreen,
+    ],
+    DarkThemeVariant.midnight => const [
+      ColorsManager.midnightDarkPrimary,
+      ColorsManager.midnightDarkSecondary,
+    ],
+    DarkThemeVariant.amoled => const [
+      ColorsManager.amoledDarkPrimary,
+      ColorsManager.amoledDarkSecondary,
+    ],
+    DarkThemeVariant.sunset => const [
+      ColorsManager.sunsetDarkPrimary,
+      ColorsManager.sunsetDarkSecondary,
+    ],
+    DarkThemeVariant.forest => const [
+      ColorsManager.forestDarkPrimary,
+      ColorsManager.forestDarkSecondary,
+    ],
+  };
 }
