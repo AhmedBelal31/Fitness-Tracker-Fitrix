@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/routing/routes.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../generated/l10n.dart';
-import '../../../home/presentation/widgets/custom_exercise_widgets/custom_exercises_filter_chips.dart';
-import '../../../home/presentation/widgets/custom_exercise_widgets/custom_exercises_header.dart';
-import '../../../home/presentation/widgets/custom_exercise_widgets/custom_exercises_list.dart';
-import '../../../home/presentation/widgets/custom_exercise_widgets/custom_exercises_search_bar.dart';
-import '../../../home/presentation/widgets/custom_exercise_widgets/deleting_overlay.dart';
-import '../../data/models/exercise_model.dart';
-import '../widgets/custom_exercise_widgets/empty_exercises_state.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/custom_exercises_cubit.dart';
 import '../cubit/custom_exercises_state.dart';
+import '../widgets/custom_exercises/custom_exercises_body.dart';
+import '../widgets/custom_exercises/custom_exercises_fab.dart';
 
 class CustomExercisesScreen extends StatefulWidget {
   const CustomExercisesScreen({super.key});
@@ -23,7 +17,7 @@ class CustomExercisesScreen extends StatefulWidget {
 
 class _CustomExercisesScreenState extends State<CustomExercisesScreen>
     with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
+  late final AnimationController _animationController;
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   String? _selectedDifficulty;
@@ -34,8 +28,7 @@ class _CustomExercisesScreenState extends State<CustomExercisesScreen>
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
-    );
-    _animationController.forward();
+    )..forward();
     _loadCustomExercises();
   }
 
@@ -53,15 +46,11 @@ class _CustomExercisesScreenState extends State<CustomExercisesScreen>
   }
 
   void _handleSearch(String query) {
-    setState(() {
-      _searchQuery = query.toLowerCase();
-    });
+    setState(() => _searchQuery = query.toLowerCase());
   }
 
   void _handleFilterChange(String? difficulty) {
-    setState(() {
-      _selectedDifficulty = difficulty;
-    });
+    setState(() => _selectedDifficulty = difficulty);
     _loadCustomExercises();
   }
 
@@ -74,51 +63,9 @@ class _CustomExercisesScreenState extends State<CustomExercisesScreen>
     _loadCustomExercises();
   }
 
-  void _handleDelete(String exerciseId) {
-    context.read<CustomExercisesCubit>().deleteCustomExercise(exerciseId);
-  }
-
-  void _navigateToExerciseDetails(ExerciseModel exercise) {
-    Navigator.pushNamed(context, Routes.exerciseDetails, arguments: exercise);
-  }
-
   Future<void> _navigateToSelectSection() async {
     final result = await Navigator.pushNamed(context, Routes.selectSection);
-    if (result == true && mounted) {
-      _loadCustomExercises();
-    }
-  }
-
-  List<ExerciseModel> _filterExercises(List<ExerciseModel> exercises) {
-    if (_searchQuery.isEmpty) return exercises;
-
-    return exercises.where((exercise) {
-      final nameMatch = exercise.name.toLowerCase().contains(_searchQuery);
-      final sectionMatch = exercise.sectionName.toLowerCase().contains(
-        _searchQuery,
-      );
-      return nameMatch || sectionMatch;
-    }).toList();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    final isDark =
-        Theme.of(context).brightness == Brightness.dark; // ✅ Theme detection
-
-    return Scaffold(
-      backgroundColor: Theme.of(
-        context,
-      ).scaffoldBackgroundColor, // ✅ Theme-aware
-      body: SafeArea(
-        child: BlocConsumer<CustomExercisesCubit, CustomExercisesState>(
-          listener: _handleStateChanges,
-          builder: (context, state) => _buildBody(context, state, s),
-        ),
-      ),
-      floatingActionButton: _buildFAB(s, isDark), // ✅ Pass theme
-    );
+    if (result == true && mounted) _loadCustomExercises();
   }
 
   void _handleStateChanges(BuildContext context, CustomExercisesState state) {
@@ -137,105 +84,38 @@ class _CustomExercisesScreenState extends State<CustomExercisesScreen>
     }
   }
 
-  Widget _buildBody(BuildContext context, CustomExercisesState state, S s) {
-    List<ExerciseModel>? exercises;
-    bool isDeleting = false;
-    bool isLoading = false;
-
-    if (state is CustomExercisesLoading) {
-      isLoading = true;
-    } else if (state is CustomExercisesLoaded) {
-      exercises = state.exercises;
-    } else if (state is CustomExercisesDeleting) {
-      exercises = state.exercises;
-      isDeleting = true;
-    } else if (state is CustomExercisesError) {
-      exercises = state.exercises;
-    }
-
-    final filteredExercises = exercises != null
-        ? _filterExercises(exercises)
-        : null;
-
-    return Stack(
-      children: [
-        Column(
-          children: [
-            CustomExercisesHeader(onBackPressed: () => Navigator.pop(context)),
-            CustomExercisesSearchBar(
-              controller: _searchController,
-              onSearch: _handleSearch,
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        child: BlocConsumer<CustomExercisesCubit, CustomExercisesState>(
+          listener: _handleStateChanges,
+          builder: (context, state) => CustomExercisesBody(
+            state: state,
+            searchController: _searchController,
+            searchQuery: _searchQuery,
+            selectedDifficulty: _selectedDifficulty,
+            animationController: _animationController,
+            onBackPressed: () => Navigator.pop(context),
+            onSearch: _handleSearch,
+            onFilterChanged: _handleFilterChange,
+            onCreateTap: _navigateToSelectSection,
+            onClearFilters: _clearFilters,
+            onExerciseTap: (exercise) => Navigator.pushNamed(
+              context,
+              Routes.exerciseDetails,
+              arguments: exercise,
             ),
-            CustomExercisesFilterChips(
-              selectedDifficulty: _selectedDifficulty,
-              onFilterChanged: _handleFilterChange,
-            ),
-            Expanded(child: _buildContent(filteredExercises, isLoading, s)),
-          ],
-        ),
-        if (isDeleting) const DeletingOverlay(),
-      ],
-    );
-  }
-
-  Widget _buildContent(List<ExerciseModel>? exercises, bool isLoading, S s) {
-    if (isLoading) {
-      return Center(
-        child: CircularProgressIndicator(
-          color: ColorsManager.getPrimaryGreen(context), // ✅ Theme-aware
-        ),
-      );
-    }
-
-    if (exercises == null || exercises.isEmpty) {
-      final hasFilters = _searchQuery.isNotEmpty || _selectedDifficulty != null;
-      return EmptyExercisesState(
-        onCreateTap: _navigateToSelectSection,
-        hasFilters: hasFilters,
-        onClearFilters: _clearFilters,
-      );
-    }
-
-    return CustomExercisesList(
-      exercises: exercises,
-      onExerciseTap: _navigateToExerciseDetails,
-      onExerciseDelete: _handleDelete,
-      onRefresh: _loadCustomExercises,
-      animationController: _animationController,
-    );
-  }
-
-  Widget _buildFAB(S s, bool isDark) {
-    return ScaleTransition(
-      scale: CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.elasticOut,
-      ),
-      child: FloatingActionButton.extended(
-        onPressed: _navigateToSelectSection,
-        backgroundColor: ColorsManager.getPrimaryGreen(
-          context,
-        ), // ✅ Theme-aware
-        foregroundColor: isDark
-            ? ColorsManager.darkScaffold
-            : Colors.white, // ✅ Theme-aware text
-        elevation: 4,
-        icon: Icon(
-          Icons.add,
-          color: isDark
-              ? ColorsManager.darkScaffold
-              : Colors.white, // ✅ Theme-aware icon
-        ),
-        label: Text(
-          s.create_custom_exercise,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: isDark
-                ? ColorsManager.darkScaffold
-                : Colors.white, // ✅ Theme-aware
+            onExerciseDelete: (id) =>
+                context.read<CustomExercisesCubit>().deleteCustomExercise(id),
+            onRefresh: _loadCustomExercises,
           ),
         ),
+      ),
+      floatingActionButton: CustomExercisesFab(
+        animationController: _animationController,
+        onPressed: _navigateToSelectSection,
       ),
     );
   }
