@@ -47,7 +47,7 @@ class RegisterHeader extends StatelessWidget {
           BoxShadow(
             color: ColorsManager.getPrimaryGreen(
               context,
-            ).withOpacity(isDark ? 0.4 : 0.3),
+            ).withValues(alpha: isDark ? 0.4 : 0.3),
             blurRadius: isDark ? 20 : 15,
             spreadRadius: isDark ? 2 : 1,
             offset: isDark ? const Offset(0, 0) : const Offset(0, 4),

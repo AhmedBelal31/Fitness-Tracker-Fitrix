@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import 'animated_fitness_icon.dart';
 

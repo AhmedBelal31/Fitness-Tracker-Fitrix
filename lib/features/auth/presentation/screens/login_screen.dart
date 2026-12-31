@@ -1,13 +1,9 @@
 import 'package:fitrix/core/di/get_it.dart';
-import 'package:fitrix/core/routing/navigation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/theming/app_colors.dart';
 import '../cubits/login/login_cubit.dart';
 import '../widgets/login_widgets/login_listener.dart';
 import '../widgets/login_widgets/login_screen_body.dart';
-import '../../../../core/routing/routes.dart';
-import 'dart:developer' as dev;
 
 // class LoginScreen extends StatelessWidget {
 //   const LoginScreen({super.key});
@@ -89,8 +85,6 @@ import 'dart:developer' as dev;
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

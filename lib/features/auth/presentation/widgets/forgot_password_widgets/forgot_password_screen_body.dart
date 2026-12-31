@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/common_ui/widgets/custom_button.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import '../../cubits/forget_password/forgot_password_cubit.dart';
 import '../../cubits/forget_password/forgot_password_state.dart';
@@ -58,8 +57,12 @@ class _ForgotPasswordScreenBodyState extends State<ForgotPasswordScreenBody> {
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          ColorsManager.darkPrimaryGreen.withOpacity(0.05),
-                          ColorsManager.darkSecondaryGreen.withOpacity(0.02),
+                          ColorsManager.darkPrimaryGreen.withValues(
+                            alpha: 0.05,
+                          ),
+                          ColorsManager.darkSecondaryGreen.withValues(
+                            alpha: 0.02,
+                          ),
                           Colors.transparent,
                         ],
                       ),
@@ -197,7 +200,7 @@ class _ForgotPasswordScreenBodyState extends State<ForgotPasswordScreenBody> {
                     boxShadow: isDark
                         ? [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.4),
+                              color: Colors.black.withValues(alpha: 0.4),
                               blurRadius: 12,
                               spreadRadius: 0,
                               offset: const Offset(0, 2),
@@ -205,7 +208,7 @@ class _ForgotPasswordScreenBodyState extends State<ForgotPasswordScreenBody> {
                           ]
                         : [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withValues(alpha: 0.1),
                               blurRadius: 8,
                               spreadRadius: 0,
                               offset: const Offset(0, 2),

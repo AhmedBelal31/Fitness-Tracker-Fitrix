@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/common_ui/widgets/app_logger.dart';
 import '../../../../../core/networking/token_manager.dart';
+import '../../../../../core/services/hive_service.dart';
 import '../../../data/models/params/complete_profile_params.dart';
 import '../../../domain/repositories/profile_repository/profile_repository.dart';
 import 'complete_profile_state.dart';
-import 'dart:developer' as dev;
-import 'package:fitrix/core/services/hive_service.dart';
 
 class CompleteProfileCubit extends Cubit<CompleteProfileState> {
   final ProfileRepository _repository;
@@ -14,38 +14,25 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
   CompleteProfileCubit(this._repository) : super(const CompleteProfileState());
 
   Future<void> submitProfile(CompleteProfileParams params) async {
+    if (state.isLoading) return;
     emit(state.copyWith(isLoading: true, errorMessage: null, isSuccess: false));
 
     final result = await _repository.completeProfile(params);
+    if (isClosed) return;
 
-    result.fold(
-      (failure) {
-        dev.log(
-          '❌ Profile completion failed: ${failure.errorMessage}',
-          name: 'CompleteProfileCubit',
-        );
+    await result.fold(
+      (failure) async {
+        AppLogger.w('Profile completion failed');
         emit(
           state.copyWith(isLoading: false, errorMessage: failure.errorMessage),
         );
       },
       (profileModel) async {
-        dev.log(
-          '✅ Profile completed successfully',
-          name: 'CompleteProfileCubit',
-        );
-
-        // 👇 Save updated profile to Hive
         await _hiveService.saveProfile(profileModel);
-
-        // 👇 Cache user role
         if (profileModel.role != null) {
           await _tokenManager.saveUserRole(profileModel.role!);
-          dev.log(
-            '💾 User role cached: ${profileModel.role}',
-            name: 'CompleteProfileCubit',
-          );
         }
-
+        if (isClosed) return;
         emit(
           state.copyWith(
             isLoading: false,

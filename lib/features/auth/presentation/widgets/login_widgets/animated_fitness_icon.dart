@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/theming/app_colors.dart';
-import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 class PulsingFitnessIcon extends StatefulWidget {
@@ -301,10 +300,10 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 //                   shape: BoxShape.circle,
 //                   gradient: RadialGradient(
 //                     colors: [
-//                       ColorsManager.darkPrimaryGreen.withOpacity(
+//                       ColorsManager.darkPrimaryGreen.withValues(alpha:
 //                         0.2 * _pulseAnimation.value,
 //                       ),
-//                       ColorsManager.darkSecondaryGreen.withOpacity(
+//                       ColorsManager.darkSecondaryGreen.withValues(alpha:
 //                         0.1 * _pulseAnimation.value,
 //                       ),
 //                       Colors.transparent,
@@ -327,7 +326,7 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 //                   // 🎨 Adaptive shadow/glow effect
 //                   boxShadow: [
 //                     BoxShadow(
-//                       color: ColorsManager.getPrimaryGreen(context).withOpacity(
+//                       color: ColorsManager.getPrimaryGreen(context).withValues(alpha:
 //                         isDark
 //                             ? 0.4 * _pulseAnimation.value
 //                             : 0.3 * _pulseAnimation.value,
@@ -343,7 +342,7 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 //                     // Additional light glow for dark mode
 //                     if (isDark)
 //                       BoxShadow(
-//                         color: ColorsManager.darkAccentGreen.withOpacity(
+//                         color: ColorsManager.darkAccentGreen.withValues(alpha:
 //                           0.2 * _pulseAnimation.value,
 //                         ),
 //                         blurRadius: 15 * _pulseAnimation.value,
@@ -358,7 +357,7 @@ class _PulsingFitnessIconState extends State<PulsingFitnessIcon>
 //                     // 🎨 Subtle border for dark mode
 //                     border: isDark
 //                         ? Border.all(
-//                             color: ColorsManager.darkAccentGreen.withOpacity(
+//                             color: ColorsManager.darkAccentGreen.withValues(alpha:
 //                               0.3,
 //                             ),
 //                             width: 2,

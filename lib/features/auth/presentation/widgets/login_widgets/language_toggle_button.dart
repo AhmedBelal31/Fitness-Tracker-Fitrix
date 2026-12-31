@@ -23,19 +23,21 @@ class LanguageToggleButton extends StatelessWidget {
             decoration: BoxDecoration(
               // 🎨 Adaptive background
               color: isDark
-                  ? ColorsManager.darkSurface.withOpacity(0.8)
+                  ? ColorsManager.darkSurface.withValues(alpha: 0.8)
                   : ColorsManager.lightBackground,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: ColorsManager.getPrimaryGreen(context).withOpacity(0.3),
+                color: ColorsManager.getPrimaryGreen(
+                  context,
+                ).withValues(alpha: 0.3),
                 width: 1.5,
               ),
               // 🌟 Subtle shadow in light mode, glow in dark mode
               boxShadow: [
                 BoxShadow(
                   color: isDark
-                      ? ColorsManager.darkPrimaryGreen.withOpacity(0.1)
-                      : Colors.black.withOpacity(0.05),
+                      ? ColorsManager.darkPrimaryGreen.withValues(alpha: 0.1)
+                      : Colors.black.withValues(alpha: 0.05),
                   blurRadius: isDark ? 8 : 4,
                   spreadRadius: 0,
                   offset: const Offset(0, 2),

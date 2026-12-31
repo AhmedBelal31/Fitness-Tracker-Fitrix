@@ -16,7 +16,7 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | --- | --- | ---: | :---: | --- |
 | `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[x]` | Hardened CI (`Flutter 3.47.4` + analyze gate), `AppLogger`, `CancellableRepo` (per-instance token), `ApiService` (30s timeouts), `ApiEndpoints.chatHubUrl`, `HiveService` (corruption recovery & PII-free), `SignalRService`, `ThemeCubit` (`EnumName`), `SnackBarManager`, `AuthInterceptor` (single-flight `Completer` + retry-once), `RepositoryHelper` (`CancelledFailure`), `ServerFailure` (HTML sanitize), `TokenManager` (`flutter_secure_storage` + legacy migration), `DarkThemeVariant` (`ColorsManager` tokens), `MyBlocObserver` (PII-free `AppLogger`). Large legacy catalogs (`app_colors.dart`, `styles.dart`, `app_theme.dart`) trimmed incrementally per feature spec. |
 | `SPEC-01` | App Entry & Splash (`main.dart`, `fitrix_app.dart`, `features/splash`) | 6 | `[x]` | Hardened `main.dart` (safe non-critical service init, no raw FCM token logs, `await setupServiceLocator()`), cleaned `fitrix_app.dart` (removed commented block & unused import, wired `messengerKey`, Dart 3 `resolveThemeMode`), fixed `splash_screen.dart` & `splash_listener.dart` (`mounted` guards, removed `_navigationRoute` & `dev.log`), replaced 16 `withOpacity` calls in `splash_screen_body.dart`, added `fitrix_app_test.dart`. |
-| `SPEC-02` | Auth (`features/auth`) | 62 | `[ ]` | Clean layer boundaries, secure token handling, form validators, `Either<Failure, T>`, modular widgets (`<= 150L`), AR+EN L10n, Cubit + widget tests. |
+| `SPEC-02` | Auth (`features/auth`) | 62 | `[x]` | Cleared all 24 analyzer issues (18 `withOpacity` -> `withValues(alpha:)`, unused/duplicate imports, doc comment), added `isClosed` + duplicate-submit guards in `ForgotPasswordCubit` & `CompleteProfileCubit` (replaced `dev.log` with `AppLogger`), added `auth_params_and_models_test.dart`. |
 | `SPEC-03` | Host & Navigation Shell (`features/host`) | 10 | `[ ]` | Bottom nav shell, route-scoped `BlocProvider`s, lifecycle hygiene, widget decomposition & tests. |
 | `SPEC-04` | Home (`features/home`) | 37 | `[ ]` | Remove business logic from UI, `Skeletonizer` loading, `BlocSelector` scoping, modular widgets, stale/cancel guards & tests. |
 | `SPEC-05` | Exercises (`features/exercises`) | 44 | `[ ]` | Search/filter request cancellation + monotonic ID guard, lazy lists, image decode memory bounds, modular widgets & tests. |
@@ -30,6 +30,6 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` Core + `SPEC-01` Entry/Splash (**2 / 14 specs closed**)
-- **Next Up**: `SPEC-02` — Auth (`features/auth`)
-- **Remaining**: `SPEC-02` through `SPEC-13` (12 specs)
+- **Completed**: `.agents/` Setup + `SPEC-00` Core + `SPEC-01` Entry/Splash + `SPEC-02` Auth (**3 / 14 specs closed**)
+- **Next Up**: `SPEC-03` — Host & Navigation Shell (`features/host`)
+- **Remaining**: `SPEC-03` through `SPEC-13` (11 specs)

@@ -33,8 +33,10 @@ class RegisterScreenBody extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        ColorsManager.darkPrimaryGreen.withOpacity(0.06),
-                        ColorsManager.darkSecondaryGreen.withOpacity(0.03),
+                        ColorsManager.darkPrimaryGreen.withValues(alpha: 0.06),
+                        ColorsManager.darkSecondaryGreen.withValues(
+                          alpha: 0.03,
+                        ),
                         Colors.transparent,
                       ],
                     ),

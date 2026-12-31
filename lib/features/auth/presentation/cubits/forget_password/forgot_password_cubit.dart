@@ -8,8 +8,10 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
     : super(const ForgotPasswordState());
 
   Future<void> submit(String email) async {
+    if (state.isLoading) return;
     emit(state.copyWith(isLoading: true, errorMessage: null, isSuccess: false));
     final result = await _authRepository.forgotPassword(email);
+    if (isClosed) return;
     result.fold(
       (failure) => emit(
         state.copyWith(isLoading: false, errorMessage: failure.errorMessage),

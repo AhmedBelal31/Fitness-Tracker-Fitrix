@@ -122,7 +122,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return ServerFailure.fromDioException(e);
   }
 
-  /// Convert error model field errors to simple Map<String, String>
+  /// Convert error model field errors to simple `Map<String, String>`
   Map<String, String>? _convertToFieldErrorMap(
     Map<String, List<String>>? errors,
   ) {
