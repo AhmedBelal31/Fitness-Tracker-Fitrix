@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../../../exercises/data/models/exercise_model.dart';
 import '../../data/workout_session_model.dart';
@@ -163,7 +162,7 @@ import '../cubit/workouts_state.dart';
 //                 decoration: BoxDecoration(
 //                   color: isCompleted
 //                       ? Colors.grey[200]
-//                       : ColorsManager.primaryGreen.withOpacity(0.1),
+//                       : ColorsManager.primaryGreen.withValues(alpha: 0.1),
 //                   borderRadius: BorderRadius.circular(12.r),
 //                 ),
 //                 child: Icon(
@@ -732,19 +731,18 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
     );
 
     if (confirmed == true) {
+      if (!mounted) return;
       context.read<WorkoutsCubit>().createWorkoutSession(
         date: DateTime.now(),
         notes: null,
       );
 
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(s.session_created),
-            backgroundColor: ColorsManager.success,
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(s.session_created),
+          backgroundColor: ColorsManager.success,
+        ),
+      );
 
       Navigator.of(context).pop();
     }

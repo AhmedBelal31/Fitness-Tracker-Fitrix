@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -1329,7 +1327,6 @@ class _UserWorkoutsScreenState extends State<UserWorkoutsScreen>
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -1406,7 +1403,7 @@ class _UserWorkoutsScreenState extends State<UserWorkoutsScreen>
               _pendingNavigationSessionId = null;
 
               Future.delayed(const Duration(milliseconds: 1600), () {
-                if (mounted) {
+                if (context.mounted) {
                   Navigator.pushNamed(
                     context,
                     Routes.workoutDetails,
@@ -1497,7 +1494,7 @@ class _UserWorkoutsScreenState extends State<UserWorkoutsScreen>
                           entry.value,
                           entry.key,
                         );
-                      }).toList(),
+                      }),
                   ],
                 ),
               );
@@ -2108,7 +2105,7 @@ class _UserWorkoutsScreenState extends State<UserWorkoutsScreen>
             date: date,
             notes: notes,
           );
-
+          if (!mounted) return;
           final state = context.read<WorkoutsCubit>().state;
           if (state is WorkoutSessionLoaded) {
             setState(() {

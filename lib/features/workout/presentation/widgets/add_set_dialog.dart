@@ -187,10 +187,12 @@ class _AddSetDialogState extends State<AddSetDialog> {
                             keyboardType: TextInputType.number,
                             prefixIcon: Icons.repeat,
                             validator: (value) {
-                              if (value == null || value.isEmpty)
+                              if (value == null || value.isEmpty) {
                                 return s.please_enter_reps;
-                              if (int.tryParse(value) == null)
+                              }
+                              if (int.tryParse(value) == null) {
                                 return s.please_enter_valid_number;
+                              }
                               return null;
                             },
                           ),
@@ -208,10 +210,12 @@ class _AddSetDialogState extends State<AddSetDialog> {
                             ),
                             prefixIcon: Icons.fitness_center,
                             validator: (value) {
-                              if (value == null || value.isEmpty)
+                              if (value == null || value.isEmpty) {
                                 return s.please_enter_weight;
-                              if (double.tryParse(value) == null)
+                              }
+                              if (double.tryParse(value) == null) {
                                 return s.please_enter_valid_number;
+                              }
                               return null;
                             },
                           ),

@@ -232,7 +232,6 @@ import 'workout_repository.dart';
 // }
 import 'dart:developer' as dev;
 import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
 
 class WorkoutRepositoryImpl implements WorkoutRepository {
   final ApiService apiService;

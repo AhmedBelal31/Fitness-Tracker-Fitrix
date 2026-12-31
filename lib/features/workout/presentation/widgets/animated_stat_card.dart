@@ -87,15 +87,15 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                   borderRadius: BorderRadius.circular(16.r),
                   boxShadow: [
                     BoxShadow(
-                      color: widget.color.withOpacity(
-                        0.2 * _scaleAnimation.value,
+                      color: widget.color.withValues(
+                        alpha: 0.2 * _scaleAnimation.value,
                       ),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
                   ],
                   border: Border.all(
-                    color: widget.color.withOpacity(0.3),
+                    color: widget.color.withValues(alpha: 0.3),
                     width: 1.5,
                   ),
                 ),
@@ -105,11 +105,11 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                     Container(
                       padding: EdgeInsets.all(12.w),
                       decoration: BoxDecoration(
-                        color: widget.color.withOpacity(0.1),
+                        color: widget.color.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: widget.color.withOpacity(0.3),
+                            color: widget.color.withValues(alpha: 0.3),
                             blurRadius: 8 * _scaleAnimation.value,
                             spreadRadius: 2,
                           ),

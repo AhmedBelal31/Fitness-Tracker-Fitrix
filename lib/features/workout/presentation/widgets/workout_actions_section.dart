@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../../domain/entities/workout_session_entity.dart';
 import '../cubit/workouts_cubit.dart';
@@ -51,8 +50,9 @@ class WorkoutActionsSection extends StatelessWidget {
       child: ElevatedButton.icon(
         onPressed: () async {
           await timerManager.startWorkout();
-          if (context.mounted)
+          if (context.mounted) {
             context.read<WorkoutsCubit>().startWorkoutSession(workoutId);
+          }
         },
         icon: Icon(
           Icons.play_arrow,
@@ -85,11 +85,12 @@ class WorkoutActionsSection extends StatelessWidget {
       child: ElevatedButton.icon(
         onPressed: () async {
           await timerManager.stopWorkout();
-          if (context.mounted)
+          if (context.mounted) {
             context.read<WorkoutsCubit>().completeWorkoutSession(
               workoutId,
               null,
             );
+          }
         },
         icon: Icon(
           Icons.check_circle,

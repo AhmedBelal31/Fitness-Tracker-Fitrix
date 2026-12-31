@@ -1,6 +1,5 @@
-import 'package:equatable/equatable.dart';
-
 import '../../data/workout_session_model.dart';
+
 //
 // abstract class WorkoutsState extends Equatable {
 //   const WorkoutsState();

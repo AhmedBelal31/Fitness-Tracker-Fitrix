@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import 'package:intl/intl.dart';
 
@@ -412,12 +411,6 @@ import 'package:intl/intl.dart';
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
-import '../../../../generated/l10n.dart';
-import 'package:intl/intl.dart';
 
 class CreateWorkoutDialog extends StatefulWidget {
   final Function(DateTime date, String? notes) onConfirm;

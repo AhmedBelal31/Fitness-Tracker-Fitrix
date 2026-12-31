@@ -63,19 +63,15 @@ class _TrainerWorkoutsScreenState extends State<TrainerWorkoutsScreen> {
               SizedBox(height: 16.h),
 
               if (workouts.isNotEmpty)
-                ...workouts
-                    .asMap()
-                    .entries
-                    .map(
-                      (entry) => Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
-                        child: RecentWorkoutCard(
-                          workout: entry.value,
-                          index: entry.key,
-                        ),
-                      ),
-                    )
-                    .toList()
+                ...workouts.asMap().entries.map(
+                  (entry) => Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: RecentWorkoutCard(
+                      workout: entry.value,
+                      index: entry.key,
+                    ),
+                  ),
+                )
               else
                 _buildEmptyState(s),
             ],

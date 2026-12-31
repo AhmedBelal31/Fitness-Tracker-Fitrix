@@ -26,7 +26,7 @@ class WorkoutExerciseCard extends StatelessWidget {
 
     // Sort sets by setNumber
     final sortedSets = List<ExerciseSetEntity>.from(workoutExercise.sets)
-      ..sort((a, b) => (a.setNumber ?? 0).compareTo(b.setNumber ?? 0));
+      ..sort((a, b) => a.setNumber.compareTo(b.setNumber));
 
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
@@ -169,11 +169,11 @@ class WorkoutExerciseCard extends StatelessWidget {
   void _showAddSetDialog(BuildContext context) {
     // Get next set number based on sorted list
     final sortedSets = List<ExerciseSetEntity>.from(workoutExercise.sets)
-      ..sort((a, b) => (a.setNumber ?? 0).compareTo(b.setNumber ?? 0));
+      ..sort((a, b) => a.setNumber.compareTo(b.setNumber));
 
     final nextSetNumber = sortedSets.isEmpty
         ? 1
-        : (sortedSets.last.setNumber ?? 0) + 1;
+        : sortedSets.last.setNumber + 1;
 
     showDialog(
       context: context,

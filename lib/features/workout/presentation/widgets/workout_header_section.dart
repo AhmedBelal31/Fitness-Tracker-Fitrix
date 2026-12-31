@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../../domain/entities/workout_session_entity.dart';
 import 'dart:math' as math;
@@ -264,7 +263,6 @@ class WorkoutHeaderPainter extends CustomPainter {
     // Create multiple radial gradients for mesh effect
     for (int i = 0; i < 5; i++) {
       final angle = (progress + (i * 0.2)) * math.pi * 2;
-      final radius = size.width * (0.4 + (i * 0.15));
       final centerX = size.width * (0.5 + math.cos(angle) * 0.3);
       final centerY = size.height * (0.5 + math.sin(angle) * 0.3);
 

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/get_it.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../../../exercises/presentation/cubit/sections_cubit.dart';
 import '../../domain/entities/workout_session_entity.dart';
@@ -195,8 +194,6 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen>
   }
 
   void _showAddExerciseOptions(S s) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     showModalBottomSheet(
       context: context,
       backgroundColor: Theme.of(context).cardTheme.color,
