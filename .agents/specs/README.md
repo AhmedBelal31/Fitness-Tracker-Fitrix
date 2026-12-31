@@ -1,0 +1,35 @@
+# Fitrix Full-App Refactoring Specs Roadmap
+
+Every refactoring step is executed one spec at a time following `.agents/rules/delivery_pipeline.md` (Stages 0–5), verified with `dart format`, `flutter analyze`, and `flutter test`, then committed and pushed via the personal GitHub account (`AhmedBelal31` / `github-personal`).
+
+## Status Legend
+- `[ ]` Remaining
+- `[~]` In Progress
+- `[x]` Done (verified, committed, and pushed)
+
+## Phase 0 — Engineering Foundation
+- [x] **`.agents/` Setup**: Rules (19), Skills (19), `AGENTS.md`, personal git identity, and this specs roadmap.
+
+## Ordered Refactoring Specs
+
+| ID | Scope | Files (approx.) | Status | Key Focus / Known Debt to Fix |
+| --- | --- | ---: | :---: | --- |
+| `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[ ]` | Fix static `CancelToken` in `CancellableRepo`; realistic Dio timeouts (not 120s); centralize `Logger` (remove `dev.log` PII in `HiveService`); move SignalR hub URL to `ApiEndpoints` + inject `TokenManager` + fix `_connectionFailed` latch + remove unused imports; replace raw `Colors.*` in `SnackBarManager`; split oversized `app_colors.dart` (692L) & `styles.dart` (568L); audit `pubspec.yaml` unused deps separately. |
+| `SPEC-01` | App Entry & Splash (`main.dart`, `fitrix_app.dart`, `features/splash`) | 6 | `[ ]` | Clean startup orchestration, safe init error handling, `ScreenUtilInit` boundary, splash routing & tests. |
+| `SPEC-02` | Auth (`features/auth`) | 62 | `[ ]` | Clean layer boundaries, secure token handling, form validators, `Either<Failure, T>`, modular widgets (`<= 150L`), AR+EN L10n, Cubit + widget tests. |
+| `SPEC-03` | Host & Navigation Shell (`features/host`) | 10 | `[ ]` | Bottom nav shell, route-scoped `BlocProvider`s, lifecycle hygiene, widget decomposition & tests. |
+| `SPEC-04` | Home (`features/home`) | 37 | `[ ]` | Remove business logic from UI, `Skeletonizer` loading, `BlocSelector` scoping, modular widgets, stale/cancel guards & tests. |
+| `SPEC-05` | Exercises (`features/exercises`) | 44 | `[ ]` | Search/filter request cancellation + monotonic ID guard, lazy lists, image decode memory bounds, modular widgets & tests. |
+| `SPEC-06` | Workout (`features/workout`) | 25 | `[ ]` | Timer/controller disposal, state immutability, audio/confetti/animation lifecycle, unit & widget tests. |
+| `SPEC-07` | Progress (`features/progress`) | 29 | `[ ]` | Chart widget isolation, date/number formatting, empty/error states, modular widgets & tests. |
+| `SPEC-08` | Profile (`features/profile`) | 52 | `[ ]` | Split oversized screens, image picker/cropper error handling, Hive cache sync & logout clearing, tests. |
+| `SPEC-09` | Notifications (`features/notifications`) | 10 | `[ ]` | FCM/local notification dedup, permission handling, list pagination/cancel safety, tests. |
+| `SPEC-10` | Chat & SignalR (`features/chat`) | 8 | `[ ]` | SignalR stream cleanup, reconnect resilience, message deduplication, disposal safety, tests. |
+| `SPEC-11` | Trainer & Trainees (`features/trainer`, `features/trainees`) | 39 | `[ ]` | Merge/clarify boundaries, Clean Arch + DI module hygiene, modular widgets, tests. |
+| `SPEC-12` | Trainer Requests (`features/trainer_requests`) | 12 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
+| `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
+
+## Progress Tracker
+- **Completed**: `.agents/` Setup (0 / 14 code specs)
+- **Next Up**: `SPEC-00` — Core Infrastructure (`lib/core/`)
+- **Remaining**: `SPEC-00` through `SPEC-13` (14 specs)
