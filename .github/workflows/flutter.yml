@@ -26,10 +26,10 @@ jobs:
           java-version: "17"
 
       # Setup Flutter
-      - name: Setup Flutter 3.44.8
+      - name: Setup Flutter 3.47.4
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.44.8"
+          flutter-version: "3.47.4"
 
       # Setup Ruby for Fastlane
       - name: Setup Ruby
@@ -42,6 +42,10 @@ jobs:
       # Install dependencies
       - name: Install Dependencies
         run: flutter pub get
+
+      # Static analysis (block errors without failing on untouched legacy warnings/infos)
+      - name: Analyze Code
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       # Run tests
       - name: Run Tests

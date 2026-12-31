@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../theming/app_colors.dart';
 
 class SnackBarManager {
   static DateTime? _lastShownTime;
@@ -13,7 +14,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.green,
+      backgroundColor: ColorsManager.success,
       icon: Icons.check_circle,
       actionLabel: actionLabel,
     );
@@ -27,7 +28,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.red,
+      backgroundColor: ColorsManager.error,
       icon: Icons.error,
       actionLabel: actionLabel,
     );
@@ -41,7 +42,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.blue,
+      backgroundColor: ColorsManager.info,
       icon: Icons.info,
       actionLabel: actionLabel,
     );
@@ -73,13 +74,13 @@ class SnackBarManager {
       SnackBar(
         content: Row(
           children: [
-            Icon(icon, color: Colors.white, size: 24.sp),
+            Icon(icon, color: ColorsManager.white, size: 24.sp),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
                 message,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ColorsManager.white,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),
@@ -96,7 +97,7 @@ class SnackBarManager {
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: actionLabel ?? 'Dismiss',
-          textColor: Colors.white,
+          textColor: ColorsManager.white,
           onPressed: () {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
             _lastMessage = null;

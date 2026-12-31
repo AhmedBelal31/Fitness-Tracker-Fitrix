@@ -116,4 +116,5 @@ class ApiEndpoints {
   static const String createWorkoutForTrainee = '/Trainer/trainees';
   static const String chatConversations = '/ChatV2/conversations';
   static const String chatUnreadCount = '/ChatV2/unread-count';
+  static const String chatHubUrl = 'https://gymassistantapi.runasp.net/chatHub';
 }
