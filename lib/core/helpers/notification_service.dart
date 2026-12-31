@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -281,13 +280,13 @@ class FirebaseTokenService {
     try {
       String? token = await _firebaseMessaging.getToken();
       if (token != null) {
-        debugPrint("✅ Token retrieved: $token");
+        AppLogger.d("FCM token retrieved");
         return token;
       } else {
-        debugPrint("⚠️ Failed to retrieve token.");
+        AppLogger.d("⚠️ Failed to retrieve token.");
       }
     } catch (e) {
-      debugPrint("❌ Error retrieving token: $e");
+      AppLogger.d("❌ Error retrieving token: $e");
     }
     return null;
   }

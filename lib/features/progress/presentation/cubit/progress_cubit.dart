@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/helpers/celebration_prefs.dart';
@@ -6,7 +6,6 @@ import '../../data/models/measurement_chart_models.dart';
 import '../../data/models/progress_models.dart';
 import '../../domain/progress_repository.dart';
 import 'progress_state.dart';
-import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 class ProgressCubit extends Cubit<ProgressState> {
@@ -37,7 +36,7 @@ class ProgressCubit extends Cubit<ProgressState> {
         statsResult.fold(
           // Statistics failed - still show cards with null stats
           (failure) {
-            debugPrint('⚠️ Statistics failed: ${failure.errorMessage}');
+            AppLogger.d('⚠️ Statistics failed: ${failure.errorMessage}');
             emit(
               ProgressLoaded(
                 measurementCards: cards,
@@ -72,7 +71,7 @@ class ProgressCubit extends Cubit<ProgressState> {
 
     await cardsResult.fold(
       (failure) {
-        debugPrint('⚠️ Refresh failed: ${failure.errorMessage}');
+        AppLogger.d('⚠️ Refresh failed: ${failure.errorMessage}');
         // Optionally show a snackbar or toast here
         // Don't emit error state to keep existing data visible
       },
@@ -81,7 +80,9 @@ class ProgressCubit extends Cubit<ProgressState> {
 
         statsResult.fold(
           (failure) {
-            debugPrint('⚠️ Statistics refresh failed: ${failure.errorMessage}');
+            AppLogger.d(
+              '⚠️ Statistics refresh failed: ${failure.errorMessage}',
+            );
             emit(
               (state as ProgressLoaded).copyWith(
                 measurementCards: cards,
@@ -223,14 +224,14 @@ class ProgressCubit extends Cubit<ProgressState> {
     final isCelebrationDisabled =
         await CelebrationPrefs.isCelebrationDisabled();
     if (isCelebrationDisabled) {
-      debugPrint('🔕 Celebrations disabled by user');
+      AppLogger.d('🔕 Celebrations disabled by user');
       return;
     }
 
     final weightCard = cards.weightCard;
     final weightChange = (weightCard.firstWeight - weightCard.lastWeight).abs();
 
-    debugPrint('🏋️ Weight Change: ${weightChange.toStringAsFixed(1)}kg');
+    AppLogger.d('🏋️ Weight Change: ${weightChange.toStringAsFixed(1)}kg');
 
     if (weightChange >= 0.5) {
       if (weightCard.weightGoal != null) {

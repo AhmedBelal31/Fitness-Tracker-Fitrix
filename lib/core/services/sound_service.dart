@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../common_ui/widgets/app_logger.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,9 +21,9 @@ class SoundService {
     try {
       final prefs = await SharedPreferences.getInstance();
       _soundEnabled = prefs.getBool(_soundEnabledKey) ?? true;
-      debugPrint('🔊 SoundService initialized - Enabled: $_soundEnabled');
+      AppLogger.d('🔊 SoundService initialized - Enabled: $_soundEnabled');
     } catch (e) {
-      debugPrint('❌ Error initializing SoundService: $e');
+      AppLogger.d('❌ Error initializing SoundService: $e');
     }
   }
 
@@ -42,16 +42,16 @@ class SoundService {
         await stopSound();
       }
 
-      debugPrint('🔊 Sound ${enabled ? "enabled" : "disabled"}');
+      AppLogger.d('🔊 Sound ${enabled ? "enabled" : "disabled"}');
     } catch (e) {
-      debugPrint('❌ Error setting sound enabled: $e');
+      AppLogger.d('❌ Error setting sound enabled: $e');
     }
   }
 
   /// Play a sound from assets
   Future<void> playSound(String assetPath, {double volume = 1.0}) async {
     if (!_soundEnabled) {
-      debugPrint('🔇 Sound disabled - skipping: $assetPath');
+      AppLogger.d('🔇 Sound disabled - skipping: $assetPath');
       return;
     }
 
@@ -62,7 +62,7 @@ class SoundService {
       await _audioPlayer!.setVolume(volume);
       await _audioPlayer!.play();
 
-      debugPrint('🔊 Playing sound: $assetPath');
+      AppLogger.d('🔊 Playing sound: $assetPath');
 
       // Auto-dispose after playback
       _audioPlayer!.playerStateStream.listen((state) {
@@ -72,7 +72,7 @@ class SoundService {
         }
       });
     } catch (e) {
-      debugPrint('❌ Error playing sound: $e');
+      AppLogger.d('❌ Error playing sound: $e');
     }
   }
 
@@ -83,10 +83,10 @@ class SoundService {
         await _audioPlayer!.stop();
         await _audioPlayer!.dispose();
         _audioPlayer = null;
-        debugPrint('⏹️ Sound stopped');
+        AppLogger.d('⏹️ Sound stopped');
       }
     } catch (e) {
-      debugPrint('❌ Error stopping sound: $e');
+      AppLogger.d('❌ Error stopping sound: $e');
     }
   }
 

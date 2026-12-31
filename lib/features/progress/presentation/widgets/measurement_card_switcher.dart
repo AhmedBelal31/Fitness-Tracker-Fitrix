@@ -1,3 +1,4 @@
+import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -203,7 +204,7 @@ class _MeasurementCardSwitcherState extends State<MeasurementCardSwitcher> {
         autoPlayCurve: Curves.easeInOut,
         pauseAutoPlayOnTouch: true,
         onPageChanged: (index, reason) {
-          debugPrint('🎠 Page: $index, Reason: $reason');
+          AppLogger.d('🎠 Page: $index, Reason: $reason');
 
           setState(() {
             _currentPage = index;

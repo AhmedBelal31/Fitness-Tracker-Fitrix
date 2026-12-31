@@ -1,3 +1,4 @@
+import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:share_plus/share_plus.dart';
@@ -309,7 +310,7 @@ class _AboutScreenState extends State<AboutScreen>
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
-      debugPrint('Error: $e');
+      AppLogger.d('Error: $e');
     }
   }
 
@@ -327,7 +328,7 @@ class _AboutScreenState extends State<AboutScreen>
         ),
       );
     } catch (e) {
-      debugPrint('Error: $e');
+      AppLogger.d('Error: $e');
     }
   }
 }

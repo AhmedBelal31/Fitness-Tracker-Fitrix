@@ -1,5 +1,5 @@
+import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/foundation.dart';
 import '../../domain/repository.dart';
 import 'notifications_state.dart';
 
@@ -66,7 +66,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     result.fold(
       (failure) =>
-          debugPrint('Failed to get unread count: ${failure.errorMessage}'),
+          AppLogger.d('Failed to get unread count: ${failure.errorMessage}'),
       (count) {
         if (state is NotificationsLoaded) {
           emit((state as NotificationsLoaded).copyWith(unreadCount: count));
@@ -128,12 +128,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     result.fold(
       (failure) {
-        debugPrint('Failed to mark as read: ${failure.errorMessage}');
+        AppLogger.d('Failed to mark as read: ${failure.errorMessage}');
         // Revert on failure
         emit(currentState);
       },
       (_) {
-        debugPrint('✅ Marked as read successfully');
+        AppLogger.d('✅ Marked as read successfully');
       },
     );
   }
@@ -161,12 +161,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     result.fold(
       (failure) {
-        debugPrint('Failed to mark all as read: ${failure.errorMessage}');
+        AppLogger.d('Failed to mark all as read: ${failure.errorMessage}');
         // Revert on failure
         emit(currentState);
       },
       (_) {
-        debugPrint('✅ Marked all as read successfully');
+        AppLogger.d('✅ Marked all as read successfully');
       },
     );
   }
@@ -202,12 +202,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     result.fold(
       (failure) {
-        debugPrint('Failed to delete notification: ${failure.errorMessage}');
+        AppLogger.d('Failed to delete notification: ${failure.errorMessage}');
         // Revert on failure
         emit(currentState);
       },
       (_) {
-        debugPrint('✅ Deleted notification successfully');
+        AppLogger.d('✅ Deleted notification successfully');
       },
     );
   }
@@ -216,7 +216,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   Future<void> updateUnreadCount() async {
     final result = await _repository.getUnreadCount();
 
-    result.fold((failure) => debugPrint('Failed to get unread count'), (count) {
+    result.fold((failure) => AppLogger.d('Failed to get unread count'), (
+      count,
+    ) {
       if (state is NotificationsLoaded) {
         emit((state as NotificationsLoaded).copyWith(unreadCount: count));
       }

@@ -1,3 +1,4 @@
+import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/services/sound_service.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -48,14 +49,14 @@ class _UserHostScreenBodyState extends State<UserHostScreenBody>
 
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
-      debugPrint('📱 App going to background - stopping audio');
+      AppLogger.d('📱 App going to background - stopping audio');
       _stopAudio();
     }
   }
 
   void _stopAudio() {
     SoundService.instance.stopSound();
-    debugPrint('⏹️ Audio stopped');
+    AppLogger.d('⏹️ Audio stopped');
   }
 
   Future<void> _playMorningAudio() async {
@@ -63,16 +64,16 @@ class _UserHostScreenBodyState extends State<UserHostScreenBody>
       DateTime now;
       try {
         now = await NTP.now();
-        debugPrint('⏰ Using NTP time: $now');
+        AppLogger.d('⏰ Using NTP time: $now');
       } catch (e) {
         now = DateTime.now();
-        debugPrint('⚠️ NTP failed, using device time: $now');
+        AppLogger.d('⚠️ NTP failed, using device time: $now');
       }
 
       final isMorning = now.hour < 12;
 
       if (!isMorning) {
-        debugPrint(
+        AppLogger.d(
           '🌙 Not morning time (${now.hour}:${now.minute.toString().padLeft(2, '0')}). Skipping audio.',
         );
         return;
@@ -83,7 +84,7 @@ class _UserHostScreenBodyState extends State<UserHostScreenBody>
       final todayDate = '${now.year}-${now.month}-${now.day}';
 
       if (lastGreetingDate == todayDate) {
-        debugPrint('✅ Morning audio already played today. Skipping.');
+        AppLogger.d('✅ Morning audio already played today. Skipping.');
         return;
       }
 
@@ -92,13 +93,13 @@ class _UserHostScreenBodyState extends State<UserHostScreenBody>
         volume: 0.8,
       );
 
-      debugPrint(
+      AppLogger.d(
         '🔊 Playing good morning audio at ${now.hour}:${now.minute.toString().padLeft(2, '0')}',
       );
 
       await prefs.setString(_lastGreetingKey, todayDate);
     } catch (e) {
-      debugPrint('❌ Error playing morning audio: $e');
+      AppLogger.d('❌ Error playing morning audio: $e');
     }
   }
 
