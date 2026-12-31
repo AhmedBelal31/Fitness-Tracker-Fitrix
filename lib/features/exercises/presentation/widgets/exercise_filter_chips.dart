@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theming/app_colors.dart';
@@ -45,9 +43,7 @@ class DifficultyFilterChips extends StatelessWidget {
                 ),
                 selected: isSelected,
                 onSelected: (selected) {
-                  onDifficultyChanged(
-                    selected ? difficulty['value'] as String? : null,
-                  );
+                  onDifficultyChanged(selected ? difficulty['value'] : null);
                 },
                 backgroundColor: ColorsManager.cardBackground,
                 selectedColor: ColorsManager.primaryGreen,

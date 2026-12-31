@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 
 // // ========== ANIMATED SECTION HEADER ==========
 // class AnimatedSectionHeader extends StatefulWidget {
@@ -89,7 +88,7 @@ import '../../../../core/theming/styles.dart';
 //                 return Container(
 //                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
 //                   decoration: BoxDecoration(
-//                     color: widget.color.withOpacity(0.1),
+//                     color: widget.color.withValues(alpha: 0.1),
 //                     borderRadius: BorderRadius.circular(12.r),
 //                   ),
 //                   child: Text(

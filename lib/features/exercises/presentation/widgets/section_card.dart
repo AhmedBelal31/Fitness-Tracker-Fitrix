@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 
 // class SectionCard extends StatelessWidget {
 //   final dynamic section;
@@ -557,10 +556,6 @@ class _AnimatedPatternPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final dotPaint = Paint()
-      ..color = color.withValues(alpha: isDark ? 0.08 : 0.06)
-      ..style = PaintingStyle.fill;
-
     // ✅ Animated floating dots with BIGGER motion
     for (double x = 0; x < size.width; x += 35) {
       for (double y = 0; y < size.height; y += 35) {

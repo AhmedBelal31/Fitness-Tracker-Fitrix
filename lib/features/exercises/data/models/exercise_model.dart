@@ -1,6 +1,5 @@
 import '../../../../core/helpers/image_url_helper.dart';
 import '../../domain/entities/exercise_entity.dart';
-import '../../domain/entities/exercise_entity.dart';
 
 // class ExerciseModel extends ExerciseEntity {
 //   ExerciseModel({

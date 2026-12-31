@@ -19,7 +19,7 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-02` | Auth (`features/auth`) | 62 | `[x]` | Cleared all 24 analyzer issues (18 `withOpacity` -> `withValues(alpha:)`, unused/duplicate imports, doc comment), added `isClosed` + duplicate-submit guards in `ForgotPasswordCubit` & `CompleteProfileCubit` (replaced `dev.log` with `AppLogger`), added `auth_params_and_models_test.dart`. |
 | `SPEC-03` | Host & Navigation Shell (`features/host`) | 10 | `[x]` | Cleared all 14 analyzer issues (11 `withOpacity` -> `withValues(alpha:)`, unused/unnecessary imports), added `host_feature_test.dart`. |
 | `SPEC-04` | Home (`features/home`) | 37 | `[x]` | Cleared all 51 analyzer issues (6 `withOpacity` -> `withValues(alpha:)`, 39 unused/duplicate/unnecessary imports, dead `_buildMilestoneCard` & `_buildMotivationalBanner`, unused locals, `context.mounted` guard in `user_home_header.dart`), added `home_models_test.dart`. |
-| `SPEC-05` | Exercises (`features/exercises`) | 44 | `[ ]` | Search/filter request cancellation + monotonic ID guard, lazy lists, image decode memory bounds, modular widgets & tests. |
+| `SPEC-05` | Exercises (`features/exercises`) | 44 | `[x]` | Cleared all 33 analyzer issues (3 `withOpacity`, 25 unused/duplicate imports, unreachable default, unused local/paint, unnecessary cast, snake_case painter rename), added `exercises_models_test.dart`. |
 | `SPEC-06` | Workout (`features/workout`) | 25 | `[ ]` | Timer/controller disposal, state immutability, audio/confetti/animation lifecycle, unit & widget tests. |
 | `SPEC-07` | Progress (`features/progress`) | 29 | `[ ]` | Chart widget isolation, date/number formatting, empty/error states, modular widgets & tests. |
 | `SPEC-08` | Profile (`features/profile`) | 52 | `[ ]` | Split oversized screens, image picker/cropper error handling, Hive cache sync & logout clearing, tests. |
@@ -30,6 +30,6 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-04` (**5 / 14 specs closed**)
-- **Next Up**: `SPEC-05` — Exercises (`features/exercises`)
-- **Remaining**: `SPEC-05` through `SPEC-13` (9 specs)
+- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-05` (**6 / 14 specs closed**)
+- **Next Up**: `SPEC-06` — Workout (`features/workout`)
+- **Remaining**: `SPEC-06` through `SPEC-13` (8 specs)

@@ -74,7 +74,7 @@ class EmptyExercisesState extends StatelessWidget {
         width: 120.w,
         height: 120.h,
         decoration: BoxDecoration(
-          color: ColorsManager.primaryGreen.withOpacity(0.1),
+          color: ColorsManager.primaryGreen.withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(

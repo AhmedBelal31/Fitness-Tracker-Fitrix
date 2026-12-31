@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/get_it.dart';
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/styles.dart';
 import '../../../../generated/l10n.dart';
 import '../../../progress/data/models/measurement_chart_models.dart';
 import '../../../progress/presentation/cubit/progress_cubit.dart';
@@ -248,7 +247,7 @@ import '../../../progress/presentation/widgets/progress_charts/progress_bar_char
 //         borderRadius: BorderRadius.circular(12.r),
 //         boxShadow: [
 //           BoxShadow(
-//             color: Colors.black.withOpacity(0.05),
+//             color: Colors.black.withValues(alpha: 0.05),
 //             blurRadius: 8,
 //             offset: const Offset(0, 2),
 //           ),

@@ -477,8 +477,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
         return 'Bad certificate. Please contact support.';
       case DioExceptionType.unknown:
         return 'Unknown error: ${e.message}';
-      default:
-        return 'Something went wrong: ${e.message}';
     }
   }
 }

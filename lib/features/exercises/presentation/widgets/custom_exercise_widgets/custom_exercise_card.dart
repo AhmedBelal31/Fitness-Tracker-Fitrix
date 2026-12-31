@@ -37,8 +37,6 @@ class CustomExerciseCard extends StatelessWidget {
   }
 
   Future<bool?> _confirmDelete(BuildContext context, S s) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
