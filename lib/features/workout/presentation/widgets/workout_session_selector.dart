@@ -1,13 +1,14 @@
+import 'package:fitrix/core/theming/app_colors.dart';
+import 'package:fitrix/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../../../generated/l10n.dart';
 import '../../../exercises/data/models/exercise_model.dart';
-import '../../data/workout_session_model.dart';
 import '../cubit/workouts_cubit.dart';
 import '../cubit/workouts_state.dart';
+import 'session_selector/create_session_confirm_dialog.dart';
+import 'session_selector/workout_session_card.dart';
+import 'session_selector/workout_session_selector_empty.dart';
 
 class WorkoutSessionSelector extends StatefulWidget {
   final ExerciseModel exercise;
@@ -30,10 +31,30 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
     context.read<WorkoutsCubit>().loadWorkoutHistory();
   }
 
+  Future<void> _createNewSession() async {
+    final s = S.of(context);
+    final confirmed = await showCreateSessionConfirmDialog(context);
+    if (!confirmed || !mounted) return;
+    context.read<WorkoutsCubit>().createWorkoutSession(
+      date: DateTime.now(),
+      notes: null,
+    );
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(s.session_created),
+        backgroundColor: ColorsManager.success,
+      ),
+    );
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = isDark
+        ? ColorsManager.darkBorder
+        : ColorsManager.lightBorder;
 
     return DraggableScrollableSheet(
       initialChildSize: 0.7,
@@ -43,20 +64,15 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
       builder: (context, scrollController) {
         return Column(
           children: [
-            // Handle bar
             Container(
               margin: EdgeInsets.only(top: 8.h),
               width: 40.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: isDark
-                    ? ColorsManager.darkBorder
-                    : ColorsManager.lightBorder,
+                color: borderColor,
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
-
-            // Header
             Padding(
               padding: EdgeInsets.all(20.w),
               child: Row(
@@ -84,7 +100,7 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
                     ],
                   ),
                   IconButton(
-                    onPressed: () => _createNewSession(s),
+                    onPressed: _createNewSession,
                     icon: Icon(
                       Icons.add_circle,
                       color: ColorsManager.getPrimaryGreen(context),
@@ -94,15 +110,7 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
                 ],
               ),
             ),
-
-            Divider(
-              height: 1,
-              color: isDark
-                  ? ColorsManager.darkBorder
-                  : ColorsManager.lightBorder,
-            ),
-
-            // Sessions List
+            Divider(height: 1, color: borderColor),
             Expanded(
               child: BlocBuilder<WorkoutsCubit, WorkoutsState>(
                 builder: (context, state) {
@@ -113,26 +121,28 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
                       ),
                     );
                   }
-
-                  if (state is WorkoutHistoryLoaded) {
-                    if (state.sessions.isEmpty) {
-                      return _buildEmptyState(s);
-                    }
-
+                  if (state is WorkoutHistoryLoaded &&
+                      state.sessions.isNotEmpty) {
                     return ListView.separated(
                       controller: scrollController,
                       padding: EdgeInsets.all(20.w),
                       itemCount: state.sessions.length,
-                      separatorBuilder: (context, index) =>
-                          SizedBox(height: 12.h),
+                      separatorBuilder: (_, _) => SizedBox(height: 12.h),
                       itemBuilder: (context, index) {
                         final session = state.sessions[index];
-                        return _buildSessionCard(session, s);
+                        return WorkoutSessionCard(
+                          session: session,
+                          onSelected: () {
+                            widget.onSessionSelected(session.id);
+                            Navigator.pop(context);
+                          },
+                        );
                       },
                     );
                   }
-
-                  return _buildEmptyState(s);
+                  return WorkoutSessionSelectorEmpty(
+                    onCreateSession: _createNewSession,
+                  );
                 },
               ),
             ),
@@ -140,275 +150,5 @@ class _WorkoutSessionSelectorState extends State<WorkoutSessionSelector> {
         );
       },
     );
-  }
-
-  Widget _buildSessionCard(WorkoutSessionModel session, S s) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final dateFormat = DateFormat('EEEE, MMM d, yyyy');
-    final timeFormat = DateFormat('h:mm a');
-    final isCompleted = session.isCompleted;
-
-    return InkWell(
-      onTap: isCompleted
-          ? null
-          : () {
-              widget.onSessionSelected(session.id);
-              Navigator.pop(context);
-            },
-      borderRadius: BorderRadius.circular(12.r),
-      child: Opacity(
-        opacity: isCompleted ? 0.6 : 1.0,
-        child: Container(
-          padding: EdgeInsets.all(16.w),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardTheme.color,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: isCompleted
-                  ? (isDark
-                        ? ColorsManager.darkBorder
-                        : ColorsManager.lightBorder)
-                  : ColorsManager.getPrimaryGreen(context),
-              width: isCompleted ? 1 : 2,
-            ),
-            boxShadow: isCompleted
-                ? []
-                : [
-                    BoxShadow(
-                      color: isDark
-                          ? Colors.black.withValues(alpha: 0.3)
-                          : Colors.black.withValues(alpha: 0.08),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 50.w,
-                height: 50.w,
-                decoration: BoxDecoration(
-                  color: isCompleted
-                      ? (isDark
-                            ? ColorsManager.darkBorder.withValues(alpha: 0.3)
-                            : ColorsManager.lightBorder.withValues(alpha: 0.5))
-                      : ColorsManager.getPrimaryGreen(
-                          context,
-                        ).withValues(alpha: isDark ? 0.2 : 0.1),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Icon(
-                  isCompleted ? Icons.check_circle : Icons.fitness_center,
-                  color: isCompleted
-                      ? ColorsManager.getSecondaryText(context)
-                      : ColorsManager.getPrimaryGreen(context),
-                  size: 24.sp,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      dateFormat.format(session.date),
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: isCompleted
-                            ? ColorsManager.getSecondaryText(context)
-                            : ColorsManager.getPrimaryText(context),
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    Row(
-                      children: [
-                        if (session.startTime != null) ...[
-                          Icon(
-                            Icons.schedule,
-                            size: 14.sp,
-                            color: ColorsManager.getSecondaryText(context),
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            timeFormat.format(session.startTime!),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: ColorsManager.getSecondaryText(context),
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                        ],
-                        Text(
-                          '${session.workoutExercises.length} ${s.exercises}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: ColorsManager.getSecondaryText(context),
-                          ),
-                        ),
-                        if (isCompleted) ...[
-                          SizedBox(width: 8.w),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 6.w,
-                              vertical: 2.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? ColorsManager.darkBorder.withValues(
-                                      alpha: 0.5,
-                                    )
-                                  : ColorsManager.lightBorder,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              s.completed,
-                              style: TextStyle(
-                                fontSize: 10.sp,
-                                color: ColorsManager.getSecondaryText(context),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                isCompleted ? Icons.lock : Icons.chevron_right,
-                color: ColorsManager.getSecondaryText(context),
-                size: 24.sp,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(S s) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(32.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.fitness_center_outlined,
-              size: 64.sp,
-              color: ColorsManager.getSecondaryText(
-                context,
-              ).withValues(alpha: 0.5),
-            ),
-            SizedBox(height: 16.h),
-            Text(
-              s.no_workout_sessions,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: ColorsManager.getPrimaryText(context),
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              s.create_new_session_to_start,
-              style: TextStyle(
-                fontSize: 14,
-                color: ColorsManager.getSecondaryText(context),
-              ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 24.h),
-            ElevatedButton.icon(
-              onPressed: () => _createNewSession(s),
-              icon: Icon(
-                Icons.add,
-                color: isDark ? ColorsManager.darkScaffold : Colors.white,
-              ),
-              label: Text(
-                s.create_session,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? ColorsManager.darkScaffold : Colors.white,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: ColorsManager.getPrimaryGreen(context),
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _createNewSession(S s) async {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Theme.of(context).cardTheme.color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        title: Text(
-          s.confirm_create_session,
-          style: TextStyle(color: ColorsManager.getPrimaryText(context)),
-        ),
-        content: Text(
-          s.are_you_sure,
-          style: TextStyle(color: ColorsManager.getSecondaryText(context)),
-        ),
-        actions: [
-          TextButton(
-            child: Text(
-              s.cancel,
-              style: TextStyle(color: ColorsManager.getSecondaryText(context)),
-            ),
-            onPressed: () => Navigator.of(context).pop(false),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: ColorsManager.getPrimaryGreen(context),
-            ),
-            child: Text(
-              s.confirm,
-              style: TextStyle(
-                color: isDark ? ColorsManager.darkScaffold : Colors.white,
-              ),
-            ),
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed == true) {
-      if (!mounted) return;
-      context.read<WorkoutsCubit>().createWorkoutSession(
-        date: DateTime.now(),
-        notes: null,
-      );
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(s.session_created),
-          backgroundColor: ColorsManager.success,
-        ),
-      );
-
-      Navigator.of(context).pop();
-    }
   }
 }
