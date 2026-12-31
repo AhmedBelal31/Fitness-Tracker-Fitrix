@@ -16,6 +16,9 @@ abstract class RepositoryHelper {
   }
 
   ServerFailure _handleDioException(DioException e) {
+    if (e.type == DioExceptionType.cancel) {
+      return CancelledFailure();
+    }
     if (e.response != null) {
       return _handleErrorResponse(e.response?.statusCode, e.response?.data);
     }

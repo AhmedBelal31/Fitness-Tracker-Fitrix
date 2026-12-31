@@ -14,7 +14,7 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 
 | ID | Scope | Files (approx.) | Status | Key Focus / Known Debt to Fix |
 | --- | --- | ---: | :---: | --- |
-| `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[~]` | **Part 1 Done**: Flutter `3.47.4` CI parity + analyzer gate, `analysis_options.yaml` generated exclusions, `AppLogger` (debug-gated, non-deprecated), `CancellableRepo` instance-level `CancelToken`, `ApiService` 30s timeouts, `ApiEndpoints.chatHubUrl`, `HiveService` corruption recovery & PII-free logs, `SignalRService` dynamic token/no permanent latch/clean imports, `ThemeCubit` safe `EnumName` persistence + legacy int migration + `isClosed`, `SnackBarManager` theme tokens, core unit tests. **Part 2 Remaining**: clean & test `AuthInterceptor`, split `dio_helper.dart` (293L), `app_colors.dart` (692L), `styles.dart` (568L), `app_theme.dart`, localize `DarkThemeVariant`, audit unused `pubspec.yaml` deps. |
+| `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[~]` | **Parts 1–2 Done**: Flutter `3.47.4` CI parity + analyzer gate, `AppLogger`, `CancellableRepo`, `ApiService` 30s timeouts, `ApiEndpoints.chatHubUrl`, `HiveService`, `SignalRService`, `ThemeCubit` (`EnumName`), `SnackBarManager`, `AuthInterceptor` single-flight `Completer` refresh + retry-once guard, `RepositoryHelper` cancel handling, `ServerFailure` HTML sanitization & `AppLogger`, 17 passing unit tests. **Part 3 Remaining**: migrate `TokenManager` tokens to `flutter_secure_storage` (security BLOCKER found in Part 2!), localize `DarkThemeVariant`, split oversized `dio_helper.dart`, `app_colors.dart`, `styles.dart`, `app_theme.dart`, audit unused `pubspec.yaml` deps. |
 | `SPEC-01` | App Entry & Splash (`main.dart`, `fitrix_app.dart`, `features/splash`) | 6 | `[ ]` | Clean startup orchestration, safe init error handling, `ScreenUtilInit` boundary, splash routing & tests. |
 | `SPEC-02` | Auth (`features/auth`) | 62 | `[ ]` | Clean layer boundaries, secure token handling, form validators, `Either<Failure, T>`, modular widgets (`<= 150L`), AR+EN L10n, Cubit + widget tests. |
 | `SPEC-03` | Host & Navigation Shell (`features/host`) | 10 | `[ ]` | Bottom nav shell, route-scoped `BlocProvider`s, lifecycle hygiene, widget decomposition & tests. |
@@ -30,6 +30,6 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[ ]` | Double-submit mutation guards, status transitions, AR+EN L10n, tests. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` Part 1 (0 / 14 full specs closed; `SPEC-00` In Progress)
-- **Next Up**: `SPEC-00` Part 2 (`AuthInterceptor`, `dio_helper.dart`, theming splits & `DarkThemeVariant` L10n)
-- **Remaining**: `SPEC-00` (Part 2) + `SPEC-01` through `SPEC-13`
+- **Completed**: `.agents/` Setup + `SPEC-00` Parts 1–2 (0 / 14 full specs closed; `SPEC-00` In Progress)
+- **Next Up**: `SPEC-00` Part 3 (`TokenManager` secure storage migration, `DarkThemeVariant` L10n, theming splits)
+- **Remaining**: `SPEC-00` (Part 3) + `SPEC-01` through `SPEC-13`
