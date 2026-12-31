@@ -1,3 +1,5 @@
+import 'dark_variant_option_tile.dart';
+import 'theme_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -423,225 +425,25 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
     required bool isSelected,
     required Gradient gradient,
     required int index,
-  }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 400 + (index * 100)),
-      curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Transform.translate(
-          offset: Offset(20 * (1 - value), 0),
-          child: Opacity(
-            opacity: value,
-            child: InkWell(
-              onTap: () => _handleThemeChange(context, themeMode),
-              borderRadius: BorderRadius.circular(16.r),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                padding: EdgeInsets.all(16.w),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardTheme.color,
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(
-                    color: isSelected
-                        ? ColorsManager.getPrimaryGreen(context)
-                        : (isDark
-                              ? ColorsManager.darkBorder
-                              : ColorsManager.lightBorder),
-                    width: isSelected ? 2 : 1,
-                  ),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: ColorsManager.getPrimaryGreen(
-                              context,
-                            ).withValues(alpha: 0.3),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ]
-                      : [
-                          BoxShadow(
-                            color: isDark
-                                ? Colors.black.withValues(alpha: 0.3)
-                                : Colors.black.withValues(alpha: 0.08),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                ),
-                child: Row(
-                  children: [
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      padding: EdgeInsets.all(12.w),
-                      decoration: BoxDecoration(
-                        gradient: isSelected ? gradient : null,
-                        color: isSelected
-                            ? null
-                            : (isDark
-                                  ? ColorsManager.darkInputBackground
-                                  : ColorsManager.grey200),
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Icon(
-                        icon,
-                        color: isSelected
-                            ? Colors.white
-                            : ColorsManager.getSecondaryText(context),
-                        size: 28.sp,
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: isSelected
-                                  ? ColorsManager.getPrimaryGreen(context)
-                                  : ColorsManager.getPrimaryText(context),
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            description,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: ColorsManager.getSecondaryText(context),
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    AnimatedScale(
-                      scale: isSelected ? 1.0 : 0.0,
-                      duration: const Duration(milliseconds: 300),
-                      child: Icon(
-                        Icons.check_circle,
-                        color: ColorsManager.getPrimaryGreen(context),
-                        size: 28.sp,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  }) => ThemeOptionTile(
+    icon: icon,
+    title: title,
+    description: description,
+    isSelected: isSelected,
+    gradient: gradient,
+    index: index,
+    onTap: () => _handleThemeChange(context, themeMode),
+  );
 
   Widget _buildDarkVariantOption({
     required BuildContext context,
     required DarkThemeVariant variant,
     required bool isSelected,
     required int index,
-  }) {
-    // Get current locale
-    final locale = Localizations.localeOf(context);
-    final languageCode = locale.languageCode;
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 300 + (index * 80)),
-      curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Transform.translate(
-          offset: Offset(15 * (1 - value), 0),
-          child: Opacity(
-            opacity: value,
-            child: InkWell(
-              onTap: () => _handleDarkVariantChange(context, variant),
-              borderRadius: BorderRadius.circular(12.r),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                padding: EdgeInsets.all(12.w),
-                decoration: BoxDecoration(
-                  color: ColorsManager.getCardBackground(context),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: isSelected
-                        ? ColorsManager.getPrimaryGreen(context)
-                        : ColorsManager.darkBorder,
-                    width: isSelected ? 2 : 1,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    // Variant color preview
-                    Container(
-                      width: 50.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: variant.gradientColors,
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Icon(
-                        variant.icon,
-                        color: Colors.white,
-                        size: 24.sp,
-                      ),
-                    ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            variant.getName(languageCode), // Localized name
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: isSelected
-                                  ? ColorsManager.getPrimaryGreen(context)
-                                  : ColorsManager.getPrimaryText(context),
-                            ),
-                          ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            variant.getDescription(
-                              languageCode,
-                            ), // Localized description
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: ColorsManager.getSecondaryText(context),
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    AnimatedScale(
-                      scale: isSelected ? 1.0 : 0.0,
-                      duration: const Duration(milliseconds: 200),
-                      child: Icon(
-                        Icons.check_circle,
-                        color: ColorsManager.getPrimaryGreen(context),
-                        size: 24.sp,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  }) => DarkVariantOptionTile(
+    variant: variant,
+    isSelected: isSelected,
+    index: index,
+    onTap: () => _handleDarkVariantChange(context, variant),
+  );
 }
