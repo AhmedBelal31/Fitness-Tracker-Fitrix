@@ -8,13 +8,13 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 - `[x]` Done (verified, committed, and pushed)
 
 ## Phase 0 — Engineering Foundation
-- [x] **`.agents/` Setup**: Rules (19), Skills (19), `AGENTS.md`, personal git identity, and this specs roadmap.
+- [x] **`.agents/` Setup**: Rules (20, incl. `multi_theme_system.md` & `realtime_signalr_notifications.md`), Skills (25, incl. `multi-theme-audit`, `dio-networking-audit`, `realtime-signalr-audit`, `hive-cache-migration`, `bloc-state-audit`, `ci-cd-production-pipeline`), `AGENTS.md`, personal git identity, and this specs roadmap.
 
 ## Ordered Refactoring Specs
 
 | ID | Scope | Files (approx.) | Status | Key Focus / Known Debt to Fix |
 | --- | --- | ---: | :---: | --- |
-| `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[ ]` | Fix static `CancelToken` in `CancellableRepo`; realistic Dio timeouts (not 120s); centralize `Logger` (remove `dev.log` PII in `HiveService`); move SignalR hub URL to `ApiEndpoints` + inject `TokenManager` + fix `_connectionFailed` latch + remove unused imports; replace raw `Colors.*` in `SnackBarManager`; split oversized `app_colors.dart` (692L) & `styles.dart` (568L); audit `pubspec.yaml` unused deps separately. |
+| `SPEC-00` | Core Infrastructure (`lib/core/`) | ~70 | `[ ]` | Fix static `CancelToken` in `CancellableRepo`; realistic Dio timeouts (not 120s); clean dead commented code & harden `AuthInterceptor` single-flight refresh; centralize `AppLogger` (remove `dev.log` PII in `HiveService`); move SignalR hub URL to `ApiEndpoints` + inject `TokenManager` + fix `_connectionFailed` latch + remove unused imports; replace raw `Colors.*` in `SnackBarManager`; fix `ThemeCubit` fragile `.index` persistence + localize `DarkThemeVariant` labels; split oversized `app_colors.dart` (692L) & `styles.dart` (568L); audit `pubspec.yaml` unused deps & add format/analyze gates to `.github/workflows/flutter.yml` (Flutter `3.44.8`). |
 | `SPEC-01` | App Entry & Splash (`main.dart`, `fitrix_app.dart`, `features/splash`) | 6 | `[ ]` | Clean startup orchestration, safe init error handling, `ScreenUtilInit` boundary, splash routing & tests. |
 | `SPEC-02` | Auth (`features/auth`) | 62 | `[ ]` | Clean layer boundaries, secure token handling, form validators, `Either<Failure, T>`, modular widgets (`<= 150L`), AR+EN L10n, Cubit + widget tests. |
 | `SPEC-03` | Host & Navigation Shell (`features/host`) | 10 | `[ ]` | Bottom nav shell, route-scoped `BlocProvider`s, lifecycle hygiene, widget decomposition & tests. |

@@ -30,8 +30,9 @@ Flutter fitness tracking app using **Clean Architecture (`data` / `domain` / `pr
    - `offline_cache_resilience.md` (`CACHE-*`) — Hive/`AppPrefs` contracts, logout invalidation, corruption recovery
    - `release_and_dependencies.md` (`REL-*`) — SDK parity, dependency governance, secret hygiene
    - `realtime_signalr_notifications.md` (`RT-*`) — SignalR lifecycle, reconnect backoff, FCM/local notification safety
+   - `multi_theme_system.md` (`THEME-*`) — Light + 5 `DarkThemeVariant`s, semantic tokens, safe `.name` persistence, WCAG contrast, theme rebuild scope
 4. Follow the matching workflow in `.agents/skills/*/SKILL.md`:
-   - `feature-development` | `feature-refactoring` | `specification` | `api-integration` | `testing` | `code-review` | `architecture-review` | `bug-investigation` | `post-feature-performance-review` | `post-feature-security-review` | `performance-audit` | `single-responsibility-file-modularization` | `responsive-design` | `request-cancellation` | `release-readiness` | `pre-commit-gate` | `technical-design-rfc` | `dependency-audit` | `localization-audit`
+   - `feature-development` | `feature-refactoring` | `specification` | `api-integration` | `testing` | `code-review` | `architecture-review` | `bug-investigation` | `post-feature-performance-review` | `post-feature-security-review` | `performance-audit` | `single-responsibility-file-modularization` | `responsive-design` | `request-cancellation` | `release-readiness` | `pre-commit-gate` | `technical-design-rfc` | `dependency-audit` | `localization-audit` | `multi-theme-audit` | `dio-networking-audit` | `realtime-signalr-audit` | `hive-cache-migration` | `bloc-state-audit` | `ci-cd-production-pipeline`
 5. Run Stage 3 (`post-feature-performance-review`) and Stage 4 (`post-feature-security-review`) before Stage 5 sign-off, commit, and push (`DEL-04`, `DEL-05`, `DEL-06`).
 
 ## Facts Agents Must Not Get Wrong
@@ -39,7 +40,8 @@ Flutter fitness tracking app using **Clean Architecture (`data` / `domain` / `pr
 - **No Static Global `CancelToken` (`CAN-01`)**: Replace legacy `CancellableRepo`'s static token with per-Cubit / per-request `CancelToken`s cancelled in `Cubit.close()`.
 - **No Hardcoded Colors / Styles / Strings / URLs (`CONST-*`, `UI-*`)**: Always use `ColorsManager`, `TextStyles`, `ApiEndpoints`, `Routes`, and `S.of(context)` (`intl_en.arb` + `intl_ar.arb`).
 - **No `Widget _build*()` Helpers (`MOD-05`, `REV-05`)**: Extract complex UI sections into dedicated widget files under `presentation/widgets/` (`<= 150` lines).
-- **Zero PII / Tokens in Logs (`OBS-03`)**: Never log access/refresh tokens, emails, phone numbers, or user names. Gate `PrettyDioLogger` strictly behind `kDebugMode`.
+- **Zero PII / Tokens in Logs (`OBS-03`)**: Never log access/refresh tokens, emails, phone numbers, or user names. Route logs through `AppLogger` (`lib/core/common_ui/widgets/app_logger.dart` / `package:logger`). Gate `PrettyDioLogger` strictly behind `kDebugMode`.
+- **Multi-Theme Coverage (`THEME-01..07`)**: Every refactored/new UI widget must support Light mode + all 5 `DarkThemeVariant`s (`classic`, `midnight`, `amoled`, `sunset`, `forest`) using semantic tokens — zero inline `Color(0x...)` or `isDark ?` ternaries.
 - **Mandatory Commit & Push Hygiene (`GIT-01`, `GIT-02`)**: Before every commit, verify local `user.name` is `ahmed belal`, `user.email` is `ahmedbelal1.exe@gmail.com`, and `origin` is `git@github-personal:AhmedBelal31/Fitness-Tracker-Fitrix.git`. Push every completed verified commit so contributions count on GitHub.
 - **Mandatory Verification (`SYS-04`)**: Never claim done/fixed/verified without running `dart format --set-exit-if-changed`, `flutter analyze`, and relevant `flutter test` and quoting actual results.
 
