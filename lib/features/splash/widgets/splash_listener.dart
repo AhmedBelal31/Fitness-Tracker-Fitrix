@@ -1,7 +1,7 @@
-import 'dart:developer' as dev;
 import 'package:flutter/material.dart';
-import 'package:fitrix/core/routing/routes.dart';
 import 'package:fitrix/core/routing/page_transitions.dart';
+import 'package:fitrix/core/routing/routes.dart';
+import '../../../core/common_ui/widgets/app_logger.dart';
 import '../../../core/networking/token_manager.dart';
 import '../../auth/presentation/cubits/auth_check/auth_check_cubit.dart';
 import '../../auth/presentation/screens/login_screen.dart';
@@ -34,25 +34,15 @@ class SplashListener {
     final userProfile = state.user;
     final cachedRole = await _tokenManager.getUserRole();
 
-    // Validate cached role matches profile role
     if (cachedRole != userProfile.role) {
-      dev.log(
-        '⚠️ Role mismatch! Cached: $cachedRole, Profile: ${userProfile.role}',
-        name: 'SplashListener',
-      );
+      AppLogger.w('Role mismatch detected in SplashListener; syncing');
       if (userProfile.role != null) {
         await _tokenManager.saveUserRole(userProfile.role!);
       }
     }
 
-    // Determine route based on role
     final route = _determineHomeRoute(userProfile.role);
-
-    dev.log(
-      '🎯 Navigating to ${userProfile.roleString} home',
-      name: 'SplashListener',
-    );
-
+    if (!context.mounted) return;
     await _navigateToRoute(context, route, animationController);
   }
 
@@ -61,12 +51,7 @@ class SplashListener {
     SplashAnimationController animationController,
   ) async {
     await animationController.startAnimationSequence();
-
-    dev.log(
-      '🔒 No authentication, navigating to login',
-      name: 'SplashListener',
-    );
-
+    if (!context.mounted) return;
     await _navigateToRoute(context, Routes.loginScreen, animationController);
   }
 
@@ -76,10 +61,7 @@ class SplashListener {
     } else if (role == 2) {
       return Routes.trainerHostScreen;
     } else {
-      dev.log(
-        '⚠️ Unknown role: $role, defaulting to User home',
-        name: 'SplashListener',
-      );
+      AppLogger.w('Unknown role in SplashListener; defaulting to User home');
       return Routes.userHostScreen;
     }
   }

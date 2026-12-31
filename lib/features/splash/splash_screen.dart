@@ -1,17 +1,17 @@
-import 'package:fitrix/core/di/get_it.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fitrix/core/di/get_it.dart';
+import '../../core/common_ui/widgets/app_logger.dart';
 import '../../core/networking/token_manager.dart';
 import '../../core/routing/page_transitions.dart';
 import '../../core/routing/routes.dart';
 import '../../core/theming/app_colors.dart';
 import '../auth/presentation/cubits/auth_check/auth_check_cubit.dart';
-import '../host/presentation/screens/trainer_host_screen.dart';
 import '../auth/presentation/screens/login_screen.dart';
+import '../host/presentation/screens/trainer_host_screen.dart';
 import '../host/presentation/screens/user_host_screen.dart';
 import 'widgets/splash_screen_body.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'dart:developer' as dev;
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -35,7 +35,6 @@ class _SplashScreenState extends State<SplashScreen>
   late Animation<double> _exitFadeAnimation;
 
   bool _hasNavigated = false;
-  String? _navigationRoute;
 
   final TokenManager _tokenManager = TokenManager.instance;
 
@@ -125,8 +124,6 @@ class _SplashScreenState extends State<SplashScreen>
   void _onAuthCheckComplete(String route) {
     if (_hasNavigated) return;
 
-    _navigationRoute = route;
-
     _exitController.forward().then((_) {
       if (mounted && !_hasNavigated) {
         _navigateTo(route);
@@ -182,10 +179,7 @@ class _SplashScreenState extends State<SplashScreen>
             final cachedRole = await _tokenManager.getUserRole();
 
             if (cachedRole != userProfile.role) {
-              dev.log(
-                '⚠️ Role mismatch! Cached: $cachedRole, Profile: ${userProfile.role}',
-                name: 'SplashScreen',
-              );
+              AppLogger.w('Role mismatch detected on splash; syncing');
               if (userProfile.role != null) {
                 await _tokenManager.saveUserRole(userProfile.role!);
               }
@@ -194,25 +188,18 @@ class _SplashScreenState extends State<SplashScreen>
             String route;
             if (userProfile.role == 1) {
               route = Routes.userHostScreen;
-              dev.log('🎯 Navigating to User home', name: 'SplashScreen');
             } else if (userProfile.role == 2) {
               route = Routes.trainerHostScreen;
-              dev.log('🎯 Navigating to Trainer home', name: 'SplashScreen');
             } else {
               route = Routes.userHostScreen;
-              dev.log(
-                '⚠️ Unknown role: ${userProfile.role}, defaulting to User home',
-                name: 'SplashScreen',
-              );
+              AppLogger.w('Unknown role on splash; defaulting to User home');
             }
 
+            if (!mounted) return;
             _onAuthCheckComplete(route);
           } else if (state is AuthCheckUnauthenticated) {
             await _startAnimationSequence();
-            dev.log(
-              '🔒 No authentication, navigating to login',
-              name: 'SplashScreen',
-            );
+            if (!mounted) return;
             _onAuthCheckComplete(Routes.loginScreen);
           }
         },

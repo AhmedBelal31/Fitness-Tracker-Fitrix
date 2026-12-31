@@ -1,9 +1,9 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'core/common_ui/widgets/app_logger.dart';
 import 'core/di/get_it.dart';
 import 'core/helpers/app_prefs.dart';
 import 'core/helpers/bloc_observer.dart';
@@ -17,38 +17,47 @@ import 'fitrix_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // debugPaintSizeEnabled = true;
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   Bloc.observer = MyBlocObserver();
-  setupServiceLocator();
-  // To fix texts being hidden bug in flutter_screenutil in release mode.
+  await setupServiceLocator();
   await ScreenUtil.ensureScreenSize();
   await Prefs.init();
+  await _initNonCriticalServices();
 
-  final firebaseNotificationsService = di<NotificationService>();
-  await firebaseNotificationsService.initNotifications().timeout(
-    const Duration(seconds: 3),
-    onTimeout: () {
-      AppLogger.d("❌ Firebase notifications initialization timed out.");
-      return null;
-    },
-  );
-  final token = await di<FirebaseTokenService>().handleToken();
-  if (token != null) {
-    AppLogger.d("🔥 FCM Token on app start: $token");
-  }
   await TokenManager.instance.init();
-
   await HiveService().init();
-  await SoundService.instance.init();
+
   runApp(
     DevicePreview(
-      // enabled: kDebugMode,
       enabled: false,
-      builder: (context) {
-        return FitrixApp(appRouter: AppRouter());
-      },
+      builder: (_) => FitrixApp(appRouter: AppRouter()),
     ),
   );
+}
+
+Future<void> _initNonCriticalServices() async {
+  try {
+    await di<NotificationService>().initNotifications().timeout(
+      const Duration(seconds: 3),
+    );
+  } catch (e, stack) {
+    AppLogger.w(
+      'Notification init failed or timed out',
+      error: e,
+      stackTrace: stack,
+    );
+  }
+
+  try {
+    await di<FirebaseTokenService>().handleToken();
+  } catch (e, stack) {
+    AppLogger.w('FCM token sync skipped', error: e, stackTrace: stack);
+  }
+
+  try {
+    await SoundService.instance.init();
+  } catch (e, stack) {
+    AppLogger.w('SoundService init skipped', error: e, stackTrace: stack);
+  }
 }

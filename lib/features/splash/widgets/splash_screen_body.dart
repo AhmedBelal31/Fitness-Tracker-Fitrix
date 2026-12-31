@@ -69,11 +69,11 @@ class SplashScreenBody extends StatelessWidget {
                             center: Alignment.center,
                             radius: 0.8,
                             colors: [
-                              ColorsManager.darkPrimaryGreen.withOpacity(
-                                0.08 * _backgroundAnimation.value,
+                              ColorsManager.darkPrimaryGreen.withValues(
+                                alpha: 0.08 * _backgroundAnimation.value,
                               ),
-                              ColorsManager.darkSecondaryGreen.withOpacity(
-                                0.04 * _backgroundAnimation.value,
+                              ColorsManager.darkSecondaryGreen.withValues(
+                                alpha: 0.04 * _backgroundAnimation.value,
                               ),
                               Colors.transparent,
                             ],
@@ -162,7 +162,7 @@ class SplashScreenBody extends StatelessWidget {
           )!,
           Color.lerp(
             ColorsManager.lightScaffoldBackground,
-            ColorsManager.mintGreen.withOpacity(0.05),
+            ColorsManager.mintGreen.withValues(alpha: 0.05),
             _backgroundAnimation.value * 0.3,
           )!,
         ],
@@ -189,8 +189,8 @@ class SplashScreenBody extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      ColorsManager.darkPrimaryGreen.withOpacity(0.3),
-                      ColorsManager.darkSecondaryGreen.withOpacity(0.1),
+                      ColorsManager.darkPrimaryGreen.withValues(alpha: 0.3),
+                      ColorsManager.darkSecondaryGreen.withValues(alpha: 0.1),
                       Colors.transparent,
                     ],
                     stops: const [0.0, 0.6, 1.0],
@@ -212,7 +212,9 @@ class SplashScreenBody extends StatelessWidget {
                   borderRadius: BorderRadius.circular(isDark ? 28 : 20),
                   border: isDark
                       ? Border.all(
-                          color: ColorsManager.darkAccentGreen.withOpacity(0.3),
+                          color: ColorsManager.darkAccentGreen.withValues(
+                            alpha: 0.3,
+                          ),
                           width: 2,
                         )
                       : null,
@@ -275,11 +277,13 @@ class SplashScreenBody extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 color: isDark
-                    ? ColorsManager.darkSurface.withOpacity(0.5)
+                    ? ColorsManager.darkSurface.withValues(alpha: 0.5)
                     : Colors.transparent,
                 border: isDark
                     ? Border.all(
-                        color: ColorsManager.darkPrimaryGreen.withOpacity(0.2),
+                        color: ColorsManager.darkPrimaryGreen.withValues(
+                          alpha: 0.2,
+                        ),
                         width: 1,
                       )
                     : null,
@@ -319,7 +323,9 @@ class SplashScreenBody extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: ColorsManager.darkPrimaryGreen.withOpacity(0.3),
+                    color: ColorsManager.darkPrimaryGreen.withValues(
+                      alpha: 0.3,
+                    ),
                     blurRadius: 20,
                     spreadRadius: 2,
                   ),
@@ -334,7 +340,7 @@ class SplashScreenBody extends StatelessWidget {
                 borderRadius: BorderRadius.circular(25),
                 boxShadow: [
                   BoxShadow(
-                    color: ColorsManager.primaryGreen.withOpacity(0.2),
+                    color: ColorsManager.primaryGreen.withValues(alpha: 0.2),
                     blurRadius: 10,
                     spreadRadius: 1,
                     offset: const Offset(0, 3),
@@ -354,7 +360,7 @@ class SplashScreenBody extends StatelessWidget {
               strokeWidth: isDark ? 3.5 : 3,
               backgroundColor: isDark
                   ? ColorsManager.darkSurface
-                  : ColorsManager.lightGreen.withOpacity(0.2),
+                  : ColorsManager.lightGreen.withValues(alpha: 0.2),
             ),
           ),
         ],
@@ -372,7 +378,9 @@ class SplashScreenBody extends StatelessWidget {
           s.transformYourLife,
           style: TextStyle(
             fontSize: isDark ? 13 : 12,
-            color: ColorsManager.getSecondaryText(context).withOpacity(0.8),
+            color: ColorsManager.getSecondaryText(
+              context,
+            ).withValues(alpha: 0.8),
             letterSpacing: isDark ? 0.8 : 0.5,
             fontWeight: FontWeight.w400,
             height: 1.4,
@@ -396,10 +404,10 @@ class SplashScreenBody extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: ColorsManager.darkAccentGreen.withOpacity(0.4),
+              color: ColorsManager.darkAccentGreen.withValues(alpha: 0.4),
               boxShadow: [
                 BoxShadow(
-                  color: ColorsManager.darkAccentGreen.withOpacity(0.6),
+                  color: ColorsManager.darkAccentGreen.withValues(alpha: 0.6),
                   blurRadius: 10,
                   spreadRadius: 2,
                 ),
@@ -418,10 +426,12 @@ class SplashScreenBody extends StatelessWidget {
             height: 6,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: ColorsManager.darkSecondaryGreen.withOpacity(0.3),
+              color: ColorsManager.darkSecondaryGreen.withValues(alpha: 0.3),
               boxShadow: [
                 BoxShadow(
-                  color: ColorsManager.darkSecondaryGreen.withOpacity(0.5),
+                  color: ColorsManager.darkSecondaryGreen.withValues(
+                    alpha: 0.5,
+                  ),
                   blurRadius: 8,
                   spreadRadius: 1,
                 ),
