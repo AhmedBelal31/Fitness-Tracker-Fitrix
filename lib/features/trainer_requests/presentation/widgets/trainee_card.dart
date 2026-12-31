@@ -4,11 +4,7 @@ import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
 import '../../data/models/trainee_request_model.dart';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/theming/app_colors.dart';
-import '../../../../../generated/l10n.dart';
 import '../cubit/trainer_requests_cubit.dart';
 
 class TraineeCard extends StatelessWidget {

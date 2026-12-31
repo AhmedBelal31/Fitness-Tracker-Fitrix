@@ -1,4 +1,3 @@
-import 'package:equatable/equatable.dart';
 import '../../data/models/trainee_request_model.dart';
 
 // abstract class TrainerRequestsState extends Equatable {

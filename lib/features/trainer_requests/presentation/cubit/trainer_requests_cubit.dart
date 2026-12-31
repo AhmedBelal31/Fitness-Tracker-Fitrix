@@ -74,8 +74,6 @@ import '../../domain/repository/trainer_requests_repository.dart';
 // }
 import 'dart:async';
 
-import 'trainer_requests_state.dart';
-
 class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
   final TrainerRequestsRepository _repository;
   Timer? _debounceTimer;
