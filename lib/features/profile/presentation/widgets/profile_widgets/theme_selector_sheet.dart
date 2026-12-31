@@ -1,13 +1,13 @@
-import 'dark_variant_option_tile.dart';
-import 'theme_option_tile.dart';
+import 'package:fitrix/core/theming/cubit/theme_cubit.dart';
+import 'package:fitrix/core/theming/cubit/theme_state.dart';
+import 'package:fitrix/core/theming/dark_theme_variant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/cubit/theme_cubit.dart';
-import '../../../../../core/theming/cubit/theme_state.dart';
-import '../../../../../core/theming/dark_theme_variant.dart';
-import '../../../../../generated/l10n.dart';
+import 'theme_selector/theme_cat_animation_overlay.dart';
+import 'theme_selector/theme_selector_done_button.dart';
+import 'theme_selector/theme_selector_header.dart';
+import 'theme_selector/theme_selector_options_list.dart';
 
 class ThemeSelectorSheet extends StatefulWidget {
   const ThemeSelectorSheet({super.key});
@@ -18,9 +18,9 @@ class ThemeSelectorSheet extends StatefulWidget {
 
 class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
-  late Animation<Offset> _slideAnimation;
+  late final AnimationController _controller;
+  late final Animation<double> _scaleAnimation;
+  late final Animation<Offset> _slideAnimation;
   bool _showCatAnimation = false;
   bool _showDarkVariants = false;
   String _catGifPath = '';
@@ -33,17 +33,14 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
       duration: const Duration(milliseconds: 400),
       vsync: this,
     );
-
     _scaleAnimation = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOutBack,
     );
-
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.1),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-
     _controller.forward();
   }
 
@@ -53,62 +50,45 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
     super.dispose();
   }
 
-  void _handleThemeChange(BuildContext context, AppThemeMode themeMode) {
+  void _triggerCatOverlay({required String gifPath, required String text}) {
+    setState(() {
+      _showCatAnimation = true;
+      _catGifPath = gifPath;
+      _animationText = text;
+    });
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _showCatAnimation = false);
+    });
+  }
+
+  void _handleThemeChange(AppThemeMode themeMode) {
     final themeCubit = context.read<ThemeCubit>();
     final currentMode = themeCubit.state.appThemeMode;
-
-    // Update state immediately
     themeCubit.setTheme(themeMode);
+    setState(() => _showDarkVariants = themeMode == AppThemeMode.dark);
 
-    // Show/hide dark variants based on selection
-    setState(() {
-      _showDarkVariants = themeMode == AppThemeMode.dark;
-    });
-
-    // Show cat animation only when switching between light and dark
     if (themeMode == AppThemeMode.dark && currentMode != AppThemeMode.dark) {
-      setState(() {
-        _showCatAnimation = true;
-        _catGifPath = 'assets/images/cats_turn_off_light.gif';
-        _animationText = '🌙 Switching to Dark Mode...';
-      });
-
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted) {
-          setState(() => _showCatAnimation = false);
-        }
-      });
+      _triggerCatOverlay(
+        gifPath: 'assets/images/cats_turn_off_light.gif',
+        text: '🌙 Switching to Dark Mode...',
+      );
     } else if (themeMode == AppThemeMode.light &&
         currentMode != AppThemeMode.light) {
-      setState(() {
-        _showCatAnimation = true;
-        _catGifPath = 'assets/images/cat_turn_on_ligh.gif';
-        _animationText = '☀️ Switching to Light Mode...';
-      });
-
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted) {
-          setState(() => _showCatAnimation = false);
-        }
-      });
+      _triggerCatOverlay(
+        gifPath: 'assets/images/cat_turn_on_ligh.gif',
+        text: '☀️ Switching to Light Mode...',
+      );
     }
   }
 
-  void _handleDarkVariantChange(
-    BuildContext context,
-    DarkThemeVariant variant,
-  ) {
-    // Apply immediately
+  void _handleDarkVariantChange(DarkThemeVariant variant) {
     context.read<ThemeCubit>().setDarkThemeVariant(variant);
   }
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
-
     return Stack(
       children: [
-        // Main content
         SlideTransition(
           position: _slideAnimation,
           child: ScaleTransition(
@@ -124,326 +104,27 @@ class _ThemeSelectorSheetState extends State<ThemeSelectorSheet>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Drag Handle
-                  Container(
-                    margin: EdgeInsets.only(top: 12.h),
-                    width: 40.w,
-                    height: 4.h,
-                    decoration: BoxDecoration(
-                      color: ColorsManager.getSecondaryText(
-                        context,
-                      ).withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(2.r),
-                    ),
-                  ),
-
-                  // Header
-                  Padding(
-                    padding: EdgeInsets.all(20.w),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.all(12.w),
-                          decoration: BoxDecoration(
-                            gradient: ColorsManager.getButtonGradient(context),
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: Icon(
-                            Icons.palette_outlined,
-                            color: Colors.white,
-                            size: 24.sp,
-                          ),
-                        ),
-                        SizedBox(width: 16.w),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                s.theme,
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: ColorsManager.getPrimaryText(context),
-                                ),
-                              ),
-                              Text(
-                                s.choose_your_theme,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: ColorsManager.getSecondaryText(
-                                    context,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Scrollable Content
+                  const ThemeSelectorHeader(),
                   Flexible(
                     child: SingleChildScrollView(
-                      child: BlocBuilder<ThemeCubit, ThemeState>(
-                        builder: (context, state) {
-                          return Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 20.w),
-                            child: Column(
-                              children: [
-                                _buildThemeOption(
-                                  context: context,
-                                  icon: Icons.light_mode,
-                                  title: s.light_theme,
-                                  description: s.light_theme_desc,
-                                  themeMode: AppThemeMode.light,
-                                  isSelected:
-                                      state.appThemeMode == AppThemeMode.light,
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.orange.shade300,
-                                      Colors.yellow.shade400,
-                                    ],
-                                  ),
-                                  index: 0,
-                                ),
-                                SizedBox(height: 12.h),
-                                _buildThemeOption(
-                                  context: context,
-                                  icon: Icons.dark_mode,
-                                  title: s.dark_theme,
-                                  description: s.dark_theme_desc,
-                                  themeMode: AppThemeMode.dark,
-                                  isSelected:
-                                      state.appThemeMode == AppThemeMode.dark,
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.indigo.shade400,
-                                      Colors.purple.shade600,
-                                    ],
-                                  ),
-                                  index: 1,
-                                ),
-                                SizedBox(height: 12.h),
-                                _buildThemeOption(
-                                  context: context,
-                                  icon: Icons.brightness_auto,
-                                  title: s.system_theme,
-                                  description: s.system_theme_desc,
-                                  themeMode: AppThemeMode.system,
-                                  isSelected:
-                                      state.appThemeMode == AppThemeMode.system,
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      ColorsManager.primaryGreen,
-                                      ColorsManager.secondaryGreen,
-                                    ],
-                                  ),
-                                  index: 2,
-                                ),
-
-                                // Dark Theme Variants Section
-                                if (_showDarkVariants ||
-                                    state.appThemeMode ==
-                                        AppThemeMode.dark) ...[
-                                  SizedBox(height: 24.h),
-                                  Divider(
-                                    color: ColorsManager.getBorderColor(
-                                      context,
-                                    ),
-                                    thickness: 1,
-                                  ),
-                                  SizedBox(height: 16.h),
-
-                                  // Dark Variants Header
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        Icons.color_lens,
-                                        color: ColorsManager.getPrimaryGreen(
-                                          context,
-                                        ),
-                                        size: 20.sp,
-                                      ),
-                                      SizedBox(width: 8.w),
-                                      Text(
-                                        'Dark Theme Style',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                          color: ColorsManager.getPrimaryText(
-                                            context,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 16.h),
-
-                                  // Dark Variant Options
-                                  ...DarkThemeVariant.values.map((variant) {
-                                    final index = DarkThemeVariant.values
-                                        .indexOf(variant);
-                                    return Padding(
-                                      padding: EdgeInsets.only(bottom: 12.h),
-                                      child: _buildDarkVariantOption(
-                                        context: context,
-                                        variant: variant,
-                                        isSelected:
-                                            state.darkThemeVariant == variant,
-                                        index: index,
-                                      ),
-                                    );
-                                  }),
-                                ],
-
-                                SizedBox(height: 16.h),
-                              ],
-                            ),
-                          );
-                        },
+                      child: ThemeSelectorOptionsList(
+                        showDarkVariants: _showDarkVariants,
+                        onThemeSelected: _handleThemeChange,
+                        onDarkVariantSelected: _handleDarkVariantChange,
                       ),
                     ),
                   ),
-
-                  // Done Button
-                  Container(
-                    padding: EdgeInsets.all(20.w),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                      border: Border(
-                        top: BorderSide(
-                          color: ColorsManager.getBorderColor(context),
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                    child: SafeArea(
-                      top: false,
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            gradient: ColorsManager.getButtonGradient(context),
-                            borderRadius: BorderRadius.circular(16.r),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ColorsManager.getPrimaryGreen(
-                                  context,
-                                ).withValues(alpha: 0.3),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: () => Navigator.pop(context),
-                              borderRadius: BorderRadius.circular(16.r),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 16.h),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.check_circle,
-                                      color: Colors.white,
-                                      size: 22.sp,
-                                    ),
-                                    SizedBox(width: 8.w),
-                                    Text(
-                                      'Done',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  ThemeSelectorDoneButton(
+                    onPressed: () => Navigator.pop(context),
                   ),
                 ],
               ),
             ),
           ),
         ),
-
-        // Cat Animation Overlay
         if (_showCatAnimation)
-          Positioned.fill(
-            child: Container(
-              color: _catGifPath.contains('turn_off')
-                  ? Colors.black.withValues(alpha: 0.95)
-                  : Colors.white.withValues(alpha: 0.95),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(20.r),
-                      child: Image.asset(
-                        _catGifPath,
-                        width: 250.w,
-                        height: 250.h,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    SizedBox(height: 24.h),
-                    Text(
-                      _animationText,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: _catGifPath.contains('turn_off')
-                            ? Colors.white
-                            : Colors.black,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          ThemeCatAnimationOverlay(gifPath: _catGifPath, text: _animationText),
       ],
     );
   }
-
-  Widget _buildThemeOption({
-    required BuildContext context,
-    required IconData icon,
-    required String title,
-    required String description,
-    required AppThemeMode themeMode,
-    required bool isSelected,
-    required Gradient gradient,
-    required int index,
-  }) => ThemeOptionTile(
-    icon: icon,
-    title: title,
-    description: description,
-    isSelected: isSelected,
-    gradient: gradient,
-    index: index,
-    onTap: () => _handleThemeChange(context, themeMode),
-  );
-
-  Widget _buildDarkVariantOption({
-    required BuildContext context,
-    required DarkThemeVariant variant,
-    required bool isSelected,
-    required int index,
-  }) => DarkVariantOptionTile(
-    variant: variant,
-    isSelected: isSelected,
-    index: index,
-    onTap: () => _handleDarkVariantChange(context, variant),
-  );
 }
