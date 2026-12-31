@@ -86,13 +86,13 @@ class _StatCardState extends State<StatCard>
                 borderRadius: BorderRadius.circular(16.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
+                    color: Colors.black.withValues(alpha: 0.08),
                     blurRadius: 15 + (_scaleAnimation.value * 5),
                     spreadRadius: 1,
                     offset: Offset(0, 4 + _floatingAnimation.value / 3),
                   ),
                   BoxShadow(
-                    color: widget.color.withOpacity(0.15),
+                    color: widget.color.withValues(alpha: 0.15),
                     blurRadius: 8 + (_scaleAnimation.value * 3),
                     spreadRadius: 0,
                     offset: Offset(0, 2 + _floatingAnimation.value / 4),
@@ -115,7 +115,7 @@ class _StatCardState extends State<StatCard>
                         child: Container(
                           padding: EdgeInsets.all(12.w),
                           decoration: BoxDecoration(
-                            color: widget.color.withOpacity(0.1),
+                            color: widget.color.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(

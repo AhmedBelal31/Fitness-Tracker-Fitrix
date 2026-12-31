@@ -67,7 +67,7 @@ class _WelcomeVideoDialogState extends State<WelcomeVideoDialog> {
           borderRadius: BorderRadius.circular(24.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -157,7 +157,7 @@ class _WelcomeVideoDialogState extends State<WelcomeVideoDialog> {
             icon: Container(
               padding: EdgeInsets.all(4.w),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: const Icon(Icons.close, color: Colors.white, size: 24),

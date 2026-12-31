@@ -1,4 +1,3 @@
-import 'package:fitrix/features/host/presentation/screens/user_host_screen.dart';
 import 'package:fitrix/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:fitrix/features/workout/presentation/screens/user_workouts_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +11,6 @@ import '../../../home/presentation/screens/trainer_home_screen.dart';
 import '../../../progress/presentation/screens/user_progress_screen.dart';
 import '../../../trainer/presentation/cubits/trainees_cubit.dart';
 import '../../../trainer/presentation/screens/trainer_clients_screen.dart';
-import '../../../trainer/presentation/screens/trainer_workouts_screen.dart';
 import '../cubits/host_cubit.dart';
 
 // class TrainerHostScreen extends StatefulWidget {

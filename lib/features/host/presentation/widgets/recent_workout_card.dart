@@ -90,13 +90,13 @@ class _RecentWorkoutCardState extends State<RecentWorkoutCard>
                   borderRadius: BorderRadius.circular(16.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
+                      color: Colors.black.withValues(alpha: 0.08),
                       blurRadius: 15,
                       spreadRadius: 1,
                       offset: Offset(0, 4 + _floatingAnimation.value / 3),
                     ),
                     BoxShadow(
-                      color: ColorsManager.primaryGreen.withOpacity(0.1),
+                      color: ColorsManager.primaryGreen.withValues(alpha: 0.1),
                       blurRadius: 8,
                       spreadRadius: 0,
                       offset: Offset(0, 2 + _floatingAnimation.value / 4),
@@ -116,8 +116,10 @@ class _RecentWorkoutCardState extends State<RecentWorkoutCard>
                               padding: EdgeInsets.all(8.w),
                               decoration: BoxDecoration(
                                 color: widget.workout.isCompleted
-                                    ? ColorsManager.success.withOpacity(0.1)
-                                    : ColorsManager.info.withOpacity(0.1),
+                                    ? ColorsManager.success.withValues(
+                                        alpha: 0.1,
+                                      )
+                                    : ColorsManager.info.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8.r),
                               ),
                               child: Icon(
@@ -204,8 +206,8 @@ class _RecentWorkoutCardState extends State<RecentWorkoutCard>
                                   vertical: 6.h,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: ColorsManager.primaryGreen.withOpacity(
-                                    0.1,
+                                  color: ColorsManager.primaryGreen.withValues(
+                                    alpha: 0.1,
                                   ),
                                   borderRadius: BorderRadius.circular(20.r),
                                 ),
