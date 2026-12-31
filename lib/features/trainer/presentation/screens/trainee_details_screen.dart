@@ -1,3 +1,5 @@
+import '../widgets/trainee_details/trainee_info_card.dart';
+import '../widgets/trainee_details/trainee_workout_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/get_it.dart';
@@ -5,14 +7,12 @@ import '../../../../core/routing/routes.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../../../core/theming/styles.dart';
 import '../../../chat/presentation/cubits/chat_cubit.dart';
-import '../../../workout/data/workout_session_model.dart';
 import '../../../workout/presentation/cubit/workouts_cubit.dart';
 import '../../../workout/presentation/cubit/workouts_state.dart';
 import '../../data/models/trainee_data.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../generated/l10n.dart';
 import '../cubits/trainee_progress_cubit.dart';
-import 'package:intl/intl.dart';
 
 class TraineeDetailsScreen extends StatelessWidget {
   final TraineeData trainee;
@@ -183,7 +183,7 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
             ),
             SliverPersistentHeader(
               pinned: true,
-              delegate: _SliverTabBarDelegate(
+              delegate: TraineeSliverTabBarDelegate(
                 TabBar(
                   controller: _tabController,
                   indicatorColor: ColorsManager.getPrimaryGreen(context),
@@ -246,24 +246,24 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
             ),
           ),
           SizedBox(height: 16.h),
-          _InfoCard(
+          TraineeInfoCard(
             label: s.total_workouts,
             value: '${widget.trainee.totalWorkouts ?? 0}',
             icon: Icons.fitness_center,
           ),
           if (widget.trainee.currentWeight != null)
-            _InfoCard(
+            TraineeInfoCard(
               label: s.current_weight,
               value: '${widget.trainee.currentWeight} kg',
               icon: Icons.monitor_weight,
             ),
           if (widget.trainee.age != null)
-            _InfoCard(
+            TraineeInfoCard(
               label: s.age,
               value: '${widget.trainee.age}',
               icon: Icons.cake,
             ),
-          _InfoCard(
+          TraineeInfoCard(
             label: s.personal_records,
             value: '${widget.trainee.personalRecords ?? 0}',
             icon: Icons.emoji_events,
@@ -367,7 +367,7 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
               itemCount: state.sessions.length,
               itemBuilder: (context, index) {
                 final workout = state.sessions[index];
-                return _TraineeWorkoutCard(
+                return TraineeWorkoutCard(
                   workout: workout,
                   onTap: () async {
                     // Set flag before navigation
@@ -404,252 +404,5 @@ class _TraineeDetailsScreenBodyState extends State<TraineeDetailsScreenBody>
         return const SizedBox.shrink();
       },
     );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  final String label;
-  final String value;
-  final IconData icon;
-
-  const _InfoCard({
-    required this.label,
-    required this.value,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardTheme.color,
-        borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.3)
-                : Colors.black.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: ColorsManager.getPrimaryGreen(
-                context,
-              ).withValues(alpha: isDark ? 0.2 : 0.1),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: Icon(
-              icon,
-              color: ColorsManager.getPrimaryGreen(context),
-              size: 24.sp,
-            ),
-          ),
-          SizedBox(width: 16.w),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: ColorsManager.getSecondaryText(context),
-              ),
-            ),
-          ),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-              color: ColorsManager.getPrimaryText(context),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TraineeWorkoutCard extends StatelessWidget {
-  final WorkoutSessionModel workout;
-  final VoidCallback onTap;
-
-  const _TraineeWorkoutCard({required this.workout, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final dateFormat = DateFormat('EEEE, MMM d');
-    final timeFormat = DateFormat('h:mm a');
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
-      child: Container(
-        margin: EdgeInsets.only(bottom: 12.h),
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardTheme.color,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: workout.isCompleted
-                ? ColorsManager.success.withValues(alpha: isDark ? 0.4 : 0.3)
-                : ColorsManager.info.withValues(alpha: isDark ? 0.4 : 0.3),
-            width: 1.5,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: isDark
-                  ? Colors.black.withValues(alpha: 0.3)
-                  : Colors.black.withValues(alpha: 0.08),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
-                    color:
-                        (workout.isCompleted
-                                ? ColorsManager.success
-                                : ColorsManager.info)
-                            .withValues(alpha: isDark ? 0.15 : 0.1),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Icon(
-                    workout.isCompleted
-                        ? Icons.check_circle
-                        : Icons.play_circle,
-                    color: workout.isCompleted
-                        ? ColorsManager.success
-                        : ColorsManager.info,
-                    size: 20.sp,
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        dateFormat.format(workout.date),
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                          color: ColorsManager.getPrimaryText(context),
-                        ),
-                      ),
-                      if (workout.startTime != null)
-                        Text(
-                          timeFormat.format(workout.startTime!),
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: ColorsManager.getSecondaryText(context),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  color: ColorsManager.getSecondaryText(context),
-                ),
-              ],
-            ),
-            if (workout.notes != null && workout.notes!.isNotEmpty) ...[
-              SizedBox(height: 12.h),
-              Text(
-                workout.notes!,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: ColorsManager.getSecondaryText(context),
-                  fontStyle: FontStyle.italic,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-            if (workout.workoutExercises.isNotEmpty) ...[
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  Icon(
-                    Icons.fitness_center,
-                    size: 16.sp,
-                    color: ColorsManager.getPrimaryGreen(context),
-                  ),
-                  SizedBox(width: 4.w),
-                  Text(
-                    '${workout.workoutExercises.length} ${s.exercises}',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: ColorsManager.getSecondaryText(context),
-                    ),
-                  ),
-                  if (workout.durationMinutes != null) ...[
-                    SizedBox(width: 16.w),
-                    Icon(
-                      Icons.timer,
-                      size: 16.sp,
-                      color: ColorsManager.getPrimaryGreen(context),
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      '${workout.durationMinutes} ${s.minutes}',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        color: ColorsManager.getSecondaryText(context),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
-  final TabBar tabBar;
-  final Color backgroundColor;
-
-  _SliverTabBarDelegate(this.tabBar, this.backgroundColor);
-
-  @override
-  double get minExtent => tabBar.preferredSize.height;
-
-  @override
-  double get maxExtent => tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(color: backgroundColor, child: tabBar);
-  }
-
-  @override
-  bool shouldRebuild(_SliverTabBarDelegate oldDelegate) {
-    return false;
   }
 }
