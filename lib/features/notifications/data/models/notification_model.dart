@@ -1,16 +1,17 @@
 import 'package:equatable/equatable.dart';
 
+// Order must match backend integer NotificationType values (0–9).
 enum NotificationType {
-  general, // 0
-  workout, // 1
-  progress, // 2
-  achievement, // 3
-  trainer, // 4
-  reminder, // 5
-  update, // 6
-  system, // 7
-  social, // 8
-  custom; // 9 - This is what the API is sending
+  general,
+  workout,
+  progress,
+  achievement,
+  trainer,
+  reminder,
+  update,
+  system,
+  social,
+  custom;
 
   String get displayName {
     switch (this) {
@@ -62,11 +63,10 @@ class NotificationModel extends Equatable {
   });
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
-    // Safely parse type with bounds checking
     final typeIndex = json['type'] as int;
     final type = typeIndex >= 0 && typeIndex < NotificationType.values.length
         ? NotificationType.values[typeIndex]
-        : NotificationType.custom; // Default to custom if out of range
+        : NotificationType.custom;
 
     return NotificationModel(
       id: json['id'] as String,

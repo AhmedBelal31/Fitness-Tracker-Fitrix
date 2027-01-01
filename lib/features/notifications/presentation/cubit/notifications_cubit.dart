@@ -13,7 +13,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     : _repository = repository,
       super(NotificationsInitial());
 
-  /// Load notifications
   Future<void> loadNotifications({bool refresh = false}) async {
     if (refresh) {
       _currentPage = 1;
@@ -60,7 +59,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Get only unread count (lightweight API call for badge)
   Future<void> fetchUnreadCount() async {
     final result = await _repository.getUnreadCount();
 
@@ -71,7 +69,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         if (state is NotificationsLoaded) {
           emit((state as NotificationsLoaded).copyWith(unreadCount: count));
         } else {
-          // Create initial state with just the count
           emit(
             NotificationsLoaded(
               notifications: [],
@@ -84,7 +81,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Load more notifications (pagination)
   Future<void> loadMore() async {
     if (state is NotificationsLoaded) {
       final currentState = state as NotificationsLoaded;
@@ -95,18 +91,15 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
-  /// Refresh notifications
   Future<void> refresh() async {
     await loadNotifications(refresh: true);
   }
 
-  /// Mark notification as read
   Future<void> markAsRead(String notificationId) async {
     if (state is! NotificationsLoaded) return;
 
     final currentState = state as NotificationsLoaded;
 
-    // Optimistically update UI
     final updatedNotifications = currentState.notifications.map((notification) {
       if (notification.id == notificationId && !notification.isRead) {
         return notification.copyWith(isRead: true, readAtUtc: DateTime.now());
@@ -123,13 +116,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       ),
     );
 
-    // Make API call
     final result = await _repository.markAsRead(notificationId);
 
     result.fold(
       (failure) {
         AppLogger.d('Failed to mark as read: ${failure.errorMessage}');
-        // Revert on failure
         emit(currentState);
       },
       (_) {
@@ -138,13 +129,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Mark all notifications as read
   Future<void> markAllAsRead() async {
     if (state is! NotificationsLoaded) return;
 
     final currentState = state as NotificationsLoaded;
 
-    // Optimistically update UI
     final updatedNotifications = currentState.notifications.map((notification) {
       return notification.copyWith(isRead: true, readAtUtc: DateTime.now());
     }).toList();
@@ -156,13 +145,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       ),
     );
 
-    // Make API call
     final result = await _repository.markAllAsRead();
 
     result.fold(
       (failure) {
         AppLogger.d('Failed to mark all as read: ${failure.errorMessage}');
-        // Revert on failure
         emit(currentState);
       },
       (_) {
@@ -171,13 +158,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Delete notification
   Future<void> deleteNotification(String notificationId) async {
     if (state is! NotificationsLoaded) return;
 
     final currentState = state as NotificationsLoaded;
 
-    // Optimistically update UI
     final updatedNotifications = currentState.notifications
         .where((notification) => notification.id != notificationId)
         .toList();
@@ -197,13 +182,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       ),
     );
 
-    // Make API call
     final result = await _repository.deleteNotification(notificationId);
 
     result.fold(
       (failure) {
         AppLogger.d('Failed to delete notification: ${failure.errorMessage}');
-        // Revert on failure
         emit(currentState);
       },
       (_) {
@@ -212,7 +195,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Get unread count
   Future<void> updateUnreadCount() async {
     final result = await _repository.getUnreadCount();
 
