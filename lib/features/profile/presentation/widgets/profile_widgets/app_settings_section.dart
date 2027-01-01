@@ -42,7 +42,6 @@ class AppSettingsSection extends StatelessWidget {
           ),
           child: Column(
             children: [
-              // Language Selector
               BlocBuilder<LocaleCubit, LocaleState>(
                 builder: (context, state) {
                   return ProfileSettingsTile(
@@ -72,7 +71,6 @@ class AppSettingsSection extends StatelessWidget {
                 height: 1,
               ),
 
-              // Theme Selector ✅
               BlocBuilder<ThemeCubit, ThemeState>(
                 builder: (context, state) {
                   String themeLabel;
@@ -126,7 +124,6 @@ class AppSettingsSection extends StatelessWidget {
                 height: 1,
               ),
 
-              // Notifications
               const NotificationSwitchBlocProvider(),
               Divider(
                 color: isDark
@@ -135,7 +132,6 @@ class AppSettingsSection extends StatelessWidget {
                 height: 1,
               ),
 
-              // Sound
               const SoundSwitchBlocProvider(),
             ],
           ),

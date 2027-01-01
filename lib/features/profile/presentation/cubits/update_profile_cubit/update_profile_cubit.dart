@@ -54,7 +54,6 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
       (updatedProfile) async {
         dev.log('✅ Profile updated successfully', name: 'UpdateProfileCubit');
 
-        // Save updated profile to Hive
         await _hiveService.saveProfile(updatedProfile);
 
         emit(

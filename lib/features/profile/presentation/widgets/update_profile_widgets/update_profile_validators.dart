@@ -33,7 +33,7 @@ class UpdateProfileValidators {
   String? validatePhone(String? value, BuildContext context) {
     final s = S.of(context);
 
-    if (value == null || value.isEmpty) return null; // Optional
+    if (value == null || value.isEmpty) return null;
 
     final cleanedValue = value.replaceAll(RegExp(r'[\s\-\(\)]'), '');
     final egyptianMobileRegex = RegExp(r'^(0|\+?20)?1[0125]\d{8}$');

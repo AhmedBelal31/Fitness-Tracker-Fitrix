@@ -34,10 +34,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       }
 
       emit(NotificationsLoaded(isEnabled: newValue));
-      return newValue; // Return new value for LoadSwitch
+      return newValue;
     } catch (e) {
       emit(NotificationsError('Failed to toggle notifications'));
-      // Return current value on error (no change)
       return currentValue;
     }
   }
