@@ -1,4 +1,4 @@
-package com.example.fitrix
+package com.fitrix.gym
 
 import io.flutter.embedding.android.FlutterActivity
 

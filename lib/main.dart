@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/common_ui/widgets/app_logger.dart';
 import 'core/di/get_it.dart';
+import 'core/helpers/app_error_handler.dart';
 import 'core/helpers/app_prefs.dart';
 import 'core/helpers/bloc_observer.dart';
 import 'core/helpers/notification_service.dart';
@@ -16,6 +17,7 @@ import 'fitrix_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  AppErrorHandler.install();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   Bloc.observer = MyBlocObserver();
