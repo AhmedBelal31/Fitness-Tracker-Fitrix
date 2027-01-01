@@ -28,7 +28,7 @@ class _AllTraineesTabState extends State<AllTraineesTab> {
   void _onSearchChanged() {
     final query = widget.searchController.text.trim();
     context.read<TrainerRequestsCubit>().searchTrainees(query);
-    setState(() {}); // Rebuild to show/hide clear button
+    setState(() {});
   }
 
   @override

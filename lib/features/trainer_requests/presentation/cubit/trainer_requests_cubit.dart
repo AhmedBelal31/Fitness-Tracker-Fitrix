@@ -17,7 +17,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     return TrainerRequestsData();
   }
 
-  // ✅ Fetch received requests (pending trainees wanting to join)
   Future<void> getSentRequests({int pageSize = 10, int pageNumber = 1}) async {
     emit(_getCurrentData().copyWith(isRequestsLoading: true));
 
@@ -55,7 +54,7 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
       },
       (_) {
         getSentRequests();
-        getAllTrainees(); // Refresh trainees list
+        getAllTrainees();
       },
     );
   }
@@ -129,8 +128,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  // Add to TrainerRequestsCubit
-
   Future<void> sendRequest(String traineeId, {String? message}) async {
     final result = await _repository.sendRequest(traineeId, message: message);
 
@@ -139,7 +136,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
         emit(_getCurrentData().copyWith(error: failure.errorMessage));
       },
       (_) {
-        // Refresh trainees to update hasRequestPending status
         getAllTrainees();
       },
     );

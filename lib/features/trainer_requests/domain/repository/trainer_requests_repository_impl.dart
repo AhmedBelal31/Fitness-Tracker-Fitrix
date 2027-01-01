@@ -45,7 +45,6 @@ class TrainerRequestsRepositoryImpl extends RepositoryHelper
       );
     }
 
-    // Parse and filter pending requests
     return requestsList
         .map((json) => TraineeRequest.fromJson(json as Map<String, dynamic>))
         .where((request) => request.isPending)
@@ -59,7 +58,7 @@ class TrainerRequestsRepositoryImpl extends RepositoryHelper
     int pageNumber = 1,
   }) => execute(() async {
     final response = await _apiService.get(
-      ApiEndpoints.allUsers, // ✅ FIXED: Changed to correct endpoint
+      ApiEndpoints.allUsers,
       queryParameters: {
         'searchTerm': searchTerm,
         'pageSize': pageSize,
@@ -146,7 +145,7 @@ class TrainerRequestsRepositoryImpl extends RepositoryHelper
         ApiEndpoints.sendTrainerRequest,
         queryParameters: {'traineeId': traineeId},
         data: {
-          'message': message, // ✅ Always send message (can be null)
+          'message': message, // Backend expects the key even when null
         },
       );
 
