@@ -15,7 +15,6 @@ class RegisterParams extends Equatable {
     required this.role,
   });
 
-  // To JSON for API request
   Map<String, dynamic> toJson() {
     return {
       'userName': userName,
@@ -26,7 +25,6 @@ class RegisterParams extends Equatable {
     };
   }
 
-  // CopyWith method
   RegisterParams copyWith({
     String? userName,
     String? email,

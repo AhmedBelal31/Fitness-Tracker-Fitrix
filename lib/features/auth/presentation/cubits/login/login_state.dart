@@ -21,12 +21,10 @@ class LoginState extends Equatable {
     this.needsProfileCompletion = false,
   });
 
-  // Helper getters
   bool get hasError => errorMessage != null;
   bool get isLoginSuccessful => loginResponse != null && !isLoading;
   bool get hasProfile => userProfile != null;
 
-  // Navigate to home only if profile exists AND is complete
   bool get shouldNavigateToHome =>
       hasProfile && !needsProfileCompletion && isLoginSuccessful;
 

@@ -144,10 +144,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
         name: 'ProfileRepository',
       );
 
-      // ✅ Use patchRequest with multipart/form-data (as required by API)
       final response = await _apiService.patchRequestWithFormData(
         ApiEndpoints.updateProfile,
-        params.toFormData(), // ✅ Send as FormData for multipart/form-data
+        params.toFormData(),
       );
 
       if (response.statusCode == 200) {

@@ -38,7 +38,6 @@ class AuthCheckCubit extends Cubit<AuthCheckState> {
         name: 'AuthCheckCubit',
       );
 
-      // Check if token exists
       final token = await _tokenManager.getAccessToken();
 
       if (token == null || token.isEmpty) {
@@ -52,7 +51,6 @@ class AuthCheckCubit extends Cubit<AuthCheckState> {
 
       dev.log('✅ Token found, checking expiry...', name: 'AuthCheckCubit');
 
-      // Check expiry
       final isExpired = await _tokenManager.isTokenExpired();
 
       if (isExpired) {
@@ -109,7 +107,6 @@ class AuthCheckCubit extends Cubit<AuthCheckState> {
         }
       }
 
-      // ✅ Token is valid, load profile from Hive
       dev.log(
         '✅ Token valid, loading profile from Hive...',
         name: 'AuthCheckCubit',

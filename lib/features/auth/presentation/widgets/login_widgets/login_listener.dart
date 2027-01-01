@@ -27,7 +27,6 @@ class LoginListener {
   ) {
     final userProfile = state.userProfile;
 
-    // Clear any existing snackbars before navigating
     ScaffoldMessenger.of(context).clearSnackBars();
 
     Future.delayed(const Duration(milliseconds: 500), () {

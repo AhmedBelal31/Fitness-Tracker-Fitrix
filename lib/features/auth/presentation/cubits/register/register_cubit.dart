@@ -12,17 +12,14 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   RegisterCubit(this._authRepository) : super(const RegisterState());
 
-  /// Toggle password visibility
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
   }
 
-  /// Set loading state
   void setLoading(bool isLoading) {
     emit(state.copyWith(isLoading: isLoading));
   }
 
-  /// Register user with all required information
   Future<void> register({
     required String userName,
     required String email,
@@ -30,7 +27,6 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String phoneNumber,
     required int role,
   }) async {
-    // Set loading state and clear previous errors
     emit(
       state.copyWith(
         isLoading: true,
@@ -40,7 +36,6 @@ class RegisterCubit extends Cubit<RegisterState> {
       ),
     );
 
-    // Create params object
     final params = RegisterParams(
       userName: userName,
       email: email,
@@ -49,13 +44,10 @@ class RegisterCubit extends Cubit<RegisterState> {
       role: role,
     );
 
-    // Call repository
     final result = await _authRepository.register(params);
 
-    // Handle result
     result.fold(
       (failure) {
-        // Handle failure - extract field errors if available
         emit(
           state.copyWith(
             isLoading: false,
@@ -66,7 +58,6 @@ class RegisterCubit extends Cubit<RegisterState> {
         );
       },
       (user) {
-        // Handle success
         emit(
           state.copyWith(
             isLoading: false,
@@ -79,23 +70,18 @@ class RegisterCubit extends Cubit<RegisterState> {
     );
   }
 
-  /// Extract field errors from error message if it contains validation errors
-  /// This is a helper method to parse error messages that might contain field-specific errors
   Map<String, String>? _extractFieldErrors(String errorMessage) {
     return null;
   }
 
-  /// Clear all errors
   void clearError() {
     emit(state.copyWith(errorMessage: null, fieldErrors: null));
   }
 
-  /// Clear error for a specific field
   void clearFieldError(String fieldName) {
     if (state.fieldErrors != null) {
       final updatedErrors = Map<String, String>.from(state.fieldErrors!);
 
-      // Remove the error for this field (case-insensitive)
       updatedErrors.removeWhere(
         (key, value) => key.toLowerCase() == fieldName.toLowerCase(),
       );
@@ -108,32 +94,26 @@ class RegisterCubit extends Cubit<RegisterState> {
     }
   }
 
-  /// Clear all field errors
   void clearAllFieldErrors() {
     emit(state.copyWith(fieldErrors: null));
   }
 
-  /// Reset the cubit to initial state
   void reset() {
     emit(const RegisterState());
   }
 
-  /// Set field errors manually (useful for testing or custom error handling)
   void setFieldErrors(Map<String, String> errors) {
     emit(state.copyWith(fieldErrors: errors));
   }
 
-  /// Set general error message
   void setError(String errorMessage) {
     emit(state.copyWith(errorMessage: errorMessage, isLoading: false));
   }
 
-  /// Check if a specific field has an error
   bool hasFieldError(String fieldName) {
     return state.getFieldError(fieldName) != null;
   }
 
-  /// Get error message for a specific field
   String? getFieldError(String fieldName) {
     return state.getFieldError(fieldName);
   }

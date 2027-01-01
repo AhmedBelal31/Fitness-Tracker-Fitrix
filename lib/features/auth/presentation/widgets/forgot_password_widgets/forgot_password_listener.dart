@@ -27,7 +27,6 @@ class ForgotPasswordListener {
       ),
     );
 
-    // Return to Login screen after showing success message
     Future.delayed(const Duration(milliseconds: 500), () {
       if (context.mounted) {
         Navigator.of(context).pop();

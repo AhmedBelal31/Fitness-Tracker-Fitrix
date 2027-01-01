@@ -89,7 +89,6 @@ class _LoginScreenBodyState extends State<LoginScreenBody>
         child: SafeArea(
           child: Stack(
             children: [
-              // 🌟 Optional: Decorative glow effect for dark mode
               if (isDark)
                 Positioned(
                   top: -100,
@@ -114,7 +113,6 @@ class _LoginScreenBodyState extends State<LoginScreenBody>
                   ),
                 ),
 
-              // Main Login Content
               LoginAnimationWrapper(
                 fadeAnimation: _fadeAnimation,
                 slideAnimation: _slideAnimation,
@@ -147,7 +145,6 @@ class _LoginScreenBodyState extends State<LoginScreenBody>
                 ),
               ),
 
-              // Language toggle button
               const Positioned(
                 top: 16,
                 right: 16,

@@ -23,7 +23,6 @@ class AuthRepositoryImpl implements AuthRepository {
       dev.log('🚀 Starting registration request', name: 'AuthRepository');
       dev.log('📦 Request data: ${params.toJson()}', name: 'AuthRepository');
 
-      // Make POST request to register endpoint
       final response = await _apiService.postRequest(
         ApiEndpoints.register,
         data: params.toJson(),
@@ -35,15 +34,11 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       dev.log('📥 Response data: ${response.data}', name: 'AuthRepository');
 
-      // Check response status
       if (response.statusCode == 200 || response.statusCode == 201) {
-        // Parse response data
         final data = response.data;
 
-        // Handle different response structures
         final userData = data['data'] ?? data['user'] ?? data;
 
-        // Create UserModel from response
         final user = UserModel.fromJson(userData as Map<String, dynamic>);
 
         dev.log(
@@ -52,7 +47,6 @@ class AuthRepositoryImpl implements AuthRepository {
         );
         return Right(user);
       } else {
-        // Handle error response with field errors
         dev.log(
           '❌ Error response: ${response.statusCode}',
           name: 'AuthRepository',
@@ -60,7 +54,6 @@ class AuthRepositoryImpl implements AuthRepository {
         return Left(_handleErrorResponse(response.statusCode, response.data));
       }
     } on DioException catch (e) {
-      // Enhanced error logging
       dev.log('❌ DioException caught', name: 'AuthRepository');
       dev.log('Type: ${e.type}', name: 'AuthRepository');
       dev.log('Message: ${e.message}', name: 'AuthRepository');
@@ -72,23 +65,19 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       dev.log('Headers: ${e.requestOptions.headers}', name: 'AuthRepository');
 
-      // Handle DioException
       return Left(_handleDioException(e));
     } catch (e, stackTrace) {
-      // Handle unexpected errors
       dev.log('❌ Unexpected error: $e', name: 'AuthRepository');
       dev.log('StackTrace: $stackTrace', name: 'AuthRepository');
       return Left(ServerFailure('Unexpected error occurred: ${e.toString()}'));
     }
   }
 
-  /// Handle error response with field validation errors
   ServerFailure _handleErrorResponse(int? statusCode, dynamic responseData) {
     try {
       if (responseData is Map<String, dynamic>) {
         final errorModel = ErrorResponseModel.fromJson(responseData);
 
-        // If there are field validation errors, include them in the message
         if (errorModel.hasValidationErrors) {
           return ServerFailureWithFields(
             errorModel.formattedMessage,
@@ -105,9 +94,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return ServerFailure.fromResponse(statusCode, responseData);
   }
 
-  /// Handle DioException with detailed logging
   ServerFailure _handleDioException(DioException e) {
-    // Log the full request details
     dev.log(
       '🔍 Request URL: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
       name: 'DioError',
@@ -122,7 +109,6 @@ class AuthRepositoryImpl implements AuthRepository {
     return ServerFailure.fromDioException(e);
   }
 
-  /// Convert error model field errors to simple `Map<String, String>`
   Map<String, String>? _convertToFieldErrorMap(
     Map<String, List<String>>? errors,
   ) {

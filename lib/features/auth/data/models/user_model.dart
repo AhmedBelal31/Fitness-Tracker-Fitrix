@@ -21,13 +21,10 @@ class UserModel extends Equatable {
     this.updatedAt,
   });
 
-  // From JSON
   factory UserModel.fromJson(Map<String, dynamic> json) {
-    // Extract role safely as string from int or string JSON value
     String roleString;
     final roleJson = json['role'];
     if (roleJson is int) {
-      // convert to string, or map to role names if needed
       roleString = roleJson.toString();
     } else if (roleJson is String) {
       roleString = roleJson;
@@ -53,7 +50,6 @@ class UserModel extends Equatable {
     );
   }
 
-  // To JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -67,7 +63,6 @@ class UserModel extends Equatable {
     };
   }
 
-  // CopyWith method
   UserModel copyWith({
     String? id,
     String? userName,

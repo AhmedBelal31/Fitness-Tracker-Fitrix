@@ -31,7 +31,6 @@ class LanguageToggleButton extends StatelessWidget {
                 ).withValues(alpha: 0.3),
                 width: 1.5,
               ),
-              // 🌟 Subtle shadow in light mode, glow in dark mode
               boxShadow: [
                 BoxShadow(
                   color: isDark
