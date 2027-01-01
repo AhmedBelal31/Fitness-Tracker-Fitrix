@@ -18,9 +18,8 @@ class ApiService {
             "Content-Type": "application/json",
             "Accept": "application/json",
           },
-          // Add this to get more detailed error information
+          // Allow 4xx responses through so repositories can parse structured error payloads manually.
           validateStatus: (status) {
-            // Accept all status codes to handle them manually
             return status != null && status < 500;
           },
         ),
@@ -256,8 +255,7 @@ class ApiService {
   Future<Response> uploadFile(
     String endpoint,
     String filePath, {
-    String fileKey =
-        'file', // 👈 Remove the ? (make it non-nullable with default value)
+    String fileKey = 'file',
     Map<String, dynamic>? additionalData,
     CancelToken? cancelToken,
     ProgressCallback? onSendProgress,

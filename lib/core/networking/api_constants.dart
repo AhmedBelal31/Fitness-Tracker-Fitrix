@@ -11,23 +11,19 @@ class ApiEndpoints {
   static const String logout = "logout";
   static const String refreshToken = "Auth/refresh-token";
 
-  // Profile
   static const String getProfile = "Users/get-profile";
   static const String updateProfile = 'Users/update-profile';
   static const String deleteAccount = 'Users/delete-account';
 
-  // Home/Dashboard
   static const String dashboard = '/api/dashboard';
   static const String userStats = '/api/dashboard/stats';
 
-  // Workouts
   static const String workouts = '/api/workout';
   static const String recentWorkouts = '/api/workout/recent';
   static const String createWorkout = '/api/workout/create';
   static String workoutDetails(String workoutId) => '/api/workout/$workoutId';
   static String deleteWorkout(String workoutId) => '/api/workout/$workoutId';
 
-  // Trainer
   static const String trainees = '/api/trainer/trainees';
   static String traineeDashboard(String traineeId) =>
       '/api/trainer/trainees/$traineeId/dashboard';
@@ -37,7 +33,6 @@ class ApiEndpoints {
   static String removeTrainee(String traineeId) =>
       '/api/trainer/trainees/$traineeId';
 
-  // Exercise Endpoints
   static const String getSections = '/Exercises/get-sections';
   static const String getExercisesBySection = '/Exercises/exercises-by-section';
   static const String getExerciseById = '/Exercises/get-exercise-by-id';
@@ -87,7 +82,6 @@ class ApiEndpoints {
   static String getUserRequestById(String requestId) =>
       '/UserRequest/$requestId';
 
-  // Trainer Request endpoints
   static const String receivedTrainerRequests = '/TrainerRequest/received';
   static String acceptTrainerRequest(String id) => '/TrainerRequest/accept/$id';
   static String rejectTrainerRequest(String id) => '/TrainerRequest/reject/$id';
@@ -95,12 +89,6 @@ class ApiEndpoints {
 
   static const String sendTrainerRequest = '/TrainerRequest/send';
 
-  ///Works
-  ///Works
-  ///Works
-  ///
-  ///
-  // Trainer Request endpoints
   static const String trainerRequestReceived = '/api/TrainerRequest/received';
   static const String trainerRequestSent = '/api/TrainerRequest/sent';
   static const String trainerRequestAllUsers = '/api/TrainerRequest/all-users';

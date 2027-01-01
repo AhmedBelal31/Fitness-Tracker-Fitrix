@@ -23,7 +23,6 @@ class NetworkUtils {
           AppLogger.e('Parsing error: ${parseError.toString()}');
           AppLogger.e('Response data: ${response.data}');
 
-          // More specific error handling for type conversion errors
           if (parseError.toString().contains('is not a subtype of type')) {
             return left(
               ServerFailure('Data format error: ${parseError.toString()}'),
