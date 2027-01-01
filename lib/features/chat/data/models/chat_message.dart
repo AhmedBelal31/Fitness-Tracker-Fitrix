@@ -52,7 +52,7 @@ class ChatMessage {
   }
 
   bool get isMine {
-    // You'll need to check against current user ID
-    return false; // Implement this properly
+    // TODO: Compare senderId against the current user ID once available.
+    return false;
   }
 }

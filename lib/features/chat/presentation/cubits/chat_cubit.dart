@@ -58,7 +58,6 @@ class ChatCubit extends Cubit<ChatState> {
     );
 
     result.fold((failure) => emit(ChatError(failure.errorMessage)), (messages) {
-      // Also load the conversation details if we don't have it
       _loadConversationDetails(conversationId, messages);
     });
   }
@@ -67,12 +66,10 @@ class ChatCubit extends Cubit<ChatState> {
     String conversationId,
     List<ChatMessage> messages,
   ) async {
-    // Create a basic conversation object if we don't have one
-    // You might want to fetch full conversation details via API
     final conversation = ChatConversation(
       id: conversationId,
-      otherUserId: '', // Will be filled from first message
-      otherUserName: '', // Will be filled from first message
+      otherUserId: '',
+      otherUserName: '',
       unreadCount: 0,
       isOnline: false,
       createdAt: DateTime.now(),
@@ -83,7 +80,6 @@ class ChatCubit extends Cubit<ChatState> {
 
     emit(MessagesLoaded(messages, conversation));
   }
-  // lib/features/chat/presentation/cubits/chat_cubit.dart
 
   Future<void> sendMessage({
     required String conversationId,
@@ -101,7 +97,6 @@ class ChatCubit extends Cubit<ChatState> {
       (message) async {
         _currentMessages.insert(0, message);
 
-        // Update current conversation if it was created
         if (_currentConversation == null || _currentConversation!.id.isEmpty) {
           _currentConversation = ChatConversation(
             id: message.conversationId,
@@ -115,7 +110,6 @@ class ChatCubit extends Cubit<ChatState> {
 
         emit(MessageSent(message));
 
-        // Immediately emit updated messages list
         await Future.delayed(const Duration(milliseconds: 100));
         if (_currentConversation != null) {
           emit(MessagesLoaded(_currentMessages, _currentConversation!));

@@ -1,4 +1,3 @@
-// lib/features/chat/data/repositories/chat_repository_impl.dart
 import 'package:dartz/dartz.dart';
 import 'dart:developer' as dev;
 import 'package:dio/dio.dart';
@@ -73,7 +72,6 @@ class ChatRepositoryImpl implements ChatRepository {
       dev.log('❌ Status: ${e.response?.statusCode}', name: 'ChatRepository');
       dev.log('❌ Response: ${e.response?.data}', name: 'ChatRepository');
 
-      // Check for specific error
       if (e.response?.statusCode == 404) {
         final errorData = e.response?.data;
         if (errorData is Map &&
@@ -144,7 +142,6 @@ class ChatRepositoryImpl implements ChatRepository {
         queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
       );
 
-      // Check if response.data is a list
       if (response.data is! List) {
         dev.log(
           '❌ Expected list but got: ${response.data.runtimeType}',
