@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class PageTransitions {
-  // Slide from bottom with fade animation
   static PageRouteBuilder slideFromBottom(
     Widget screen, {
     RouteSettings? settings,
@@ -29,7 +28,6 @@ class PageTransitions {
     );
   }
 
-  // Locale-aware slide transition (RTL/LTR)
   static PageRouteBuilder slideWithLocale(
     Widget screen, {
     RouteSettings? settings,
@@ -39,14 +37,11 @@ class PageTransitions {
       transitionDuration: const Duration(milliseconds: 650),
       reverseTransitionDuration: const Duration(milliseconds: 500),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        // Get text direction from context - available in transitionsBuilder
         final isRtl = Directionality.of(context) == TextDirection.ltr;
 
-        // For RTL: slide from right (1.0, 0.0)
-        // For LTR: slide from left (-1.0, 0.0)
         final beginOffset = isRtl
-            ? const Offset(1.0, 0.0) // Slide from right for RTL
-            : const Offset(-1.0, 0.0); // Slide from left for LTR
+            ? const Offset(1.0, 0.0)
+            : const Offset(-1.0, 0.0);
 
         final slideTween = Tween(
           begin: beginOffset,

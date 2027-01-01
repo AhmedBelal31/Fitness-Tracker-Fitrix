@@ -76,7 +76,6 @@ class AppRouter {
         screen = TrainerHomeScreen();
         break;
 
-      // In your routes configuration
       case Routes.sectionExercises:
         final args = settings.arguments;
 
@@ -167,9 +166,7 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const AllRecordsScreen());
 
       case Routes.changePassword:
-        return MaterialPageRoute(
-          builder: (_) => const ChangePasswordScreen(), // No arguments needed
-        );
+        return MaterialPageRoute(builder: (_) => const ChangePasswordScreen());
       case Routes.exerciseProgress:
         final exercise = settings.arguments as ExerciseModel;
         return MaterialPageRoute(
@@ -202,8 +199,7 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const TrainerClientsScreen());
 
       case Routes.traineeDetails:
-        final trainee =
-            settings.arguments as TraineeData; // Change to TraineeData object
+        final trainee = settings.arguments as TraineeData;
         return MaterialPageRoute(
           builder: (_) => TraineeDetailsScreen(trainee: trainee),
         );

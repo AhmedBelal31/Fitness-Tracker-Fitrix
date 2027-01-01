@@ -5,11 +5,8 @@ class Routes {
   static const String registerScreen = 'registerScreen';
   static const String completeProfileScreen = 'completeProfileScreen';
 
-  //Host Screens
   static const String userHostScreen = 'userHostScreen';
   static const String trainerHostScreen = 'trainerHostScreen';
-
-  //Home Screens
 
   static const String userHomeScreen = 'userHomeScreen';
   static const String trainerHomeScreen = 'trainerHomeScreen';
@@ -23,7 +20,6 @@ class Routes {
   static const String aboutScreen = '/about';
   static const String updateProfileScreen = '/update-profile';
 
-  // Exercise Routes
   static const String sectionExercises = '/section-exercises';
   static const String exerciseDetails = '/exercise-details';
   static const String customExercises = '/custom-exercises';
@@ -41,7 +37,6 @@ class Routes {
   static const String userRequests = '/user-requests';
   static const String trainerRequests = '/trainer-requests';
 
-  // Trainer routes
   static const String trainerClients = '/trainer-clients';
   static const String traineeDetails = '/trainee-details';
 
