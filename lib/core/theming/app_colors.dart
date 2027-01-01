@@ -14,9 +14,8 @@ class ColorsManager {
   static const Color limeGreen = Color(0xFF65D6AD);
   static const Color tealGreen = Color(0xFF319795);
   static const Color seafoamGreen = Color(0xFF4FD1C7);
-  static const Color warningYellow = Color(0xFFFBBF24); // Add this
+  static const Color warningYellow = Color(0xFFFBBF24);
 
-  // Light mode specific
   static const Color lightScaffoldBackground = Colors.white;
   static const Color lightCardBackground = Colors.white;
   static const Color lightPrimaryText = Color(0xFF2D3748);
@@ -59,7 +58,6 @@ class ColorsManager {
   static const Color forestDarkSecondary = Color(0xFF14B8A6);
   static const Color forestDarkAccent = Color(0xFF5EEAD4);
 
-  // Dark mode text (shared across all dark variants)
   static const Color darkPrimaryText = Color(0xFFE8EAED);
   static const Color darkSecondaryText = Color(0xFF9CA3AF);
   static const Color darkHintText = Color(0xFF6B7280);
@@ -452,13 +450,12 @@ class ColorsManager {
     }
   }
 
-  // Helper method to get current dark theme variant from context
   static DarkThemeVariant _getDarkThemeVariant(BuildContext context) {
     try {
       final themeCubit = context.read<ThemeCubit>();
       return themeCubit.state.darkThemeVariant;
     } catch (e) {
-      return DarkThemeVariant.classic; // Fallback
+      return DarkThemeVariant.classic;
     }
   }
 
@@ -494,8 +491,6 @@ class ColorsManager {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
-
-  // 🧱 STATIC SHADOWS
 
   static final List<BoxShadow> primaryShadow = [
     BoxShadow(

@@ -133,14 +133,12 @@ class AppTheme {
     );
   }
 
-  /// Get dark theme with specific variant
   static ThemeData getDarkTheme(
     Locale locale, {
     DarkThemeVariant variant = DarkThemeVariant.classic,
   }) {
     final fontFamily = getFontFamily(locale);
 
-    // Get colors based on variant
     final scaffoldColor = _getDarkScaffoldColor(variant);
     final surfaceColor = _getDarkSurfaceColor(variant);
     final primaryColor = _getDarkPrimaryColor(variant);
@@ -262,7 +260,6 @@ class AppTheme {
     );
   }
 
-  // Helper methods to get variant-specific colors
   static Color _getDarkScaffoldColor(DarkThemeVariant variant) {
     switch (variant) {
       case DarkThemeVariant.classic:
@@ -354,11 +351,9 @@ class AppTheme {
   }
 
   static Color _getButtonTextColor(DarkThemeVariant variant) {
-    // AMOLED and Sunset variants look better with white text on buttons
     if (variant == DarkThemeVariant.amoled) {
       return Colors.white;
     }
-    // For other variants, use dark scaffold color for contrast
     return _getDarkScaffoldColor(variant);
   }
 

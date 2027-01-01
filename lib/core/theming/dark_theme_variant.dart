@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
-enum DarkThemeVariant {
-  classic, // Your current dark theme (green neon)
-  midnight, // Deep blue dark theme
-  amoled, // Pure black AMOLED theme
-  sunset, // Orange/Purple dark theme
-  forest, // Dark green/teal theme
-}
+enum DarkThemeVariant { classic, midnight, amoled, sunset, forest }
 
 extension DarkThemeVariantExtension on DarkThemeVariant {
   String getName(String languageCode) {
