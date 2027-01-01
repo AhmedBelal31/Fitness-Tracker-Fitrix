@@ -24,7 +24,6 @@ class ProgressChartWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Current Weight
           _buildProgressItem(
             context,
             icon: Icons.monitor_weight,
@@ -35,7 +34,6 @@ class ProgressChartWidget extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
 
-          // Body Fat
           if (bodyProgress.currentBodyFat != null)
             _buildProgressItem(
               context,
@@ -47,7 +45,6 @@ class ProgressChartWidget extends StatelessWidget {
             ),
           if (bodyProgress.currentBodyFat != null) SizedBox(height: 16.h),
 
-          // Muscle Mass
           if (bodyProgress.muscleMassChange != null)
             _buildProgressItem(
               context,
@@ -75,7 +72,6 @@ class ProgressChartWidget extends StatelessWidget {
 
     return Row(
       children: [
-        // Icon
         Container(
           padding: EdgeInsets.all(10.w),
           decoration: BoxDecoration(
@@ -86,7 +82,6 @@ class ProgressChartWidget extends StatelessWidget {
         ),
         SizedBox(width: 12.w),
 
-        // Info
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +93,6 @@ class ProgressChartWidget extends StatelessWidget {
           ),
         ),
 
-        // Change Indicator
         if (change != null)
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),

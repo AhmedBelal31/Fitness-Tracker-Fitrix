@@ -44,8 +44,8 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
     super.initState();
 
     _screens = [
-      const TrainerHomeScreen(), // Dashboard
-      const TrainerClientsScreen(), // Manage clients
+      const TrainerHomeScreen(),
+      const TrainerClientsScreen(),
       UserWorkoutsScreen(),
       UserProgressScreen(isVisible: () => _currentIndex == 3),
       const UserProfileScreen(),
@@ -57,7 +57,7 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
     final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final screenWidth = MediaQuery.of(context).size.width;
-    final showText = screenWidth > 380; // Show text only on wider screens
+    final showText = screenWidth > 380;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -97,7 +97,7 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
                 tabBorderRadius: 25.r,
                 curve: Curves.easeInOutCubic,
                 duration: const Duration(milliseconds: 400),
-                gap: showText ? 6.w : 0, // No gap if icons only
+                gap: showText ? 6.w : 0,
                 color: isDark
                     ? ColorsManager.darkSecondaryText
                     : ColorsManager.lightSecondaryText,
