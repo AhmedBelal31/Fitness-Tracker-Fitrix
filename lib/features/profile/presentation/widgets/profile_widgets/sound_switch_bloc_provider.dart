@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +35,6 @@ class SoundSwitchBlocProvider extends StatelessWidget {
         },
         builder: (context, state) {
           final isEnabled = state is SoundLoaded ? state.isEnabled : true;
-          final isLoading = state is SoundLoading;
 
           return ProfileSettingsTile(
             icon: Icons.volume_up,
@@ -44,9 +42,7 @@ class SoundSwitchBlocProvider extends StatelessWidget {
             trailing: AnimatedLoadSwitch(
               value: isEnabled,
               future: () => context.read<SoundCubit>().toggleSound(isEnabled),
-              onChange: (newValue) {
-                log('Sound setting changed to: $newValue');
-              },
+              onChange: (_) {},
             ),
           );
         },

@@ -18,7 +18,6 @@ class CompleteProfileFormController {
       'firstName': firstNameController.text.trim(),
       'lastName': lastNameController.text.trim(),
       'gender': selectedGender,
-      // 👇 Weight is now required, parse directly
       'weightKg': double.tryParse(weightController.text.trim()),
       'bodyFatPercent': bodyFatController.text.isNotEmpty
           ? double.tryParse(bodyFatController.text)

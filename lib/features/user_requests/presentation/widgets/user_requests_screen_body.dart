@@ -32,7 +32,6 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
     searchController.clear();
 
     if (tabController.index == 2) {
-      // All Trainers tab - reload trainers
       context.read<UserRequestsCubit>().getAllTrainers();
     }
   }
@@ -40,7 +39,6 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
   void _onSearchChanged() {
     final query = searchController.text.trim();
 
-    // Only apply search on "All Trainers" tab (index 2)
     if (tabController.index == 2) {
       context.read<UserRequestsCubit>().searchTrainers(query);
     }
@@ -110,7 +108,9 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
                   gradient: LinearGradient(
                     colors: [
                       Colors.transparent,
-                      ColorsManager.getPrimaryGreen(context).withOpacity(0.2),
+                      ColorsManager.getPrimaryGreen(
+                        context,
+                      ).withValues(alpha: 0.2),
                       Colors.transparent,
                     ],
                   ),

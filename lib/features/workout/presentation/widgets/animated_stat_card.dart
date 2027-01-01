@@ -47,7 +47,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
       end: 0.02,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-    // Start animation after delay
     Future.delayed(Duration(milliseconds: widget.delay), () {
       if (mounted) {
         _controller.repeat(reverse: true);
@@ -87,29 +86,28 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                   borderRadius: BorderRadius.circular(16.r),
                   boxShadow: [
                     BoxShadow(
-                      color: widget.color.withOpacity(
-                        0.2 * _scaleAnimation.value,
+                      color: widget.color.withValues(
+                        alpha: 0.2 * _scaleAnimation.value,
                       ),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
                   ],
                   border: Border.all(
-                    color: widget.color.withOpacity(0.3),
+                    color: widget.color.withValues(alpha: 0.3),
                     width: 1.5,
                   ),
                 ),
                 child: Column(
                   children: [
-                    // ✅ Animated Icon with glow
                     Container(
                       padding: EdgeInsets.all(12.w),
                       decoration: BoxDecoration(
-                        color: widget.color.withOpacity(0.1),
+                        color: widget.color.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: widget.color.withOpacity(0.3),
+                            color: widget.color.withValues(alpha: 0.3),
                             blurRadius: 8 * _scaleAnimation.value,
                             spreadRadius: 2,
                           ),
@@ -123,7 +121,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                     ),
                     SizedBox(height: 12.h),
 
-                    // ✅ Value with pulse effect
                     Text(
                       widget.value,
                       style: TextStyles.headline2.copyWith(
@@ -134,7 +131,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                     ),
                     SizedBox(height: 4.h),
 
-                    // Label
                     Text(
                       widget.label,
                       style: TextStyles.bodySmall.copyWith(

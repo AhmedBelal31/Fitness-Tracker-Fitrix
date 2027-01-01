@@ -33,7 +33,6 @@ class TraineeCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Profile Image
             Container(
               width: 60.w,
               height: 60.w,
@@ -62,7 +61,6 @@ class TraineeCard extends StatelessWidget {
             ),
             SizedBox(width: 12.w),
 
-            // Trainee Info
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +112,6 @@ class TraineeCard extends StatelessWidget {
               ),
             ),
 
-            // Arrow Icon
             Icon(
               Icons.chevron_right,
               color: ColorsManager.lightText,

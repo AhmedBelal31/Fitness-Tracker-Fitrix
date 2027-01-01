@@ -13,12 +13,14 @@ class LocaleCubit extends Cubit<LocaleState> {
   Future<void> _loadLocale() async {
     final prefs = await SharedPreferences.getInstance();
     final languageCode = prefs.getString(_localeKey) ?? 'en';
+    if (isClosed) return;
     emit(LocaleState(Locale(languageCode)));
   }
 
   Future<void> changeLocale(String languageCode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_localeKey, languageCode);
+    if (isClosed) return;
     emit(LocaleState(Locale(languageCode)));
   }
 

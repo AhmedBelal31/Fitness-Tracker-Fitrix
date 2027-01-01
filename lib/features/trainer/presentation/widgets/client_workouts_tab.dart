@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/client_workouts_tab.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +17,6 @@ class ClientWorkoutsTab extends StatelessWidget {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
-          // Header
           Padding(
             padding: EdgeInsets.all(20.w),
             child: Row(
@@ -37,7 +35,6 @@ class ClientWorkoutsTab extends StatelessWidget {
             ),
           ),
 
-          // Client List
           Expanded(
             child: BlocBuilder<TraineesCubit, TraineesState>(
               builder: (context, state) {

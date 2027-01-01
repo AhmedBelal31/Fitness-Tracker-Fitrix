@@ -1,5 +1,5 @@
-import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import '../../../generated/l10n.dart';
 
 class ErrorScreen extends StatelessWidget {
@@ -7,7 +7,7 @@ class ErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var locale = S.of(context);
+    final locale = S.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -17,14 +17,13 @@ class ErrorScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildLottieFile(),
+              const _ErrorLottie(),
               const SizedBox(height: 8),
-              // Subtitle
               Align(
                 alignment: Alignment.center,
                 child: Text(
                   locale.not_found_subtitle,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF4A5568),
@@ -32,23 +31,20 @@ class ErrorScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ),
-
               const SizedBox(height: 32),
               Text(
                 locale.not_found_description,
                 textAlign: TextAlign.start,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   color: Color(0xFF718096),
                   height: 1.5,
                 ),
               ),
-
               const SizedBox(height: 48),
-
               Text(
                 locale.contact_us_help,
-                style: TextStyle(fontSize: 14, color: Color(0xFFA0AEC0)),
+                style: const TextStyle(fontSize: 14, color: Color(0xFFA0AEC0)),
                 textAlign: TextAlign.start,
               ),
             ],
@@ -57,8 +53,13 @@ class ErrorScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildLottieFile() {
+class _ErrorLottie extends StatelessWidget {
+  const _ErrorLottie();
+
+  @override
+  Widget build(BuildContext context) {
     return SizedBox(
       height: 300,
       width: 300,

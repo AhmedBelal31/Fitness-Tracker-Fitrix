@@ -55,10 +55,10 @@ class MyRequestsTab extends StatelessWidget {
                     colors: [
                       ColorsManager.getPrimaryGreen(
                         context,
-                      ).withOpacity(isDark ? 0.15 : 0.08),
+                      ).withValues(alpha: isDark ? 0.15 : 0.08),
                       ColorsManager.getSecondaryGreen(
                         context,
-                      ).withOpacity(isDark ? 0.12 : 0.06),
+                      ).withValues(alpha: isDark ? 0.12 : 0.06),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(16.r),

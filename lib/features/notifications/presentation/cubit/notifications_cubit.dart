@@ -1,9 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/foundation.dart';
+import '../../../../core/common_ui/widgets/app_logger.dart';
+import '../../../../core/helpers/cubit_safety_mixin.dart';
+import '../../../../core/networking/error/failures.dart';
 import '../../domain/repository.dart';
 import 'notifications_state.dart';
 
-class NotificationsCubit extends Cubit<NotificationsState> {
+class NotificationsCubit extends Cubit<NotificationsState>
+    with SafeEmitMixin<NotificationsState> {
   final NotificationsRepository _repository;
 
   int _currentPage = 1;
@@ -13,42 +16,40 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     : _repository = repository,
       super(NotificationsInitial());
 
-  /// Load notifications
   Future<void> loadNotifications({bool refresh = false}) async {
+    final requestId = nextRequestId();
     if (refresh) {
       _currentPage = 1;
-      emit(NotificationsLoading());
+      safeEmit(NotificationsLoading());
     }
 
     final notificationsResult = await _repository.getNotifications(
       pageNumber: _currentPage,
       pageSize: _pageSize,
     );
+    if (!isCurrentRequest(requestId)) return;
 
     final unreadCountResult = await _repository.getUnreadCount();
+    if (!isCurrentRequest(requestId)) return;
 
-    await notificationsResult.fold(
-      (failure) async {
-        emit(NotificationsError(failure.errorMessage));
+    notificationsResult.fold(
+      (failure) {
+        if (failure is CancelledFailure) return;
+        safeEmit(NotificationsError(failure.errorMessage));
       },
-      (notifications) async {
-        final unreadCount = unreadCountResult.fold(
-          (failure) => 0,
-          (count) => count,
-        );
-
-        if (state is NotificationsLoaded && !refresh) {
-          final currentNotifications =
-              (state as NotificationsLoaded).notifications;
-          emit(
+      (notifications) {
+        final unreadCount = unreadCountResult.fold((_) => 0, (count) => count);
+        final current = state;
+        if (current is NotificationsLoaded && !refresh) {
+          safeEmit(
             NotificationsLoaded(
-              notifications: [...currentNotifications, ...notifications],
+              notifications: [...current.notifications, ...notifications],
               unreadCount: unreadCount,
               hasMore: notifications.length == _pageSize,
             ),
           );
         } else {
-          emit(
+          safeEmit(
             NotificationsLoaded(
               notifications: notifications,
               unreadCount: unreadCount,
@@ -60,21 +61,23 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Get only unread count (lightweight API call for badge)
   Future<void> fetchUnreadCount() async {
     final result = await _repository.getUnreadCount();
+    if (isClosed) return;
 
     result.fold(
-      (failure) =>
-          debugPrint('Failed to get unread count: ${failure.errorMessage}'),
+      (failure) {
+        if (failure is CancelledFailure) return;
+        AppLogger.d('Failed to get unread count');
+      },
       (count) {
-        if (state is NotificationsLoaded) {
-          emit((state as NotificationsLoaded).copyWith(unreadCount: count));
+        final current = state;
+        if (current is NotificationsLoaded) {
+          safeEmit(current.copyWith(unreadCount: count));
         } else {
-          // Create initial state with just the count
-          emit(
+          safeEmit(
             NotificationsLoaded(
-              notifications: [],
+              notifications: const [],
               unreadCount: count,
               hasMore: true,
             ),
@@ -84,29 +87,19 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     );
   }
 
-  /// Load more notifications (pagination)
   Future<void> loadMore() async {
-    if (state is NotificationsLoaded) {
-      final currentState = state as NotificationsLoaded;
-      if (!currentState.hasMore) return;
-
-      _currentPage++;
-      await loadNotifications();
-    }
+    final current = state;
+    if (current is! NotificationsLoaded || !current.hasMore) return;
+    _currentPage++;
+    await loadNotifications();
   }
 
-  /// Refresh notifications
-  Future<void> refresh() async {
-    await loadNotifications(refresh: true);
-  }
+  Future<void> refresh() => loadNotifications(refresh: true);
 
-  /// Mark notification as read
   Future<void> markAsRead(String notificationId) async {
-    if (state is! NotificationsLoaded) return;
+    final currentState = state;
+    if (currentState is! NotificationsLoaded) return;
 
-    final currentState = state as NotificationsLoaded;
-
-    // Optimistically update UI
     final updatedNotifications = currentState.notifications.map((notification) {
       if (notification.id == notificationId && !notification.isRead) {
         return notification.copyWith(isRead: true, readAtUtc: DateTime.now());
@@ -115,110 +108,86 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }).toList();
 
     final newUnreadCount = updatedNotifications.where((n) => !n.isRead).length;
-
-    emit(
+    safeEmit(
       currentState.copyWith(
         notifications: updatedNotifications,
         unreadCount: newUnreadCount,
       ),
     );
 
-    // Make API call
     final result = await _repository.markAsRead(notificationId);
-
-    result.fold(
-      (failure) {
-        debugPrint('Failed to mark as read: ${failure.errorMessage}');
-        // Revert on failure
-        emit(currentState);
-      },
-      (_) {
-        debugPrint('✅ Marked as read successfully');
-      },
-    );
+    if (isClosed) return;
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      AppLogger.d('Failed to mark notification as read');
+      safeEmit(currentState);
+    }, (_) {});
   }
 
-  /// Mark all notifications as read
   Future<void> markAllAsRead() async {
-    if (state is! NotificationsLoaded) return;
+    final currentState = state;
+    if (currentState is! NotificationsLoaded) return;
 
-    final currentState = state as NotificationsLoaded;
+    final updatedNotifications = currentState.notifications
+        .map((n) => n.copyWith(isRead: true, readAtUtc: DateTime.now()))
+        .toList();
 
-    // Optimistically update UI
-    final updatedNotifications = currentState.notifications.map((notification) {
-      return notification.copyWith(isRead: true, readAtUtc: DateTime.now());
-    }).toList();
-
-    emit(
+    safeEmit(
       currentState.copyWith(
         notifications: updatedNotifications,
         unreadCount: 0,
       ),
     );
 
-    // Make API call
     final result = await _repository.markAllAsRead();
-
-    result.fold(
-      (failure) {
-        debugPrint('Failed to mark all as read: ${failure.errorMessage}');
-        // Revert on failure
-        emit(currentState);
-      },
-      (_) {
-        debugPrint('✅ Marked all as read successfully');
-      },
-    );
+    if (isClosed) return;
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      AppLogger.d('Failed to mark all notifications as read');
+      safeEmit(currentState);
+    }, (_) {});
   }
 
-  /// Delete notification
   Future<void> deleteNotification(String notificationId) async {
-    if (state is! NotificationsLoaded) return;
+    final currentState = state;
+    if (currentState is! NotificationsLoaded) return;
 
-    final currentState = state as NotificationsLoaded;
-
-    // Optimistically update UI
-    final updatedNotifications = currentState.notifications
-        .where((notification) => notification.id != notificationId)
-        .toList();
-
-    final deletedNotification = currentState.notifications.firstWhere(
+    final index = currentState.notifications.indexWhere(
       (n) => n.id == notificationId,
     );
+    if (index == -1) return;
 
+    final deletedNotification = currentState.notifications[index];
+    final updatedNotifications = currentState.notifications
+        .where((n) => n.id != notificationId)
+        .toList();
     final newUnreadCount = deletedNotification.isRead
         ? currentState.unreadCount
-        : currentState.unreadCount - 1;
+        : (currentState.unreadCount - 1).clamp(0, 1 << 30);
 
-    emit(
+    safeEmit(
       currentState.copyWith(
         notifications: updatedNotifications,
         unreadCount: newUnreadCount,
       ),
     );
 
-    // Make API call
     final result = await _repository.deleteNotification(notificationId);
-
-    result.fold(
-      (failure) {
-        debugPrint('Failed to delete notification: ${failure.errorMessage}');
-        // Revert on failure
-        emit(currentState);
-      },
-      (_) {
-        debugPrint('✅ Deleted notification successfully');
-      },
-    );
+    if (isClosed) return;
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      AppLogger.d('Failed to delete notification');
+      safeEmit(currentState);
+    }, (_) {});
   }
 
-  /// Get unread count
   Future<void> updateUnreadCount() async {
     final result = await _repository.getUnreadCount();
-
-    result.fold((failure) => debugPrint('Failed to get unread count'), (count) {
-      if (state is NotificationsLoaded) {
-        emit((state as NotificationsLoaded).copyWith(unreadCount: count));
+    if (isClosed) return;
+    result.fold((_) {}, (count) {
+      final current = state;
+      if (current is NotificationsLoaded) {
+        safeEmit(current.copyWith(unreadCount: count));
       }
     });
   }

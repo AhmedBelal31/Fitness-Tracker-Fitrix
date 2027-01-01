@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/theming/styles.dart';
 import '../../../../../generated/l10n.dart';
 import 'register_role_option.dart';
 

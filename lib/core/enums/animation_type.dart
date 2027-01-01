@@ -1,6 +1,1 @@
-enum AnimationType {
-  slideFromRight,
-  slideFromBottom,
-  scale,
-  fade,
-}
+enum AnimationType { slideFromRight, slideFromBottom, scale, fade }

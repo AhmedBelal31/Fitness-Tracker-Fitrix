@@ -1,14 +1,19 @@
 import 'package:dio/dio.dart';
 
 mixin CancellableRepo {
-  static CancelToken _sharedCancelToken = CancelToken();
+  CancelToken _cancelToken = CancelToken();
 
-  CancelToken get cancelToken => _sharedCancelToken;
+  CancelToken get cancelToken {
+    if (_cancelToken.isCancelled) {
+      _cancelToken = CancelToken();
+    }
+    return _cancelToken;
+  }
 
-  void cancelRequests([String reason = "Cancelled"]) {
-    //   if (!_sharedCancelToken.isCancelled) {
-    //     _sharedCancelToken.cancel(reason);
-    //   }
-    //   _sharedCancelToken = CancelToken();
+  void cancelRequests([String reason = 'Cancelled']) {
+    if (!_cancelToken.isCancelled) {
+      _cancelToken.cancel(reason);
+    }
+    _cancelToken = CancelToken();
   }
 }

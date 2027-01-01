@@ -3,11 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../theming/app_colors.dart';
 import '../../../theming/styles.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../theming/app_colors.dart';
-import '../../../theming/styles.dart';
-
 class AppTextField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
@@ -54,7 +49,7 @@ class _AppTextFieldState extends State<AppTextField> {
             boxShadow: _isFocused
                 ? [
                     BoxShadow(
-                      color: ColorsManager.primaryGreen.withOpacity(0.2),
+                      color: ColorsManager.primaryGreen.withValues(alpha: 0.2),
                       blurRadius: 8,
                       spreadRadius: 2,
                     ),

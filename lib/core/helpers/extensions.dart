@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:fitrix/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import '../enums/animation_type.dart';
@@ -14,13 +13,6 @@ extension LanguageExtension on BuildContext {
 extension StringExtension on String? {
   bool isNullOrEmpty() => this == null || this == "";
 }
-
-// extension NullableStringExtension on String? {
-//   String orLocalizedNA(BuildContext context) {
-//     final local = S.of(context);
-//     return this.isNullOrEmpty() ? local.not_available : this!;
-//   }
-// }
 
 extension DateFormatting on DateTime {
   String toApiFormat() {
@@ -121,17 +113,12 @@ extension DoublePriceFormatter on double {
 }
 
 extension PercentageExtension on dynamic {
-  /// Converts percentage value to double between 0.0 and 100.0
-  /// Handles cases where percentage might be:
-  /// - Already as percentage (70 = 70%)
-  /// - As decimal (0.7 = 70%)
-  /// - As integer 1 (1 = 100%)
+  /// Normalizes both decimal (0.0–1.0, where 1 = 100%) and percentage (0–100) values into 0.0–100.0.
   double toPercentage() {
     if (this == null) return 0.0;
 
     double value = 0.0;
 
-    // Convert to double first
     if (this is int) {
       value = (this as int).toDouble();
     } else if (this is double) {
@@ -142,7 +129,6 @@ extension PercentageExtension on dynamic {
       return 0.0;
     }
 
-    // Handle different percentage formats
     if (value <= 1.0 && value >= 0.0) {
       return value * 100.0;
     } else if (value > 1.0) {
@@ -152,8 +138,6 @@ extension PercentageExtension on dynamic {
     return 0.0;
   }
 
-  /// Converts percentage value to decimal between 0.0 and 1.0
-  /// Useful for progress indicators that expect decimal values
   double toDecimal() {
     final percentage = toPercentage();
     return percentage / 100.0;

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,9 +65,8 @@ class AnimatedLoadSwitch extends StatelessWidget {
         ],
       ),
       onChange: onChange,
-      onTap: (v) {
+      onTap: (_) {
         HapticFeedback.mediumImpact();
-        log('Switch tapped while value is $v');
       },
     );
   }

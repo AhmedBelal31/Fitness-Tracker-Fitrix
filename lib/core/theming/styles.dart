@@ -4,11 +4,6 @@ import 'app_colors.dart';
 import 'font_weight_helper.dart';
 
 class TextStyles {
-  // =================================================================
-  // 🎯 SEMANTIC TEXT STYLES (Recommended for UI consistency)
-  // =================================================================
-
-  /// Large headlines for splash screens and main titles
   static TextStyle get headline1 => TextStyle(
     fontSize: 32.sp,
     color: ColorsManager.primaryText,
@@ -22,7 +17,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.semiBold,
   );
 
-  /// Medium headlines for screen titles
   static TextStyle get headline2 => TextStyle(
     fontSize: 28.sp,
     color: ColorsManager.primaryText,
@@ -30,7 +24,6 @@ class TextStyles {
     letterSpacing: 0.8,
   );
 
-  /// Small headlines for section titles
   static TextStyle get headline3 => TextStyle(
     fontSize: 24.sp,
     color: ColorsManager.primaryText,
@@ -38,21 +31,18 @@ class TextStyles {
     letterSpacing: 0.5,
   );
 
-  /// Subtitle text for descriptions
   static TextStyle get subtitle1 => TextStyle(
     fontSize: 18.sp,
     color: ColorsManager.secondaryText,
     fontWeight: FontWeightHelper.medium,
   );
 
-  /// Smaller subtitle text
   static TextStyle get subtitle2 => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.lightText,
     fontWeight: FontWeightHelper.regular,
   );
 
-  /// Main body text
   static TextStyle get bodyLarge => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.primaryText,
@@ -60,7 +50,6 @@ class TextStyles {
     height: 1.5,
   );
 
-  /// Secondary body text
   static TextStyle get bodyMedium => TextStyle(
     fontSize: 14.sp,
     color: ColorsManager.secondaryText,
@@ -68,7 +57,6 @@ class TextStyles {
     height: 1.4,
   );
 
-  /// Small body text
   static TextStyle get bodySmall => TextStyle(
     fontSize: 12.sp,
     color: ColorsManager.lightText,
@@ -76,7 +64,6 @@ class TextStyles {
     height: 1.3,
   );
 
-  /// Button text styles
   static TextStyle get buttonLarge => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.whiteText,
@@ -91,14 +78,12 @@ class TextStyles {
     letterSpacing: 0.3,
   );
 
-  /// Caption and helper text
   static TextStyle get caption => TextStyle(
     fontSize: 12.sp,
     color: ColorsManager.lightText,
     fontWeight: FontWeightHelper.regular,
   );
 
-  /// Label text for forms
   static TextStyle get labelLarge => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.primaryText,
@@ -111,11 +96,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
   );
 
-  // =================================================================
-  // 🏋️‍♀️ FITNESS-SPECIFIC TEXT STYLES
-  // =================================================================
-
-  /// Workout titles
   static TextStyle get workoutTitle => TextStyle(
     fontSize: 20.sp,
     color: ColorsManager.primaryGreen,
@@ -123,21 +103,18 @@ class TextStyles {
     letterSpacing: 0.5,
   );
 
-  /// Exercise names
   static TextStyle get exerciseName => TextStyle(
     fontSize: 18.sp,
     color: ColorsManager.primaryText,
     fontWeight: FontWeightHelper.semiBold,
   );
 
-  /// Metric numbers (calories, steps, etc.)
   static TextStyle get metricNumber => TextStyle(
     fontSize: 24.sp,
     color: ColorsManager.primaryGreen,
     fontWeight: FontWeightHelper.bold,
   );
 
-  /// Metric labels
   static TextStyle get metricLabel => TextStyle(
     fontSize: 12.sp,
     color: ColorsManager.secondaryText,
@@ -145,14 +122,12 @@ class TextStyles {
     letterSpacing: 0.5,
   );
 
-  /// Progress percentage
   static TextStyle get progressText => TextStyle(
     fontSize: 14.sp,
     color: ColorsManager.primaryGreen,
     fontWeight: FontWeightHelper.semiBold,
   );
 
-  /// Timer display
   static TextStyle get timerText => TextStyle(
     fontSize: 28.sp,
     color: ColorsManager.primaryText,
@@ -160,11 +135,6 @@ class TextStyles {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  // =================================================================
-  // 🎨 COLOR-BASED TEXT STYLES
-  // =================================================================
-
-  // Primary Green Styles
   static TextStyle get font32PrimaryGreenBold => TextStyle(
     fontSize: 32.sp,
     color: ColorsManager.primaryGreen,
@@ -195,7 +165,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.semiBold,
   );
 
-  // Secondary Green Styles
   static TextStyle get font20SecondaryGreenBold => TextStyle(
     fontSize: 20.sp,
     color: ColorsManager.secondaryGreen,
@@ -208,7 +177,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
   );
 
-  // Primary Text Styles
   static TextStyle get font28PrimaryTextBold => TextStyle(
     fontSize: 28.sp,
     color: ColorsManager.primaryText,
@@ -251,7 +219,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
   );
 
-  // Secondary Text Styles
   static TextStyle get font20SecondaryTextMedium => TextStyle(
     fontSize: 20.sp,
     color: ColorsManager.secondaryText,
@@ -282,7 +249,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
   );
 
-  // Light Text Styles
   static TextStyle get font16LightTextRegular => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.lightText,
@@ -301,7 +267,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
   );
 
-  // White Text Styles
   static TextStyle get font24WhiteBold => TextStyle(
     fontSize: 24.sp,
     color: ColorsManager.whiteText,
@@ -338,7 +303,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
   );
 
-  // Error/Success/Warning Styles
   static TextStyle get font16ErrorBold => TextStyle(
     fontSize: 16.sp,
     color: ColorsManager.error,
@@ -369,11 +333,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.bold,
   );
 
-  // =================================================================
-  // 📱 SIZE-BASED TEXT STYLES
-  // =================================================================
-
-  // Extra Large Styles (30sp+)
   static TextStyle get font36Bold =>
       TextStyle(fontSize: 36.sp, fontWeight: FontWeightHelper.bold);
 
@@ -383,7 +342,6 @@ class TextStyles {
   static TextStyle get font30Regular =>
       TextStyle(fontSize: 30.sp, fontWeight: FontWeightHelper.regular);
 
-  // Large Styles (24-28sp)
   static TextStyle get font28Bold =>
       TextStyle(fontSize: 28.sp, fontWeight: FontWeightHelper.bold);
 
@@ -399,7 +357,6 @@ class TextStyles {
   static TextStyle get font24Regular =>
       TextStyle(fontSize: 24.sp, fontWeight: FontWeightHelper.regular);
 
-  // Medium Styles (18-22sp)
   static TextStyle get font22Bold =>
       TextStyle(fontSize: 22.sp, fontWeight: FontWeightHelper.bold);
 
@@ -427,7 +384,6 @@ class TextStyles {
   static TextStyle get font18Regular =>
       TextStyle(fontSize: 18.sp, fontWeight: FontWeightHelper.regular);
 
-  // Small Styles (14-16sp)
   static TextStyle get font16Bold =>
       TextStyle(fontSize: 16.sp, fontWeight: FontWeightHelper.bold);
 
@@ -452,7 +408,6 @@ class TextStyles {
   static TextStyle get font14Regular =>
       TextStyle(fontSize: 14.sp, fontWeight: FontWeightHelper.regular);
 
-  // Extra Small Styles (10-12sp)
   static TextStyle get font12Bold =>
       TextStyle(fontSize: 12.sp, fontWeight: FontWeightHelper.bold);
 
@@ -470,7 +425,6 @@ class TextStyles {
 
   static TextStyle get font10Regular =>
       TextStyle(fontSize: 10.sp, fontWeight: FontWeightHelper.regular);
-  // Add this in the White Text Styles section (after font24WhiteBold)
 
   static TextStyle get font20WhiteBold => TextStyle(
     fontSize: 20.sp,
@@ -478,31 +432,21 @@ class TextStyles {
     fontWeight: FontWeightHelper.bold,
   );
 
-  // =================================================================
-  // 🎯 UTILITY METHODS
-  // =================================================================
-
-  /// Create a custom text style with specific color
   static TextStyle withColor(TextStyle baseStyle, Color color) {
     return baseStyle.copyWith(color: color);
   }
 
-  /// Create a custom text style with specific font weight
   static TextStyle withWeight(TextStyle baseStyle, FontWeight weight) {
     return baseStyle.copyWith(fontWeight: weight);
   }
 
-  /// Create a custom text style with specific letter spacing
   static TextStyle withLetterSpacing(TextStyle baseStyle, double spacing) {
     return baseStyle.copyWith(letterSpacing: spacing);
   }
 
-  /// Create a custom text style with specific line height
   static TextStyle withLineHeight(TextStyle baseStyle, double height) {
     return baseStyle.copyWith(height: height);
   }
-
-  // Add these to the White Text Styles section (around line 280)
 
   static TextStyle get font16WhiteSemiBold => TextStyle(
     fontSize: 16.sp,
@@ -527,8 +471,6 @@ class TextStyles {
     color: ColorsManager.whiteText,
     fontWeight: FontWeightHelper.regular,
   );
-
-  // Add these after the existing white text styles section
 
   static TextStyle get font14WhiteSemiBold => TextStyle(
     fontSize: 14.sp,

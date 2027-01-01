@@ -18,7 +18,7 @@ class DeletingOverlay extends StatelessWidget {
         return Opacity(opacity: value, child: child);
       },
       child: Container(
-        color: Colors.black.withOpacity(0.5),
+        color: Colors.black.withValues(alpha: 0.5),
         child: Center(
           child: TweenAnimationBuilder(
             duration: const Duration(milliseconds: 400),

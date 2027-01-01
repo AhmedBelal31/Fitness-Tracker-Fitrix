@@ -1,103 +1,97 @@
-import 'dart:developer';
+import 'dart:async';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'app_prefs.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+import '../common_ui/widgets/app_logger.dart';
+import 'app_prefs.dart';
+
+export 'firebase_token_service.dart';
 
 class NotificationService {
+  static const int _dailyNotificationId = 0;
+  static const int _moodCheckNotificationId = 1;
+  static const int _dailyCompletionNotificationId = 999;
+
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+  final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
 
+  bool _isInitialized = false;
+  StreamSubscription<String>? _tokenRefreshSub;
+  StreamSubscription<RemoteMessage>? _onMessageSub;
+  StreamSubscription<RemoteMessage>? _onMessageOpenedAppSub;
+
   Future<void> initNotifications() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool isEnabled = prefs.getBool('notifications_enabled') ?? true;
+    if (_isInitialized) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (!(prefs.getBool('notifications_enabled') ?? true)) return;
 
-    if (!isEnabled) return;
-
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
+    final settings = await _firebaseMessaging.requestPermission(
       alert: true,
       badge: true,
       sound: true,
     );
-
-    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      log('✅ User granted notification permission');
-
-      final apnsToken = await _firebaseMessaging.getAPNSToken();
-      if (Platform.isIOS) {
-        if (apnsToken != null) {
-          await FirebaseMessaging.instance
-              .subscribeToTopic('all')
-              .timeout(
-                const Duration(seconds: 3),
-                onTimeout: () {
-                  log("⚠️ Timeout while subscribing to topic 'all'");
-                },
-              );
-          log("✅ Subscribed to topic 'all'");
-        } else {
-          log("❌ APNs token not ready yet, will retry onTokenRefresh");
-
-          _firebaseMessaging.onTokenRefresh.listen((fcmToken) async {
-            final refreshedApnsToken = await _firebaseMessaging.getAPNSToken();
-            if (refreshedApnsToken != null) {
-              await FirebaseMessaging.instance
-                  .subscribeToTopic('all')
-                  .timeout(
-                    const Duration(seconds: 3),
-                    onTimeout: () {
-                      log("⚠️ Timeout while subscribing to topic 'all'");
-                    },
-                  );
-              ;
-              log("✅ Subscribed to topic 'all' after token refresh");
-            }
-          });
-        }
-      } else {
-        await FirebaseMessaging.instance.subscribeToTopic('all');
-      }
-    } else {
-      log('❌ User denied notification permissions');
-    }
-
     if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+      AppLogger.i('User denied notification permissions');
       return;
     }
 
-    const InitializationSettings initializationSettings =
-        InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-          iOS: DarwinInitializationSettings(),
-        );
-    await _flutterLocalNotificationsPlugin.initialize(initializationSettings);
+    _isInitialized = true;
+    AppLogger.i('User granted notification permission');
+    await _subscribeToAllTopic();
 
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      RemoteNotification? notification = message.notification;
-      if (notification != null) {
-        _showNotification(notification);
-      }
+    const initSettings = InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      iOS: DarwinInitializationSettings(),
+    );
+    await _localNotifications.initialize(initSettings);
+
+    _onMessageSub = FirebaseMessaging.onMessage.listen((message) {
+      final notification = message.notification;
+      if (notification != null) _showNotification(notification);
     });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      RemoteNotification? notification = message.notification;
-      if (notification != null) {
-        _showNotification(notification);
-      }
+    _onMessageOpenedAppSub = FirebaseMessaging.onMessageOpenedApp.listen((
+      message,
+    ) {
+      final notification = message.notification;
+      if (notification != null) _showNotification(notification);
     });
   }
 
+  Future<void> _subscribeToAllTopic() async {
+    if (!Platform.isIOS) {
+      await _firebaseMessaging.subscribeToTopic('all');
+      return;
+    }
+    final apnsToken = await _firebaseMessaging.getAPNSToken();
+    if (apnsToken != null) {
+      await _subscribeWithTimeout();
+      return;
+    }
+    _tokenRefreshSub?.cancel();
+    _tokenRefreshSub = _firebaseMessaging.onTokenRefresh.listen((_) async {
+      final refreshed = await _firebaseMessaging.getAPNSToken();
+      if (refreshed != null) await _subscribeWithTimeout();
+    });
+  }
+
+  Future<void> _subscribeWithTimeout() async {
+    await _firebaseMessaging
+        .subscribeToTopic('all')
+        .timeout(
+          const Duration(seconds: 3),
+          onTimeout: () =>
+              AppLogger.w("Timeout while subscribing to topic 'all'"),
+        );
+  }
+
   Future<void> _showNotification(RemoteNotification notification) async {
-    AppLogger.d(notification);
-    const NotificationDetails platformChannelSpecifics = NotificationDetails(
+    const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'Achievers Channel',
         'Achievers Notifications',
@@ -106,26 +100,25 @@ class NotificationService {
         priority: Priority.high,
       ),
     );
-    print("Notification: ${notification.title} ${notification.body}");
-    await _flutterLocalNotificationsPlugin.show(
-      0,
+    await _localNotifications.show(
+      _dailyNotificationId,
       notification.title,
       notification.body,
-      platformChannelSpecifics,
+      details,
     );
   }
 
   Future<void> enableNotifications() async {
     await Prefs.setData(key: 'notifications_enabled', value: true);
-    await _firebaseMessaging.subscribeToTopic("all");
-    log("✅ Notifications enabled");
+    await _firebaseMessaging.subscribeToTopic('all');
+    AppLogger.i('Notifications enabled');
   }
 
   Future<void> disableNotifications() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('notifications_enabled', false);
-    await _firebaseMessaging.unsubscribeFromTopic("all");
-    log("✅ Notifications disabled");
+    await _firebaseMessaging.unsubscribeFromTopic('all');
+    AppLogger.i('Notifications disabled');
   }
 
   Future<void> checkAndRequestExactAlarmPermission() async {
@@ -136,11 +129,10 @@ class NotificationService {
 
   Future<void> _initializeTimeZone() async {
     tz.initializeTimeZones();
-    final String localTimeZone = await FlutterTimezone.getLocalTimezone();
+    final localTimeZone = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(localTimeZone));
   }
 
-  ///Enable Daily Notification
   Future<void> scheduleDailyNotification(
     RemoteNotification notification, {
     int? hour,
@@ -149,153 +141,110 @@ class NotificationService {
     await checkAndRequestExactAlarmPermission();
     await _initializeTimeZone();
 
-    const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'daily_channel_id',
-          'Daily Notifications',
-          channelDescription: 'Daily Reminder Notifications',
-          importance: Importance.max,
-          priority: Priority.high,
-        );
-
-    const NotificationDetails platformChannelSpecifics = NotificationDetails(
-      android: androidDetails,
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'daily_channel_id',
+        'Daily Notifications',
+        channelDescription: 'Daily Reminder Notifications',
+        importance: Importance.max,
+        priority: Priority.high,
+      ),
     );
-
-    final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
-
-    final tz.TZDateTime scheduledTime = tz.TZDateTime(
+    final now = tz.TZDateTime.now(tz.local);
+    final scheduledTime = tz.TZDateTime(
       tz.local,
       now.year,
       now.month,
       now.day,
       hour ?? 18,
       minutes ?? 0,
-      0,
     );
 
-    await _flutterLocalNotificationsPlugin.zonedSchedule(
-      0,
+    await _localNotifications.zonedSchedule(
+      _dailyNotificationId,
       notification.title,
       notification.body,
       scheduledTime,
-      platformChannelSpecifics,
-      //android specific
+      details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
-
     await Prefs.setData(key: 'daily_notification_enabled', value: true);
-    log("✅ Daily Notification Scheduled");
+    AppLogger.i('Daily notification scheduled');
   }
 
   Future<void> cancelDailyNotification() async {
     await Prefs.setData(key: 'daily_notification_enabled', value: false);
-    await _flutterLocalNotificationsPlugin.cancel(1);
-    log(" ❌ Daily Notification Canceled");
+    await _localNotifications.cancel(_dailyNotificationId);
+    AppLogger.i('Daily notification canceled');
   }
 
-  Future<void> showGoalReachedNotification(String title, String body) async {
-    const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'goal_channel_id',
-          'Goal Notifications',
-          channelDescription: 'Notifications for when user reaches a goal',
-          importance: Importance.max,
-          priority: Priority.high,
-        );
+  Future<void> showGoalReachedNotification(String title, String body) =>
+      _localNotifications.show(
+        _dailyNotificationId,
+        title,
+        body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'goal_channel_id',
+            'Goal Notifications',
+            channelDescription: 'Notifications for when user reaches a goal',
+            importance: Importance.max,
+            priority: Priority.high,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+      );
 
-    const NotificationDetails platformDetails = NotificationDetails(
-      android: androidDetails,
-      iOS: DarwinNotificationDetails(),
-    );
+  Future<void> showDailyCompletionNotification(String title, String body) =>
+      _localNotifications.show(
+        _dailyCompletionNotificationId,
+        title,
+        body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'daily_completion_channel_id',
+            'Daily Completion Notifications',
+            channelDescription:
+                'Notifications for completing all daily challenges',
+            importance: Importance.max,
+            priority: Priority.high,
+            playSound: true,
+            enableVibration: true,
+          ),
+          iOS: DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
+          ),
+        ),
+      );
 
-    await _flutterLocalNotificationsPlugin.show(
-      0,
-      title,
-      body,
-      platformDetails,
-    );
-  }
+  Future<void> showMoodCheckNotification(String title, String body) =>
+      _localNotifications.show(
+        _moodCheckNotificationId,
+        title,
+        body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'mood_channel_id',
+            'Mood Check Notifications',
+            channelDescription:
+                'Notifications to remind user to check their mood',
+            importance: Importance.max,
+            priority: Priority.high,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+      );
 
-  Future<void> showDailyCompletionNotification(
-    String title,
-    String body,
-  ) async {
-    const AndroidNotificationDetails
-    androidDetails = AndroidNotificationDetails(
-      'daily_completion_channel_id',
-      'Daily Completion Notifications',
-      channelDescription: 'Notifications for completing all daily challenges',
-      importance: Importance.max,
-      priority: Priority.high,
-      playSound: true,
-      enableVibration: true,
-      // يمكنك إضافة صوت مخصص: sound: RawResourceAndroidNotificationSound('celebration'),
-    );
-
-    const NotificationDetails platformDetails = NotificationDetails(
-      android: androidDetails,
-      iOS: DarwinNotificationDetails(
-        presentAlert: true,
-        presentBadge: true,
-        presentSound: true,
-      ),
-    );
-
-    await _flutterLocalNotificationsPlugin.show(
-      999,
-      title,
-      body,
-      platformDetails,
-    );
-  }
-
-  Future<void> showMoodCheckNotification(String title, String body) async {
-    const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'mood_channel_id',
-          'Mood Check Notifications',
-          channelDescription:
-              'Notifications to remind user to check their mood',
-          importance: Importance.max,
-          priority: Priority.high,
-        );
-
-    const NotificationDetails platformDetails = NotificationDetails(
-      android: androidDetails,
-      iOS: DarwinNotificationDetails(),
-    );
-
-    await _flutterLocalNotificationsPlugin.show(
-      1, // unique ID for mood check notification
-      title,
-      body,
-      platformDetails,
-    );
-  }
-}
-
-class FirebaseTokenService {
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
-  Future<String?> handleToken() async {
-    try {
-      String? token = await _firebaseMessaging.getToken();
-      if (token != null) {
-        debugPrint("✅ Token retrieved: $token");
-        return token;
-      } else {
-        debugPrint("⚠️ Failed to retrieve token.");
-      }
-    } catch (e) {
-      debugPrint("❌ Error retrieving token: $e");
-    }
-    return null;
-  }
-
-  Future<bool> isNotificationsEnabled() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('notifications_enabled') ?? true;
+  Future<void> dispose() async {
+    await _tokenRefreshSub?.cancel();
+    await _onMessageSub?.cancel();
+    await _onMessageOpenedAppSub?.cancel();
+    _tokenRefreshSub = null;
+    _onMessageSub = null;
+    _onMessageOpenedAppSub = null;
+    _isInitialized = false;
   }
 }

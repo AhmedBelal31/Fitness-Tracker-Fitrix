@@ -21,7 +21,6 @@ class WorkoutExerciseEntity {
     required this.sets,
   });
 
-  // ✅ Helper to get display name
   String get displayName =>
       exerciseName ?? userExerciseName ?? 'Unknown Exercise';
 

@@ -36,7 +36,7 @@ class CustomExercisesSearchBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
             boxShadow: [
               BoxShadow(
-                color: ColorsManager.primaryGreen.withOpacity(0.1),
+                color: ColorsManager.primaryGreen.withValues(alpha: 0.1),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),

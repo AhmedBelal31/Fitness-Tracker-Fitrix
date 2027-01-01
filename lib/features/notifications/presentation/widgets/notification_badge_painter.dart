@@ -18,7 +18,6 @@ class NotificationBadgePainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2;
 
-    // Animated glow effect
     if (animate) {
       final glowPaint = Paint()
         ..color = glowColor.withValues(alpha: 0.3 * (1 - animationValue))
@@ -27,13 +26,11 @@ class NotificationBadgePainter extends CustomPainter {
       canvas.drawCircle(center, radius + (10 * animationValue), glowPaint);
     }
 
-    // Badge shadow
     final shadowPaint = Paint()
       ..color = Colors.black.withValues(alpha: 0.3)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
     canvas.drawCircle(center.translate(0, 1), radius, shadowPaint);
 
-    // Badge gradient
     final gradient = RadialGradient(
       colors: [badgeColor.withValues(alpha: 0.9), badgeColor],
       stops: const [0.0, 1.0],
@@ -45,7 +42,6 @@ class NotificationBadgePainter extends CustomPainter {
       );
     canvas.drawCircle(center, radius, gradientPaint);
 
-    // Inner highlight
     final highlightPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.3)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);

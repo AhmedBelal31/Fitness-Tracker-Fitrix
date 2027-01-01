@@ -1,14 +1,12 @@
 import 'profile_response.dart';
 
-// lib/features/trainer/domain/models/trainee_data.dart
-
 class TraineeData {
   final String id;
   final String firstName;
   final String lastName;
   final String? fullName;
   final String email;
-  final String? image; // ADD THIS
+  final String? image;
   final int? gender;
   final int? age;
   final double? heightCm;
@@ -27,7 +25,7 @@ class TraineeData {
     required this.lastName,
     this.fullName,
     required this.email,
-    this.image, // ADD THIS
+    this.image,
     this.gender,
     this.age,
     this.heightCm,
@@ -47,7 +45,7 @@ class TraineeData {
     lastName: json['lastName'] ?? '',
     fullName: json['fullName'],
     email: json['email'] ?? '',
-    image: json['image'], // ADD THIS
+    image: json['image'],
     gender: json['gender'],
     age: json['age'],
     heightCm: json['heightCm']?.toDouble(),
@@ -75,7 +73,7 @@ class TraineeData {
     'lastName': lastName,
     'fullName': fullName,
     'email': email,
-    'image': image, // ADD THIS
+    'image': image,
     'gender': gender,
     'age': age,
     'heightCm': heightCm,

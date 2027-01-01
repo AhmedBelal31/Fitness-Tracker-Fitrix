@@ -10,6 +10,7 @@ class ReorderSectionsModal extends StatefulWidget {
   final Function(List<String>) onReorder;
 
   const ReorderSectionsModal({
+    super.key,
     required this.sectionOrder,
     required this.onReorder,
   });
@@ -47,7 +48,6 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
             ],
           ),
           SizedBox(height: 16.h),
-
           Text(
             s.drag_sections_instruction,
             style: TextStyles.bodySmall.copyWith(
@@ -55,29 +55,24 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
             ),
           ),
           SizedBox(height: 24.h),
-
-          // ✅ Compact reorderable list
           ReorderableListView(
             shrinkWrap: true,
-            onReorder: (oldIndex, newIndex) {
+            onReorderItem: (oldIndex, newIndex) {
               setState(() {
-                if (oldIndex < newIndex) {
-                  newIndex -= 1;
-                }
                 final item = _currentOrder.removeAt(oldIndex);
                 _currentOrder.insert(newIndex, item);
               });
             },
             children: _currentOrder.asMap().entries.map((entry) {
-              final index = entry.key;
-              final sectionKey = entry.value;
-
-              return _buildReorderItem(sectionKey, index + 1, s);
+              return _ReorderSectionItem(
+                key: ValueKey(entry.value),
+                sectionKey: entry.value,
+                number: entry.key + 1,
+                s: s,
+              );
             }).toList(),
           ),
-
           SizedBox(height: 24.h),
-
           CustomButton(
             text: s.apply_order,
             icon: Icons.check,
@@ -90,16 +85,28 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
       ),
     );
   }
+}
 
-  Widget _buildReorderItem(String sectionKey, int number, S s) {
+class _ReorderSectionItem extends StatelessWidget {
+  final String sectionKey;
+  final int number;
+  final S s;
+
+  const _ReorderSectionItem({
+    super.key,
+    required this.sectionKey,
+    required this.number,
+    required this.s,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final title = sectionKey == 'personal'
         ? s.personal_information
         : s.body_measurements_and_goals;
-
     final icon = sectionKey == 'personal' ? Icons.person : Icons.fitness_center;
 
     return Container(
-      key: ValueKey(sectionKey),
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
@@ -116,7 +123,7 @@ class _ReorderSectionsModalState extends State<ReorderSectionsModal> {
           Container(
             width: 32.w,
             height: 32.w,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: ColorsManager.primaryGreen,
               shape: BoxShape.circle,
             ),

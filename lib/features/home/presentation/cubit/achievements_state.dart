@@ -8,17 +8,14 @@ abstract class AchievementsState extends Equatable {
   List<Object?> get props => [];
 }
 
-// Initial State
 class AchievementsInitial extends AchievementsState {
   const AchievementsInitial();
 }
 
-// Loading State
 class AchievementsLoading extends AchievementsState {
   const AchievementsLoading();
 }
 
-// Loaded State
 class AchievementsLoaded extends AchievementsState {
   final AchievementsResponse achievements;
 
@@ -28,7 +25,6 @@ class AchievementsLoaded extends AchievementsState {
   List<Object?> get props => [achievements];
 }
 
-// Error State
 class AchievementsError extends AchievementsState {
   final String message;
 
@@ -38,7 +34,6 @@ class AchievementsError extends AchievementsState {
   List<Object?> get props => [message];
 }
 
-// Refreshing State (for pull-to-refresh)
 class AchievementsRefreshing extends AchievementsState {
   final AchievementsResponse currentAchievements;
 
@@ -48,7 +43,6 @@ class AchievementsRefreshing extends AchievementsState {
   List<Object?> get props => [currentAchievements];
 }
 
-// Empty State
 class AchievementsEmpty extends AchievementsState {
   final String message;
 

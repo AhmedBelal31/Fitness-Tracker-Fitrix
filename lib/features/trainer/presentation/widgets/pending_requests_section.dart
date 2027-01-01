@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/pending_requests_section.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -29,7 +28,6 @@ class PendingRequestsSection extends StatelessWidget {
       ),
       child: InkWell(
         onTap: () {
-          // Navigate to requests tab in clients screen
           Navigator.pushNamed(context, Routes.trainerClients);
         },
         child: Row(

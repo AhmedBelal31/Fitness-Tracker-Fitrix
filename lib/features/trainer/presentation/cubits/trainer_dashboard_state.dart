@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/cubits/trainer_dashboard_state.dart
 part of 'trainer_dashboard_cubit.dart';
 
 abstract class TrainerDashboardState extends Equatable {

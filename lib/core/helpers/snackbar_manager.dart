@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../generated/l10n.dart';
+import '../theming/app_colors.dart';
 
 class SnackBarManager {
   static DateTime? _lastShownTime;
@@ -13,7 +15,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.green,
+      backgroundColor: ColorsManager.success,
       icon: Icons.check_circle,
       actionLabel: actionLabel,
     );
@@ -27,7 +29,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.red,
+      backgroundColor: ColorsManager.error,
       icon: Icons.error,
       actionLabel: actionLabel,
     );
@@ -41,7 +43,7 @@ class SnackBarManager {
     _show(
       context: context,
       message: message,
-      backgroundColor: Colors.blue,
+      backgroundColor: ColorsManager.info,
       icon: Icons.info,
       actionLabel: actionLabel,
     );
@@ -54,9 +56,9 @@ class SnackBarManager {
     required IconData icon,
     String? actionLabel,
   }) {
+    if (!context.mounted) return;
     final now = DateTime.now();
 
-    // ✅ Prevent duplicate within 500ms
     if (_lastMessage == message &&
         _lastShownTime != null &&
         now.difference(_lastShownTime!) < const Duration(milliseconds: 500)) {
@@ -66,20 +68,22 @@ class SnackBarManager {
     _lastMessage = message;
     _lastShownTime = now;
 
-    // ✅ Clear previous snackbars
-    ScaffoldMessenger.of(context).clearSnackBars();
+    final messenger = ScaffoldMessenger.of(context);
+    final dismissLabel =
+        actionLabel ?? S.maybeOf(context)?.dismiss ?? 'Dismiss';
+    messenger.clearSnackBars();
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    messenger.showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            Icon(icon, color: Colors.white, size: 24.sp),
+            Icon(icon, color: ColorsManager.white, size: 24.sp),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
                 message,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ColorsManager.white,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),
@@ -95,10 +99,10 @@ class SnackBarManager {
         margin: EdgeInsets.only(bottom: 20.h, left: 16.w, right: 16.w),
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
-          label: actionLabel ?? 'Dismiss',
-          textColor: Colors.white,
+          label: dismissLabel,
+          textColor: ColorsManager.white,
           onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            messenger.hideCurrentSnackBar();
             _lastMessage = null;
             _lastShownTime = null;
           },

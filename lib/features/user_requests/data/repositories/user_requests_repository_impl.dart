@@ -1,0 +1,131 @@
+import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:fitrix/features/user_requests/data/user_request.dart';
+import '../../../../core/helpers/repository_helper.dart';
+import '../../../../core/networking/dio_helper.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../../../../core/networking/api_constants.dart';
+import '../trainer.dart';
+import '../../domain/repo/user_requests_repository.dart';
+
+class UserRequestsRepositoryImpl extends RepositoryHelper
+    implements UserRequestsRepository {
+  final ApiService _apiService;
+
+  UserRequestsRepositoryImpl(this._apiService);
+
+  @override
+  Future<Either<Failure, void>> sendRequest(
+    String trainerId, {
+    String? message,
+  }) => execute(() async {
+    final res = await _apiService.postRequest(
+      ApiEndpoints.sendUserRequest,
+      queryParameters: {'TrainerId': trainerId},
+      data: {'message': message},
+    );
+
+    if (res.statusCode == 200 ||
+        res.statusCode == 201 ||
+        res.statusCode == 204) {
+      return;
+    }
+
+    throw DioException(requestOptions: res.requestOptions, response: res);
+  });
+
+  @override
+  Future<Either<Failure, List<UserRequest>>> getReceivedRequests({
+    int pageSize = 10,
+    int pageNumber = 1,
+  }) async {
+    try {
+      final response = await _apiService.get(
+        ApiEndpoints.receivedUserRequests,
+        queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
+      );
+
+      final responseData = UserRequestResponse.fromJson(response.data);
+
+      final pendingRequests = responseData.requests
+          .where((request) => request.status == 1)
+          .toList();
+
+      return Right(pendingRequests);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<UserRequest>>> getSentRequests({
+    int pageSize = 10,
+    int pageNumber = 1,
+  }) => execute(() async {
+    final response = await _apiService.get(
+      ApiEndpoints.sentUserRequests,
+      queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
+    );
+    final responseData = response.data as Map<String, dynamic>;
+    final requestsList = responseData['requests'] as List;
+    return requestsList.map((json) => UserRequest.fromJson(json)).toList();
+  });
+
+  @override
+  Future<Either<Failure, void>> acceptRequest(String requestId) =>
+      execute(() async {
+        final res = await _apiService.postRequest(
+          ApiEndpoints.acceptUserRequest(requestId),
+        );
+        if (res.statusCode == 200 || res.statusCode == 204) return;
+        throw DioException(requestOptions: res.requestOptions, response: res);
+      });
+
+  @override
+  Future<Either<Failure, void>> rejectRequest(String requestId) =>
+      execute(() async {
+        final res = await _apiService.postRequest(
+          ApiEndpoints.rejectUserRequest(requestId),
+        );
+        if (res.statusCode == 200 || res.statusCode == 204) return;
+        throw DioException(requestOptions: res.requestOptions, response: res);
+      });
+
+  @override
+  Future<Either<Failure, void>> cancelRequest(String requestId) =>
+      execute(() async {
+        final res = await _apiService.deleteRequest(
+          ApiEndpoints.cancelUserRequest(requestId),
+        );
+        if (res.statusCode == 200 || res.statusCode == 204) return;
+        throw DioException(requestOptions: res.requestOptions, response: res);
+      });
+
+  @override
+  Future<Either<Failure, List<Trainer>>> getAllTrainers({
+    String searchTerm = '',
+    int pageSize = 10,
+    int pageNumber = 1,
+  }) => execute(() async {
+    final response = await _apiService.get(
+      ApiEndpoints.allTrainers,
+      queryParameters: {
+        'searchTerm': searchTerm,
+        'pageSize': pageSize,
+        'pageNumber': pageNumber,
+      },
+    );
+    return (response.data as List)
+        .map((json) => Trainer.fromJson(json))
+        .toList();
+  });
+
+  @override
+  Future<Either<Failure, UserRequest>> getRequestById(String requestId) =>
+      execute(() async {
+        final response = await _apiService.get(
+          ApiEndpoints.getUserRequestById(requestId),
+        );
+        return UserRequest.fromJson(response.data);
+      });
+}

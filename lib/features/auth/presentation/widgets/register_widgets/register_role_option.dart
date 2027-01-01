@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../generated/l10n.dart';
+import 'role_option/role_option_decoration.dart';
+import 'role_option/role_selected_badge.dart';
 
 class RegisterRoleOption extends StatelessWidget {
   final int role;
@@ -23,7 +24,7 @@ class RegisterRoleOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final s = S.of(context);
+    final primaryGreen = ColorsManager.getPrimaryGreen(context);
 
     return GestureDetector(
       onTap: onTap,
@@ -31,68 +32,10 @@ class RegisterRoleOption extends StatelessWidget {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: isSelected
-              ? (isDark
-                    ? LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          ColorsManager.darkSurface,
-                          ColorsManager.darkSurfaceElevated,
-                        ],
-                      )
-                    : LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Colors.white,
-                          ColorsManager.primaryGreen.withValues(alpha: 0.05),
-                        ],
-                      ))
-              : null,
-          color: !isSelected
-              ? (isDark
-                    ? ColorsManager.darkSurface.withValues(alpha: 0.4)
-                    : ColorsManager.grey50)
-              : null,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected
-                ? ColorsManager.getPrimaryGreen(context)
-                : (isDark
-                      ? ColorsManager.darkBorder.withValues(alpha: 0.3)
-                      : ColorsManager.lightBorder),
-            width: isSelected ? 2.5 : 1,
-          ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: isDark
-                        ? ColorsManager.darkPrimaryGreen.withValues(alpha: 0.3)
-                        : ColorsManager.primaryGreen.withValues(alpha: 0.15),
-                    blurRadius: isDark ? 16 : 12,
-                    spreadRadius: isDark ? 1 : 0,
-                    offset: const Offset(0, 4),
-                  ),
-                  if (isDark)
-                    BoxShadow(
-                      color: ColorsManager.darkPrimaryGreen.withValues(
-                        alpha: 0.1,
-                      ),
-                      blurRadius: 8,
-                      spreadRadius: 0,
-                      offset: const Offset(0, 0),
-                    ),
-                ]
-              : [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
-                    blurRadius: 8,
-                    spreadRadius: 0,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+        decoration: buildRoleOptionDecoration(
+          context: context,
+          isDark: isDark,
+          isSelected: isSelected,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -102,17 +45,13 @@ class RegisterRoleOption extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isSelected
-                    ? ColorsManager.getPrimaryGreen(
-                        context,
-                      ).withValues(alpha: isDark ? 0.2 : 0.1)
+                    ? primaryGreen.withValues(alpha: isDark ? 0.2 : 0.1)
                     : (isDark
                           ? ColorsManager.darkSurfaceElevated
                           : ColorsManager.grey100),
                 border: isSelected
                     ? Border.all(
-                        color: ColorsManager.getPrimaryGreen(
-                          context,
-                        ).withValues(alpha: 0.3),
+                        color: primaryGreen.withValues(alpha: 0.3),
                         width: 2,
                       )
                     : null,
@@ -121,7 +60,7 @@ class RegisterRoleOption extends StatelessWidget {
                 icon,
                 size: 36,
                 color: isSelected
-                    ? ColorsManager.getPrimaryGreen(context)
+                    ? primaryGreen
                     : (isDark
                           ? Colors.white.withValues(alpha: 0.5)
                           : ColorsManager.grey600),
@@ -134,7 +73,7 @@ class RegisterRoleOption extends StatelessWidget {
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: isSelected
-                    ? ColorsManager.getPrimaryGreen(context)
+                    ? primaryGreen
                     : ColorsManager.getPrimaryText(context),
                 letterSpacing: 0.3,
               ),
@@ -156,47 +95,7 @@ class RegisterRoleOption extends StatelessWidget {
             ),
             if (isSelected) ...[
               const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: ColorsManager.getPrimaryGreen(context),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: ColorsManager.getPrimaryGreen(
-                        context,
-                      ).withValues(alpha: 0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.check_circle,
-                      size: 14,
-                      color: isDark ? ColorsManager.darkScaffold : Colors.white,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      s.selected,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: isDark
-                            ? ColorsManager.darkScaffold
-                            : Colors.white,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              RoleSelectedBadge(isDark: isDark),
             ],
           ],
         ),

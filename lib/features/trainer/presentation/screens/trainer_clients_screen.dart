@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/screens/trainer_clients_screen.dart
 import 'package:fitrix/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,8 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/get_it.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../../../generated/l10n.dart';
-import '../../../trainer_requests/presentation/cubit/trainer_requests_cubit.dart'
-    hide TrainerRequestsCubit;
 import '../cubits/trainees_cubit.dart';
 import '../widgets/active_trainees_tab.dart';
 import '../widgets/find_clients_tab.dart';
@@ -21,7 +18,6 @@ class TrainerClientsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Provide BOTH cubits at the top level
     return MultiBlocProvider(
       providers: [
         BlocProvider<TraineesCubit>(
@@ -89,33 +85,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
         children: [
           SizedBox(height: 16.h),
 
-          // Tabs
-          // Container(
-          //   margin: EdgeInsets.symmetric(horizontal: 16.w),
-          //   decoration: BoxDecoration(
-          //     color: Theme.of(context).cardTheme.color,
-          //     borderRadius: BorderRadius.circular(16.r),
-          //   ),
-          //   child: TabBar(
-          //     controller: _tabController,
-          //     indicator: BoxDecoration(
-          //       color: ColorsManager.getPrimaryGreen(context),
-          //       borderRadius: BorderRadius.circular(16.r),
-          //     ),
-          //     dividerColor: Colors.transparent,
-          //     labelColor: Colors.white,
-          //     unselectedLabelColor: ColorsManager.getSecondaryText(context),
-          //     labelStyle: TextStyle(
-          //       fontSize: 13.sp,
-          //       fontWeight: FontWeight.bold,
-          //     ),
-          //     tabs: const [
-          //       Tab(text: 'Active'),
-          //       Tab(text: 'Requests'),
-          //       Tab(text: 'Find'),
-          //     ],
-          //   ),
-          // ),
           Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),
@@ -126,15 +95,41 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildTabItem("Active", 0),
-                _buildTabItem("Requests", 1),
-                _buildTabItem("Find", 2),
+                _ClientTabItem(
+                  title: 'Active',
+                  isSelected: selectedIndex == 0,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 0;
+                      _tabController.animateTo(0);
+                    });
+                  },
+                ),
+                _ClientTabItem(
+                  title: 'Requests',
+                  isSelected: selectedIndex == 1,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 1;
+                      _tabController.animateTo(1);
+                    });
+                  },
+                ),
+                _ClientTabItem(
+                  title: 'Find',
+                  isSelected: selectedIndex == 2,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 2;
+                      _tabController.animateTo(2);
+                    });
+                  },
+                ),
               ],
             ),
           ),
           SizedBox(height: 16.h),
 
-          // Tab Views
           Expanded(
             child: TabBarView(
               controller: _tabController,
@@ -146,39 +141,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTabItem(String title, int index) {
-    bool isSelected = selectedIndex == index;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-          _tabController.animateTo(index);
-        });
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 18.w),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? ColorsManager.getSecondaryGreen(context)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Text(
-          title,
-          style: TextStyle(
-            color: isSelected
-                ? Colors.black
-                : ColorsManager.getSecondaryText(context),
-            fontWeight: FontWeight.w600,
-            fontSize: 13.sp,
-          ),
-        ),
       ),
     );
   }
@@ -202,6 +164,45 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             child: Text(S.of(context).find_clients),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ClientTabItem extends StatelessWidget {
+  final String title;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _ClientTabItem({
+    required this.title,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 18.w),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? ColorsManager.getSecondaryGreen(context)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Text(
+          title,
+          style: TextStyle(
+            color: isSelected
+                ? Colors.black
+                : ColorsManager.getSecondaryText(context),
+            fontWeight: FontWeight.w600,
+            fontSize: 13.sp,
+          ),
+        ),
       ),
     );
   }

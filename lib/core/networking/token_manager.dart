@@ -1,112 +1,58 @@
 import 'dart:convert';
-import 'dart:developer';
-
-import 'package:jwt_decode/jwt_decode.dart';
-import 'package:logger/logger.dart';
 import 'package:ntp/ntp.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:developer' as dev;
+import '../common_ui/widgets/app_logger.dart';
 import '../helpers/constants.dart';
+import 'secure_token_store.dart';
+import 'token_session_prefs.dart';
 
 class TokenManager {
+  static const Duration _expiryBuffer = Duration(minutes: 5);
+
   static TokenManager? _instance;
-  SharedPreferences? _prefs;
-  bool _isInitialized = false;
+  final SecureTokenStore _secureStore;
+  final TokenSessionPrefs _sessionPrefs;
+  final Future<DateTime> Function() _nowProvider;
 
-  TokenManager._();
+  TokenManager({
+    SecureTokenStore? secureStore,
+    Future<SharedPreferences> Function()? prefsProvider,
+    Future<DateTime> Function()? nowProvider,
+  }) : _secureStore = secureStore ?? const FlutterSecureTokenStore(),
+       _sessionPrefs = TokenSessionPrefs(
+         prefsProvider ?? SharedPreferences.getInstance,
+       ),
+       _nowProvider = nowProvider ?? _fetchUtcNow;
 
-  static TokenManager get instance {
-    _instance ??= TokenManager._();
-    return _instance!;
-  }
+  static TokenManager get instance => _instance ??= TokenManager();
 
-  Future<void> init() async {
-    if (!_isInitialized) {
-      _prefs = await SharedPreferences.getInstance();
-      _isInitialized = true;
-      dev.log('✅ TokenManager initialized', name: 'TokenManager');
+  static Future<DateTime> _fetchUtcNow() async {
+    try {
+      return (await NTP.now().timeout(const Duration(seconds: 3))).toUtc();
+    } catch (_) {
+      return DateTime.now().toUtc();
     }
   }
 
-  // ========== SESSION FLAG (New) ==========
+  Future<void> init() => _sessionPrefs.ensurePrefs();
 
-  /// Mark current session as "Remember Me" enabled
-  /// This flag is checked on app restart
-  Future<void> markSessionAsRemembered() async {
-    await init();
-    await _prefs?.setBool('session_remembered', true);
-    dev.log('💾 Session marked as remembered', name: 'TokenManager');
-  }
+  Future<void> markSessionAsRemembered() =>
+      _sessionPrefs.markSessionAsRemembered();
+  Future<void> markSessionAsTemporary() =>
+      _sessionPrefs.markSessionAsTemporary();
+  Future<bool> isSessionRemembered() => _sessionPrefs.isSessionRemembered();
+  Future<void> clearSessionFlag() => _sessionPrefs.clearSessionFlag();
 
-  /// Mark current session as "Remember Me" disabled (session only)
-  Future<void> markSessionAsTemporary() async {
-    await init();
-    await _prefs?.setBool('session_remembered', false);
-    dev.log('⏳ Session marked as temporary', name: 'TokenManager');
-  }
+  Future<void> saveUserRole(int role) => _sessionPrefs.saveUserRole(role);
+  Future<int?> getUserRole() => _sessionPrefs.getUserRole();
+  Future<bool> get isUser async => (await getUserRole()) == Constants.userRole;
+  Future<bool> get isTrainer async =>
+      (await getUserRole()) == Constants.trainerRole;
+  Future<void> clearUserRole() => _sessionPrefs.clearUserRole();
 
-  /// Check if current session should persist
-  Future<bool> isSessionRemembered() async {
-    await init();
-    return _prefs?.getBool('session_remembered') ?? true; // Default to true
-  }
-
-  /// Clear session flag
-  Future<void> clearSessionFlag() async {
-    await init();
-    await _prefs?.remove('session_remembered');
-    dev.log('🗑️ Session flag cleared', name: 'TokenManager');
-  }
-
-  // ========== USER ROLE ==========
-
-  Future<void> saveUserRole(int role) async {
-    await init();
-    await _prefs?.setInt(Constants.userRoleKey, role);
-    dev.log('💾 User role saved: $role', name: 'TokenManager');
-  }
-
-  Future<int?> getUserRole() async {
-    await init();
-    return _prefs?.getInt(Constants.userRoleKey);
-  }
-
-  Future<bool> get isUser async {
-    final role = await getUserRole();
-    return role == Constants.userRole;
-  }
-
-  Future<bool> get isTrainer async {
-    final role = await getUserRole();
-    return role == Constants.trainerRole;
-  }
-
-  Future<void> clearUserRole() async {
-    await init();
-    await _prefs?.remove(Constants.userRoleKey);
-    dev.log('🗑️ User role cleared', name: 'TokenManager');
-  }
-
-  // ========== EMAIL ==========
-
-  Future<String?> getSavedEmail() async {
-    await init();
-    return _prefs?.getString(Constants.savedEmailKey);
-  }
-
-  Future<void> saveEmail(String email) async {
-    await init();
-    await _prefs?.setString(Constants.savedEmailKey, email);
-    dev.log('💾 Email saved for next session', name: 'TokenManager');
-  }
-
-  Future<void> clearSavedEmail() async {
-    await init();
-    await _prefs?.remove(Constants.savedEmailKey);
-    dev.log('🗑️ Saved email cleared', name: 'TokenManager');
-  }
-
-  // ========== TOKENS ==========
+  Future<String?> getSavedEmail() => _sessionPrefs.getSavedEmail();
+  Future<void> saveEmail(String email) => _sessionPrefs.saveEmail(email);
+  Future<void> clearSavedEmail() => _sessionPrefs.clearSavedEmail();
 
   Future<void> saveTokens({
     required String accessToken,
@@ -114,114 +60,69 @@ class TokenManager {
     required DateTime expiresOnUtc,
     String? userId,
   }) async {
-    await init();
-
+    final prefs = await _sessionPrefs.ensurePrefs();
     try {
-      await _prefs?.setString(Constants.accessTokenKey, accessToken);
-      await _prefs?.setString(Constants.refreshTokenKey, refreshToken);
-      await _prefs?.setString(
+      await _secureStore.write(Constants.accessTokenKey, accessToken);
+      await _secureStore.write(Constants.refreshTokenKey, refreshToken);
+      await prefs.remove(Constants.accessTokenKey);
+      await prefs.remove(Constants.refreshTokenKey);
+      await prefs.setString(
         Constants.tokenExpiryKey,
         expiresOnUtc.toIso8601String(),
       );
-
-      if (userId != null) {
-        await _prefs?.setString(Constants.userIdKey, userId);
-      }
-
-      dev.log(
-        '✅ Tokens saved with expiry: $expiresOnUtc',
-        name: 'TokenManager',
+      if (userId != null) await prefs.setString(Constants.userIdKey, userId);
+    } catch (e, stack) {
+      AppLogger.e(
+        'TokenManager saveTokens failed',
+        error: e,
+        stackTrace: stack,
       );
-    } catch (e) {
-      dev.log('❌ Error saving tokens: $e', name: 'TokenManager');
     }
   }
 
-  Future<String?> getAccessToken() async {
-    await init();
-    final token = _prefs?.getString(Constants.accessTokenKey);
-    if (token != null) {
-      Logger().d(token);
-    } else {
-      dev.log('🔑 Access token retrieved: null', name: 'TokenManager');
-    }
-    return token;
+  Future<String?> _readWithMigration(String key) async {
+    final secureValue = await _secureStore.read(key);
+    if (secureValue != null && secureValue.isNotEmpty) return secureValue;
+    final prefs = await _sessionPrefs.ensurePrefs();
+    final legacyValue = prefs.getString(key);
+    if (legacyValue == null || legacyValue.isEmpty) return null;
+    await _secureStore.write(key, legacyValue);
+    await prefs.remove(key);
+    return legacyValue;
   }
 
-  Future<String?> getRefreshToken() async {
-    await init();
-    return _prefs?.getString(Constants.refreshTokenKey);
-  }
+  Future<String?> getAccessToken() =>
+      _readWithMigration(Constants.accessTokenKey);
+  Future<String?> getRefreshToken() =>
+      _readWithMigration(Constants.refreshTokenKey);
 
   Future<DateTime?> getTokenExpiry() async {
-    await init();
-    final expiryStr = _prefs?.getString(Constants.tokenExpiryKey);
-    if (expiryStr != null) {
-      final expiry = DateTime.tryParse(expiryStr);
-      dev.log('⏰ Token expiry: $expiry', name: 'TokenManager');
-      return expiry;
-    }
-    dev.log('⏰ Token expiry: null', name: 'TokenManager');
-    return null;
+    final expiryStr = (await _sessionPrefs.ensurePrefs()).getString(
+      Constants.tokenExpiryKey,
+    );
+    return expiryStr == null ? null : DateTime.tryParse(expiryStr);
   }
 
   Future<bool> isTokenExpired() async {
     final expiry = await getTokenExpiry();
-
-    if (expiry == null) {
-      dev.log(
-        '⚠️ No expiry date found - considering token expired',
-        name: 'TokenManager',
-      );
-      return true;
-    }
-
-    DateTime now;
-    try {
-      now = await NTP.now();
-    } catch (e) {
-      dev.log(
-        '⚠️ Failed to get NTP time, fallback to device time',
-        name: 'TokenManager',
-      );
-      now = DateTime.now().toUtc();
-    }
-
-    final expiryWithBuffer = expiry.subtract(const Duration(minutes: 5));
-    final isExpired = now.isAfter(expiryWithBuffer);
-
-    dev.log(
-      '⏰ Token expired check: Now=$now, Expiry=$expiryWithBuffer, IsExpired=$isExpired',
-      name: 'TokenManager',
-    );
-
-    return isExpired;
+    if (expiry == null) return true;
+    final now = await _nowProvider();
+    return now.isAfter(expiry.subtract(_expiryBuffer));
   }
 
-  Future<String?> getUserId() async {
-    await init();
-    return _prefs?.getString(Constants.userIdKey);
-  }
+  Future<String?> getUserId() async =>
+      (await _sessionPrefs.ensurePrefs()).getString(Constants.userIdKey);
 
   Future<String?> getUserIdFromToken() async {
     try {
       final token = await getAccessToken();
       if (token == null) return null;
-
-      // Parse JWT token
       final parts = token.split('.');
       if (parts.length != 3) return null;
-
-      // Decode payload (middle part)
-      final payload = parts[1];
-      final normalized = base64Url.normalize(payload);
-      final decoded = utf8.decode(base64Url.decode(normalized));
-      final payloadMap = json.decode(decoded);
-
-      // JWT 'sub' claim is the user ID
-      return payloadMap['sub'] as String?;
-    } catch (e) {
-      log('❌ Error extracting user ID from token: $e', name: 'TokenManager');
+      final normalized = base64Url.normalize(parts[1]);
+      final payload = json.decode(utf8.decode(base64Url.decode(normalized)));
+      return payload is Map<String, dynamic> ? payload['sub'] as String? : null;
+    } catch (_) {
       return null;
     }
   }
@@ -232,50 +133,27 @@ class TokenManager {
   }
 
   Future<void> clearTokens() async {
-    await init();
-
+    final prefs = await _sessionPrefs.ensurePrefs();
     try {
-      await _prefs?.remove(Constants.accessTokenKey);
-      await _prefs?.remove(Constants.refreshTokenKey);
-      await _prefs?.remove(Constants.tokenExpiryKey);
-      await _prefs?.remove(Constants.userIdKey);
+      await _secureStore.delete(Constants.accessTokenKey);
+      await _secureStore.delete(Constants.refreshTokenKey);
+      await prefs.remove(Constants.accessTokenKey);
+      await prefs.remove(Constants.refreshTokenKey);
+      await prefs.remove(Constants.tokenExpiryKey);
+      await prefs.remove(Constants.userIdKey);
       await clearUserRole();
-      await clearSessionFlag(); // 👈 Clear session flag too
-
-      dev.log('🗑️ All tokens cleared', name: 'TokenManager');
-    } catch (e) {
-      dev.log('❌ Error clearing tokens: $e', name: 'TokenManager');
+      await clearSessionFlag();
+    } catch (e, stack) {
+      AppLogger.e(
+        'TokenManager clearTokens failed',
+        error: e,
+        stackTrace: stack,
+      );
     }
   }
 
   Future<void> clearAll() async {
     await clearTokens();
     await clearSavedEmail();
-    dev.log('🗑️ All data cleared', name: 'TokenManager');
-  }
-
-  Future<void> debugPrintAll() async {
-    await init();
-    dev.log('=== TokenManager Debug ===', name: 'TokenManager');
-    dev.log(
-      'Access Token: ${await getAccessToken() != null ? "exists" : "null"}',
-      name: 'TokenManager',
-    );
-    dev.log(
-      'Refresh Token: ${await getRefreshToken() != null ? "exists" : "null"}',
-      name: 'TokenManager',
-    );
-    dev.log('Token Expiry: ${await getTokenExpiry()}', name: 'TokenManager');
-    dev.log('User ID: ${await getUserId()}', name: 'TokenManager');
-    dev.log('User Role: ${await getUserRole()}', name: 'TokenManager');
-    dev.log(
-      'Session Remembered: ${await isSessionRemembered()}',
-      name: 'TokenManager',
-    ); // 👈 NEW
-    dev.log(
-      'Saved Email: ${await getSavedEmail() != null ? "exists" : "null"}',
-      name: 'TokenManager',
-    );
-    dev.log('=========================', name: 'TokenManager');
   }
 }

@@ -7,8 +7,8 @@ class Trainer {
   final String? phoneNumber;
   final int gender; // 1 = Male, 2 = Female
   final bool hasRequestPending;
-  final bool isInRelation; // Add this field
-  final String? image; // Changed from trainerImage/traineeImage to single image
+  final bool isInRelation;
+  final String? image;
 
   Trainer({
     required this.id,
@@ -18,7 +18,7 @@ class Trainer {
     this.phoneNumber,
     required this.gender,
     this.hasRequestPending = false,
-    this.isInRelation = false, // Add this
+    this.isInRelation = false,
   });
 
   factory Trainer.fromJson(Map<String, dynamic> json) {
@@ -26,11 +26,11 @@ class Trainer {
       id: json['userId'] ?? '',
       name: json['userName'] ?? 'Unknown Trainer',
       email: json['email'],
-      image: json['image'], // Changed to match API
+      image: json['image'],
       phoneNumber: json['phoneNumber'],
       gender: json['gender'] ?? 1,
       hasRequestPending: json['hasRequestPending'] ?? false,
-      isInRelation: json['isInRelation'] ?? false, // Add this
+      isInRelation: json['isInRelation'] ?? false,
     );
   }
 
@@ -43,7 +43,7 @@ class Trainer {
       'phoneNumber': phoneNumber,
       'gender': gender,
       'hasRequestPending': hasRequestPending,
-      'isInRelation': isInRelation, // Add this
+      'isInRelation': isInRelation,
     };
   }
 
@@ -55,7 +55,7 @@ class Trainer {
     String? phoneNumber,
     int? gender,
     bool? hasRequestPending,
-    bool? isInRelation, // Add this
+    bool? isInRelation,
   }) {
     return Trainer(
       id: id ?? this.id,
@@ -65,13 +65,11 @@ class Trainer {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       gender: gender ?? this.gender,
       hasRequestPending: hasRequestPending ?? this.hasRequestPending,
-      isInRelation: isInRelation ?? this.isInRelation, // Add this
+      isInRelation: isInRelation ?? this.isInRelation,
     );
   }
 
-  // Helper getter for gender display
   String get genderText => gender == 1 ? 'Male' : 'Female';
 
-  // Helper getter for gender icon
   IconData get genderIcon => gender == 1 ? Icons.male : Icons.female;
 }

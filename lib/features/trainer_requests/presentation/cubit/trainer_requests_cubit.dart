@@ -1,152 +1,78 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'trainer_requests_state.dart';
-import '../../domain/repository/trainer_requests_repository.dart';
-
-// class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
-//   final TrainerRequestsRepository _repository;
-//
-//   TrainerRequestsCubit(this._repository) : super(TrainerRequestsInitial());
-//
-//   Future<void> getSentRequests({int pageSize = 10, int pageNumber = 1}) async {
-//     if (state is TrainerRequestsData) {
-//       emit((state as TrainerRequestsData).copyWith(isLoading: true));
-//     } else {
-//       emit(TrainerRequestsData(isLoading: true));
-//     }
-//
-//     final result = await _repository.getSentRequests(
-//       pageSize: pageSize,
-//       pageNumber: pageNumber,
-//     );
-//
-//     result.fold(
-//       (failure) {
-//         if (state is TrainerRequestsData) {
-//           emit(
-//             (state as TrainerRequestsData).copyWith(
-//               isLoading: false,
-//               error: failure.errorMessage,
-//             ),
-//           );
-//         } else {
-//           emit(
-//             TrainerRequestsData(isLoading: false, error: failure.errorMessage),
-//           );
-//         }
-//       },
-//       (requests) {
-//         if (state is TrainerRequestsData) {
-//           emit(
-//             (state as TrainerRequestsData).copyWith(
-//               requests: requests,
-//               isLoading: false,
-//               error: null,
-//             ),
-//           );
-//         } else {
-//           emit(TrainerRequestsData(requests: requests, isLoading: false));
-//         }
-//       },
-//     );
-//   }
-//
-//   Future<void> acceptRequest(String requestId) async {
-//     final result = await _repository.acceptRequest(requestId);
-//     result.fold((failure) {
-//       if (state is TrainerRequestsData) {
-//         emit(
-//           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//         );
-//       }
-//     }, (_) => getSentRequests());
-//   }
-//
-//   Future<void> rejectRequest(String requestId) async {
-//     final result = await _repository.rejectRequest(requestId);
-//     result.fold((failure) {
-//       if (state is TrainerRequestsData) {
-//         emit(
-//           (state as TrainerRequestsData).copyWith(error: failure.errorMessage),
-//         );
-//       }
-//     }, (_) => getSentRequests());
-//   }
-// }
 import 'dart:async';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/helpers/cubit_safety_mixin.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../../domain/repository/trainer_requests_repository.dart';
 import 'trainer_requests_state.dart';
 
-class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
+class TrainerRequestsCubit extends Cubit<TrainerRequestsState>
+    with SafeEmitMixin<TrainerRequestsState> {
   final TrainerRequestsRepository _repository;
   Timer? _debounceTimer;
 
   TrainerRequestsCubit(this._repository) : super(TrainerRequestsInitial());
 
   TrainerRequestsData _getCurrentData() {
-    if (state is TrainerRequestsData) {
-      return state as TrainerRequestsData;
-    }
-    return TrainerRequestsData();
+    final current = state;
+    return current is TrainerRequestsData
+        ? current
+        : const TrainerRequestsData();
   }
 
-  // ✅ Fetch received requests (pending trainees wanting to join)
   Future<void> getSentRequests({int pageSize = 10, int pageNumber = 1}) async {
-    emit(_getCurrentData().copyWith(isRequestsLoading: true));
+    final requestId = nextRequestId();
+    safeEmit(_getCurrentData().copyWith(isRequestsLoading: true));
 
     final result = await _repository.getSentRequests(
       pageSize: pageSize,
       pageNumber: pageNumber,
     );
+    if (!isCurrentRequest(requestId)) return;
 
     result.fold(
       (failure) {
-        emit(
+        if (failure is CancelledFailure) return;
+        safeEmit(
           _getCurrentData().copyWith(
             isRequestsLoading: false,
             error: failure.errorMessage,
           ),
         );
       },
-      (requests) {
-        emit(
-          _getCurrentData().copyWith(
-            requests: requests,
-            isRequestsLoading: false,
-            error: null,
-          ),
-        );
-      },
+      (requests) => safeEmit(
+        _getCurrentData().copyWith(
+          requests: requests,
+          isRequestsLoading: false,
+          error: null,
+        ),
+      ),
     );
   }
 
-  // ✅ Accept trainee request
   Future<void> acceptRequest(String requestId) async {
     final result = await _repository.acceptRequest(requestId);
+    if (isClosed) return;
     result.fold(
       (failure) {
-        emit(_getCurrentData().copyWith(error: failure.errorMessage));
+        if (failure is CancelledFailure) return;
+        safeEmit(_getCurrentData().copyWith(error: failure.errorMessage));
       },
       (_) {
         getSentRequests();
-        getAllTrainees(); // Refresh trainees list
+        getAllTrainees();
       },
     );
   }
 
-  // ✅ Reject trainee request
   Future<void> rejectRequest(String requestId) async {
     final result = await _repository.rejectRequest(requestId);
-    result.fold(
-      (failure) {
-        emit(_getCurrentData().copyWith(error: failure.errorMessage));
-      },
-      (_) {
-        getSentRequests();
-      },
-    );
+    if (isClosed) return;
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      safeEmit(_getCurrentData().copyWith(error: failure.errorMessage));
+    }, (_) => getSentRequests());
   }
 
-  // ✅ Get all trainees with search (debounced)
   void searchTrainees(
     String searchTerm, {
     int pageSize = 20,
@@ -154,6 +80,7 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
   }) {
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
+      if (isClosed) return;
       _fetchTrainees(
         searchTerm: searchTerm,
         pageSize: pageSize,
@@ -162,65 +89,55 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     });
   }
 
-  // ✅ Fetch trainees
   Future<void> _fetchTrainees({
     String searchTerm = '',
     int pageSize = 20,
     int pageNumber = 1,
   }) async {
-    emit(_getCurrentData().copyWith(isTraineesLoading: true));
+    final requestId = nextRequestId();
+    safeEmit(_getCurrentData().copyWith(isTraineesLoading: true));
 
     final result = await _repository.getAllTrainees(
       searchTerm: searchTerm,
       pageSize: pageSize,
       pageNumber: pageNumber,
     );
+    if (!isCurrentRequest(requestId)) return;
 
     result.fold(
       (failure) {
-        emit(
+        if (failure is CancelledFailure) return;
+        safeEmit(
           _getCurrentData().copyWith(
             isTraineesLoading: false,
             error: failure.errorMessage,
           ),
         );
       },
-      (trainees) {
-        emit(
-          _getCurrentData().copyWith(
-            trainees: trainees,
-            isTraineesLoading: false,
-            error: null,
-          ),
-        );
-      },
+      (trainees) => safeEmit(
+        _getCurrentData().copyWith(
+          trainees: trainees,
+          isTraineesLoading: false,
+          error: null,
+        ),
+      ),
     );
   }
 
-  // ✅ Get trainees without debounce (initial load)
-  Future<void> getAllTrainees({int pageSize = 20, int pageNumber = 1}) async {
-    await _fetchTrainees(
-      searchTerm: '',
-      pageSize: pageSize,
-      pageNumber: pageNumber,
-    );
-  }
+  Future<void> getAllTrainees({int pageSize = 20, int pageNumber = 1}) =>
+      _fetchTrainees(
+        searchTerm: '',
+        pageSize: pageSize,
+        pageNumber: pageNumber,
+      );
 
-  // Add to TrainerRequestsCubit
-
-  // ✅ Send invitation request to trainee
   Future<void> sendRequest(String traineeId, {String? message}) async {
     final result = await _repository.sendRequest(traineeId, message: message);
-
-    result.fold(
-      (failure) {
-        emit(_getCurrentData().copyWith(error: failure.errorMessage));
-      },
-      (_) {
-        // Refresh trainees to update hasRequestPending status
-        getAllTrainees();
-      },
-    );
+    if (isClosed) return;
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      safeEmit(_getCurrentData().copyWith(error: failure.errorMessage));
+    }, (_) => getAllTrainees());
   }
 
   @override

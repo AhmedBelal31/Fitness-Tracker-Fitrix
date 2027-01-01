@@ -17,16 +17,13 @@ class GoalData {
     required this.icon,
   });
 
-  // Calculate progress percentage (0-100)
   double get progressPercentage {
     if (type == GoalType.decrease) {
-      // For weight loss / body fat reduction
       final totalToLose = startValue - goalValue;
       final alreadyLost = startValue - currentValue;
       if (totalToLose <= 0) return 100;
       return ((alreadyLost / totalToLose) * 100).clamp(0, 100);
     } else {
-      // For muscle gain
       final totalToGain = goalValue - startValue;
       final alreadyGained = currentValue - startValue;
       if (totalToGain <= 0) return 100;
@@ -34,7 +31,6 @@ class GoalData {
     }
   }
 
-  // Remaining value to reach goal
   double get remaining {
     if (type == GoalType.decrease) {
       return (currentValue - goalValue).clamp(0, double.infinity);
@@ -43,7 +39,6 @@ class GoalData {
     }
   }
 
-  // Check if goal is achieved
   bool get isAchieved {
     if (type == GoalType.decrease) {
       return currentValue <= goalValue;
@@ -52,7 +47,6 @@ class GoalData {
     }
   }
 
-  // Get progress text
   String get progressText {
     if (isAchieved) {
       return 'Goal Achieved! 🎉';
@@ -63,7 +57,4 @@ class GoalData {
   }
 }
 
-enum GoalType {
-  decrease, // Weight loss, body fat reduction
-  increase, // Muscle gain
-}
+enum GoalType { decrease, increase }

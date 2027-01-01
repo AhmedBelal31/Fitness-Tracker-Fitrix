@@ -101,7 +101,6 @@ class SplashAnimationController {
 
   bool get hasNavigated => _hasNavigated;
 
-  // Getters for animations
   AnimationController get backgroundController => _backgroundController;
   AnimationController get logoController => _logoController;
   AnimationController get textController => _textController;

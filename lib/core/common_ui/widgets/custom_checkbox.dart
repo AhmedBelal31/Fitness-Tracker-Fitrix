@@ -33,7 +33,7 @@ class CustomCheckbox extends StatelessWidget {
                 border: Border.all(
                   color: value
                       ? ColorsManager.primaryGreen
-                      : ColorsManager.lightText.withOpacity(0.3),
+                      : ColorsManager.lightText.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),

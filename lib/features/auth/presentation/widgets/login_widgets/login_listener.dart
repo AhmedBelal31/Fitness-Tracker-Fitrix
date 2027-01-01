@@ -1,4 +1,3 @@
-import 'dart:developer' as dev;
 import 'package:fitrix/core/routing/navigation_helper.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/routing/routes.dart';
@@ -27,16 +26,11 @@ class LoginListener {
   ) {
     final userProfile = state.userProfile;
 
-    // Clear any existing snackbars before navigating
     ScaffoldMessenger.of(context).clearSnackBars();
 
     Future.delayed(const Duration(milliseconds: 500), () {
       if (context.mounted) {
         final route = _getHomeRouteForProfile(userProfile);
-        dev.log(
-          '🎯 Navigating to ${userProfile?.roleString ?? "User"} home',
-          name: 'LoginListener',
-        );
         context.pushNamedAndRemoveUntil(route, (Route<dynamic> route) => false);
       }
     });

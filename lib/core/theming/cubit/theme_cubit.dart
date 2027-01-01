@@ -1,66 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../dark_theme_variant.dart';
 import 'theme_state.dart';
 
-// class ThemeCubit extends Cubit<ThemeState> {
-//   ThemeCubit() : super(ThemeState.initial()) {
-//     _loadTheme();
-//   }
-//
-//   static const String _themeKey = 'theme_mode';
-//
-//   Future<void> _loadTheme() async {
-//     final prefs = await SharedPreferences.getInstance();
-//     final themeModeString = prefs.getString(_themeKey) ?? 'dark';
-//
-//     final appThemeMode = AppThemeMode.values.firstWhere(
-//       (mode) => mode.name == themeModeString,
-//       orElse: () => AppThemeMode.dark,
-//     );
-//
-//     _applyTheme(appThemeMode);
-//   }
-//
-//   Future<void> setTheme(AppThemeMode appThemeMode) async {
-//     final prefs = await SharedPreferences.getInstance();
-//     await prefs.setString(_themeKey, appThemeMode.name);
-//     _applyTheme(appThemeMode);
-//   }
-//
-//   void _applyTheme(AppThemeMode appThemeMode) {
-//     ThemeMode themeMode;
-//
-//     switch (appThemeMode) {
-//       case AppThemeMode.light:
-//         themeMode = ThemeMode.light;
-//         break;
-//       case AppThemeMode.dark:
-//         themeMode = ThemeMode.dark;
-//         break;
-//       case AppThemeMode.system:
-//         themeMode = ThemeMode.system;
-//         break;
-//     }
-//
-//     emit(state.copyWith(themeMode: themeMode, appThemeMode: appThemeMode));
-//   }
-//
-//   void toggleTheme() {
-//     final newMode = state.appThemeMode == AppThemeMode.dark
-//         ? AppThemeMode.light
-//         : AppThemeMode.dark;
-//     setTheme(newMode);
-//   }
-// }
-
 class ThemeCubit extends Cubit<ThemeState> {
-  static const String _themeModeKey = 'theme_mode';
-  static const String _darkVariantKey = 'dark_theme_variant';
+  static const String themeModeKey = 'theme_mode';
+  static const String darkVariantKey = 'dark_theme_variant';
 
-  ThemeCubit()
-    : super(
+  final Future<SharedPreferences> Function() _prefsProvider;
+
+  ThemeCubit({Future<SharedPreferences> Function()? prefsProvider})
+    : _prefsProvider = prefsProvider ?? SharedPreferences.getInstance,
+      super(
         const ThemeState(
           appThemeMode: AppThemeMode.system,
           darkThemeVariant: DarkThemeVariant.classic,
@@ -70,27 +21,55 @@ class ThemeCubit extends Cubit<ThemeState> {
   }
 
   Future<void> _loadThemePreferences() async {
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = await _prefsProvider();
+    final themeMode = _readEnum<AppThemeMode>(
+      prefs,
+      themeModeKey,
+      AppThemeMode.values,
+      AppThemeMode.system,
+    );
+    final darkVariant = _readEnum<DarkThemeVariant>(
+      prefs,
+      darkVariantKey,
+      DarkThemeVariant.values,
+      DarkThemeVariant.classic,
+    );
 
-    final themeModeIndex = prefs.getInt(_themeModeKey) ?? 2; // Default system
-    final darkVariantIndex =
-        prefs.getInt(_darkVariantKey) ?? 0; // Default classic
-
-    final themeMode = AppThemeMode.values[themeModeIndex];
-    final darkVariant = DarkThemeVariant.values[darkVariantIndex];
-
+    if (isClosed) return;
     emit(ThemeState(appThemeMode: themeMode, darkThemeVariant: darkVariant));
   }
 
+  T _readEnum<T extends Enum>(
+    SharedPreferences prefs,
+    String key,
+    List<T> values,
+    T fallback,
+  ) {
+    final raw = prefs.get(key);
+    if (raw is String) {
+      // Read EnumName(e).name to bypass DarkThemeVariantExtension.name shadowing.
+      return values.firstWhere(
+        (e) => EnumName(e).name == raw,
+        orElse: () => fallback,
+      );
+    }
+    if (raw is int && raw >= 0 && raw < values.length) {
+      return values[raw];
+    }
+    return fallback;
+  }
+
   Future<void> setTheme(AppThemeMode mode) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_themeModeKey, mode.index);
+    final prefs = await _prefsProvider();
+    await prefs.setString(themeModeKey, EnumName(mode).name);
+    if (isClosed) return;
     emit(state.copyWith(appThemeMode: mode));
   }
 
   Future<void> setDarkThemeVariant(DarkThemeVariant variant) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_darkVariantKey, variant.index);
+    final prefs = await _prefsProvider();
+    await prefs.setString(darkVariantKey, EnumName(variant).name);
+    if (isClosed) return;
     emit(state.copyWith(darkThemeVariant: variant));
   }
 }

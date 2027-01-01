@@ -10,7 +10,6 @@ class CompleteProfileValidators {
     final s = S.of(context);
 
     if (value == null || value.trim().isEmpty) {
-      // Map field names to localized messages
       if (fieldName == s.firstName) {
         return s.firstNameRequired;
       } else if (fieldName == s.lastName) {
@@ -31,22 +30,18 @@ class CompleteProfileValidators {
     return null;
   }
 
-  // 👇 UPDATED: Weight is now required
   String? validateWeight(String? value, BuildContext context) {
     final s = S.of(context);
 
-    // Check if empty - REQUIRED
     if (value == null || value.trim().isEmpty) {
       return s.weightRequired;
     }
 
-    // Check if valid number
     final num? weight = num.tryParse(value);
     if (weight == null || weight <= 0) {
       return s.enterValidWeight;
     }
 
-    // Check reasonable range
     if (weight > 700) {
       return s.checkWeightEntered;
     }
@@ -57,7 +52,6 @@ class CompleteProfileValidators {
   String? validateBodyFat(String? value, BuildContext context) {
     final s = S.of(context);
 
-    // Optional field
     if (value == null || value.trim().isEmpty) return null;
 
     final num? fat = num.tryParse(value);
@@ -69,7 +63,6 @@ class CompleteProfileValidators {
   String? validateMuscleMass(String? value, BuildContext context) {
     final s = S.of(context);
 
-    // Optional field
     if (value == null || value.trim().isEmpty) return null;
 
     final num? mass = num.tryParse(value);

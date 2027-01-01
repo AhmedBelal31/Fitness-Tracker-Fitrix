@@ -36,7 +36,6 @@ class UpdateProfileParams {
       'Gender': gender.toString(),
       if (phoneNumber != null && phoneNumber!.isNotEmpty)
         'PhoneNumber': phoneNumber,
-      // ✅ Add BirthDate in RFC 3339 format
       if (birthDate != null) 'BirthDate': birthDate!.toIso8601String(),
       if (heightCm != null) 'HeightCm': heightCm,
       if (weightKg != null) 'WeightKg': weightKg,
@@ -55,7 +54,6 @@ class UpdateProfileParams {
       'Gender': gender.toString(),
       if (phoneNumber != null && phoneNumber!.isNotEmpty)
         'PhoneNumber': phoneNumber,
-      // ✅ Add BirthDate in RFC 3339 format
       if (birthDate != null) 'BirthDate': birthDate!.toIso8601String(),
       if (heightCm != null) 'HeightCm': heightCm,
       if (weightKg != null) 'WeightKg': weightKg,

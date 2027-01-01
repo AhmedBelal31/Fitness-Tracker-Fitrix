@@ -35,7 +35,7 @@ class _TrainerWorkoutsScreenState extends State<TrainerWorkoutsScreen>
     final s = S.of(context);
 
     return BlocProvider(
-      create: (context) => di.get<TraineesCubit>()..loadTrainees(), // ADD THIS
+      create: (context) => di.get<TraineesCubit>()..loadTrainees(),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
@@ -57,10 +57,8 @@ class _TrainerWorkoutsScreenState extends State<TrainerWorkoutsScreen>
           controller: _tabController,
           physics: BouncingScrollPhysics(),
           children: [
-            // Personal workouts (same as regular user)
             UserWorkoutsScreen(isVisible: () => _tabController.index == 0),
 
-            // Client workouts
             const ClientWorkoutsTab(),
           ],
         ),

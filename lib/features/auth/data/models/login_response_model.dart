@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'dart:developer' as dev;
 import 'login_profile_model.dart';
 
 class LoginResponseModel extends Equatable {
@@ -11,7 +10,6 @@ class LoginResponseModel extends Equatable {
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
     return LoginResponseModel(
       token: TokenModel.fromJson(json['token']),
-      // 👇 Handle missing profile (for new users)
       profile: json['profile'] != null
           ? LoginProfileModel.fromJson(json['profile'] as Map<String, dynamic>)
           : null,
@@ -42,15 +40,9 @@ class TokenModel extends Equatable {
 
   factory TokenModel.fromJson(Map<String, dynamic> json) {
     final expiryString = json['expiresOnUtc'] as String;
-    DateTime expiryDate;
-
-    if (expiryString.endsWith('Z')) {
-      expiryDate = DateTime.parse(expiryString);
-    } else {
-      expiryDate = DateTime.parse('${expiryString}Z');
-    }
-
-    dev.log('📅 Token expiry parsed: $expiryDate', name: 'TokenModel');
+    final expiryDate = expiryString.endsWith('Z')
+        ? DateTime.parse(expiryString)
+        : DateTime.parse('${expiryString}Z');
 
     return TokenModel(
       accessToken: json['accessToken'] ?? '',

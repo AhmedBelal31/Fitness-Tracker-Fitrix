@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/styles.dart';
-import '../../../../../../generated/l10n.dart';
 import 'measurement_dialog_helper.dart';
 import 'update_profile_form_controller.dart';
 
@@ -18,7 +16,6 @@ class MuscleMassRingCard extends StatefulWidget {
 class _MuscleMassRingCardState extends State<MuscleMassRingCard> {
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final currentMuscle =
         double.tryParse(widget.controller.muscleMassController.text) ?? 45.0;

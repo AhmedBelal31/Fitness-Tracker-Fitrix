@@ -81,7 +81,6 @@ class Trainee {
     );
   }
 
-  // Helper getters
   String get genderText => gender == 1 ? 'Male' : 'Female';
   IconData get genderIcon => gender == 1 ? Icons.male : Icons.female;
 }

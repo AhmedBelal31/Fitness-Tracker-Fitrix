@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class Prefs {
   static late SharedPreferences prefs;
 
-  static init() async {
+  static Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
   }
 
@@ -19,7 +19,7 @@ class Prefs {
       return await prefs.setInt(key, value);
     } else if (value is double) {
       return await prefs.setDouble(key, value);
-    }else if(value is List<String>){
+    } else if (value is List<String>) {
       return await prefs.setStringList(key, value);
     }
     return false;

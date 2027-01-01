@@ -1,9 +1,7 @@
-// lib/features/trainer/presentation/widgets/request_card.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../../../../generated/l10n.dart';
-import '../../data/models/trainee_data.dart';
 import '../../data/models/trainer_request.dart';
 
 class RequestCard extends StatelessWidget {

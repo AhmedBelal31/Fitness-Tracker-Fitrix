@@ -28,7 +28,7 @@ class _AllTraineesTabState extends State<AllTraineesTab> {
   void _onSearchChanged() {
     final query = widget.searchController.text.trim();
     context.read<TrainerRequestsCubit>().searchTrainees(query);
-    setState(() {}); // Rebuild to show/hide clear button
+    setState(() {});
   }
 
   @override
@@ -87,7 +87,6 @@ class _AllTraineesTabState extends State<AllTraineesTab> {
         ),
         Expanded(
           child: BlocConsumer<TrainerRequestsCubit, TrainerRequestsState>(
-            // ✅ ADD LISTENER FOR ERRORS
             listener: (context, state) {
               if (state is TrainerRequestsData && state.error != null) {
                 SnackBarManager.showError(context, state.error!);

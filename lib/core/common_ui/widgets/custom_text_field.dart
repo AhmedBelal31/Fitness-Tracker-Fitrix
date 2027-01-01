@@ -12,8 +12,8 @@ class CustomTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final bool enabled;
-  final bool isRequired; // ✅ Added
-  final int maxLines; // ✅ Added
+  final bool isRequired;
+  final int maxLines;
 
   const CustomTextField({
     super.key,
@@ -27,8 +27,8 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.enabled = true,
-    this.isRequired = false, // ✅ Added default
-    this.maxLines = 1, // ✅ Added default
+    this.isRequired = false,
+    this.maxLines = 1,
   });
 
   @override
@@ -63,7 +63,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ✅ Label with required indicator
         SizedBox(
           height: 44,
           child: Align(
@@ -102,7 +101,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
         ),
         const SizedBox(height: 8),
 
-        // Container with glow effect on focus
         AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           decoration: BoxDecoration(

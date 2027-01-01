@@ -1,10 +1,11 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../generated/l10n.dart';
 import '../../../data/models/measurement_chart_models.dart';
+import 'bar_chart/bar_chart_empty_state.dart';
+import 'bar_chart/bar_chart_helpers.dart';
 
 class ProgressBarChart extends StatelessWidget {
   final List<ChartDataPoint> data;
@@ -20,9 +21,15 @@ class ProgressBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (data.isEmpty) {
-      return _buildEmptyState(context);
-    }
+    if (data.isEmpty) return const BarChartEmptyState();
+
+    final leftInterval = barChartLeftInterval(data);
+    final secondaryText = ColorsManager.getSecondaryText(context);
+    final tooltipBg =
+        Theme.of(context).cardTheme.color ??
+        ColorsManager.getScaffoldBackground(context);
+    final showInterval = barChartBottomTitleInterval(data.length);
+    final width = barChartWidth(data.length);
 
     return Container(
       height: 320.h,
@@ -30,19 +37,20 @@ class ProgressBarChart extends StatelessWidget {
       child: BarChart(
         BarChartData(
           alignment: BarChartAlignment.spaceAround,
-          maxY: _getMaxY(),
-          minY: _getMinY(),
+          maxY: barChartMaxY(data),
+          minY: barChartMinY(data),
           groupsSpace: 4.w,
           barTouchData: BarTouchData(
             enabled: true,
             touchTooltipData: BarTouchTooltipData(
-              getTooltipColor: (group) => Theme.of(context).cardTheme.color!,
+              getTooltipColor: (_) => tooltipBg,
               tooltipBorderRadius: BorderRadius.circular(8.r),
               tooltipPadding: EdgeInsets.symmetric(
                 horizontal: 12.w,
                 vertical: 8.h,
               ),
-              getTooltipItem: (group, groupIndex, rod, rodIndex) {
+              getTooltipItem: (group, _, rod, _) {
+                if (group.x < 0 || group.x >= data.length) return null;
                 final date = data[group.x].date;
                 return BarTooltipItem(
                   '${rod.toY.toStringAsFixed(1)}$unit\n${DateFormat('MMM d, yyyy').format(date)}',
@@ -67,40 +75,45 @@ class ProgressBarChart extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: 40.h,
-                getTitlesWidget: (value, meta) {
-                  return _buildBottomTitle(value.toInt(), context);
+                getTitlesWidget: (value, _) {
+                  final index = value.toInt();
+                  if (index < 0 || index >= data.length) {
+                    return const SizedBox.shrink();
+                  }
+                  if (index % showInterval != 0 && index != data.length - 1) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: EdgeInsets.only(top: 8.h),
+                    child: Text(
+                      formatBarChartDateLabel(data[index].date, data.length),
+                      style: TextStyle(fontSize: 9.sp, color: secondaryText),
+                      textAlign: TextAlign.center,
+                    ),
+                  );
                 },
               ),
             ),
             leftTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
-                interval: _getLeftInterval(),
+                interval: leftInterval,
                 reservedSize: 50.w,
-                getTitlesWidget: (value, meta) {
-                  return Text(
-                    '${value.toInt()}$unit',
-                    style: TextStyle(
-                      fontSize: 10.sp,
-                      color: ColorsManager.getSecondaryText(context),
-                    ),
-                  );
-                },
+                getTitlesWidget: (value, _) => Text(
+                  '${value.toInt()}$unit',
+                  style: TextStyle(fontSize: 10.sp, color: secondaryText),
+                ),
               ),
             ),
           ),
           gridData: FlGridData(
             show: true,
             drawVerticalLine: false,
-            horizontalInterval: _getLeftInterval(),
-            getDrawingHorizontalLine: (value) {
-              return FlLine(
-                color: ColorsManager.getSecondaryText(
-                  context,
-                ).withValues(alpha: 0.2),
-                strokeWidth: 1,
-              );
-            },
+            horizontalInterval: leftInterval,
+            getDrawingHorizontalLine: (_) => FlLine(
+              color: secondaryText.withValues(alpha: 0.2),
+              strokeWidth: 1,
+            ),
           ),
           borderData: FlBorderData(show: false),
           barGroups: data.asMap().entries.map((entry) {
@@ -110,11 +123,11 @@ class ProgressBarChart extends StatelessWidget {
                 BarChartRodData(
                   toY: entry.value.value ?? 0,
                   gradient: LinearGradient(
-                    colors: [barColor, barColor.withOpacity(0.7)],
+                    colors: [barColor, barColor.withValues(alpha: 0.7)],
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                   ),
-                  width: _getBarWidth(),
+                  width: width,
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(4.r),
                   ),
@@ -123,105 +136,6 @@ class ProgressBarChart extends StatelessWidget {
             );
           }).toList(),
         ),
-      ),
-    );
-  }
-
-  Widget _buildBottomTitle(int index, BuildContext context) {
-    if (index < 0 || index >= data.length) return const SizedBox.shrink();
-
-    final date = data[index].date;
-    final showInterval = _getBottomTitleInterval();
-
-    if (index % showInterval != 0 && index != data.length - 1) {
-      return const SizedBox.shrink();
-    }
-
-    String dateLabel;
-    if (data.length <= 7) {
-      dateLabel = DateFormat('EEE').format(date);
-    } else if (data.length <= 30) {
-      dateLabel = DateFormat('d').format(date);
-    } else if (data.length <= 90) {
-      dateLabel = DateFormat('MMM d').format(date);
-    } else {
-      dateLabel = DateFormat('MMM').format(date);
-    }
-
-    return Padding(
-      padding: EdgeInsets.only(top: 8.h),
-      child: Text(
-        dateLabel,
-        style: TextStyle(
-          fontSize: 9.sp,
-          color: ColorsManager.getSecondaryText(context),
-        ),
-        textAlign: TextAlign.center,
-      ),
-    );
-  }
-
-  int _getBottomTitleInterval() {
-    if (data.length <= 7) return 1;
-    if (data.length <= 14) return 2;
-    if (data.length <= 30) return 5;
-    if (data.length <= 60) return 10;
-    if (data.length <= 90) return 15;
-    return 30;
-  }
-
-  double _getBarWidth() {
-    if (data.length <= 7) return 16.w;
-    if (data.length <= 14) return 12.w;
-    if (data.length <= 30) return 8.w;
-    if (data.length <= 60) return 6.w;
-    return 4.w;
-  }
-
-  double _getLeftInterval() {
-    final range = _getMaxY() - _getMinY();
-    if (range <= 50) return 10;
-    if (range <= 100) return 20;
-    if (range <= 200) return 40;
-    return 50;
-  }
-
-  double _getMinY() {
-    final values = data.map((e) => e.value ?? 0).toList();
-    if (values.isEmpty) return 0;
-    final min = values.reduce((a, b) => a < b ? a : b);
-    return (min - 10).clamp(0, double.infinity);
-  }
-
-  double _getMaxY() {
-    final values = data.map((e) => e.value ?? 0).toList();
-    if (values.isEmpty) return 100;
-    final max = values.reduce((a, b) => a > b ? a : b);
-    return max + 10;
-  }
-
-  Widget _buildEmptyState(BuildContext context) {
-    final s = S.of(context);
-    return Container(
-      height: 320.h,
-      alignment: Alignment.center,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.bar_chart,
-            size: 48.sp,
-            color: ColorsManager.getSecondaryText(context),
-          ),
-          SizedBox(height: 12.h),
-          Text(
-            s.no_data_available,
-            style: TextStyle(
-              fontSize: 14,
-              color: ColorsManager.getPrimaryText(context),
-            ),
-          ),
-        ],
       ),
     );
   }

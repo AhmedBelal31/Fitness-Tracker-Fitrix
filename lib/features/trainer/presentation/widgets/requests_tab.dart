@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/requests_tab.dart
 import 'package:fitrix/features/trainer/presentation/widgets/request_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +20,6 @@ class _RequestsTabState extends State<RequestsTab> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Load requests only once when the widget is first built
     if (!_isInitialized) {
       context.read<TrainerRequestsCubit>().loadReceivedRequests();
       _isInitialized = true;

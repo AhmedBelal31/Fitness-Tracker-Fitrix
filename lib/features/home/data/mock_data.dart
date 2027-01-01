@@ -5,7 +5,6 @@ import 'body_progress_model.dart';
 import 'dashboard_model.dart';
 
 class MockData {
-  // Mock User Dashboard
   static DashboardModel getMockUserDashboard() {
     return DashboardModel(
       userId: 'user123',
@@ -80,7 +79,6 @@ class MockData {
     );
   }
 
-  // Mock Trainees List
   static List<TraineeModel> getMockTrainees() {
     return [
       TraineeModel(
@@ -126,7 +124,6 @@ class MockData {
     ];
   }
 
-  // Mock Trainer Dashboard
   static DashboardModel getMockTrainerDashboard() {
     return DashboardModel(
       userId: 'trainer123',

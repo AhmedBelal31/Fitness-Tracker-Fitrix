@@ -1,4 +1,3 @@
-import 'package:fitrix/features/host/presentation/screens/user_host_screen.dart';
 import 'package:fitrix/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:fitrix/features/workout/presentation/screens/user_workouts_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,88 +11,8 @@ import '../../../home/presentation/screens/trainer_home_screen.dart';
 import '../../../progress/presentation/screens/user_progress_screen.dart';
 import '../../../trainer/presentation/cubits/trainees_cubit.dart';
 import '../../../trainer/presentation/screens/trainer_clients_screen.dart';
-import '../../../trainer/presentation/screens/trainer_workouts_screen.dart';
 import '../cubits/host_cubit.dart';
 
-// class TrainerHostScreen extends StatefulWidget {
-//   const TrainerHostScreen({super.key});
-//
-//   @override
-//   State<TrainerHostScreen> createState() => _TrainerHostScreenState();
-// }
-//
-// class _TrainerHostScreenState extends State<TrainerHostScreen> {
-//   int _currentIndex = 0;
-//
-//   final List<Widget> _screens = [
-//     const TrainerHomeScreen(),
-//     const TrainerTraineesScreen(),
-//     UserProgressScreen(isVisible: () => _currentIndex == 2),
-//     const UserProfileScreen(),
-//   ];
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final s = S.of(context);
-//
-//     return Scaffold(
-//       body: IndexedStack(index: _currentIndex, children: _screens),
-//       bottomNavigationBar: Container(
-//         decoration: BoxDecoration(boxShadow: ColorsManager.cardShadow),
-//         child: BottomNavigationBar(
-//           currentIndex: _currentIndex,
-//           onTap: (index) {
-//             setState(() {
-//               _currentIndex = index;
-//             });
-//           },
-//           type: BottomNavigationBarType.fixed,
-//           backgroundColor: ColorsManager.cardBackground,
-//           selectedItemColor: ColorsManager.primaryGreen,
-//           unselectedItemColor: ColorsManager.lightText,
-//           selectedFontSize: 12,
-//           unselectedFontSize: 12,
-//           elevation: 8,
-//           items: [
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.home_outlined),
-//               activeIcon: const Icon(Icons.home),
-//               label: s.home,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.people_outline),
-//               activeIcon: const Icon(Icons.people),
-//               label: s.trainees,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.fitness_center_outlined),
-//               activeIcon: const Icon(Icons.fitness_center),
-//               label: s.workouts,
-//             ),
-//             BottomNavigationBarItem(
-//               icon: const Icon(Icons.person_outline),
-//               activeIcon: const Icon(Icons.person),
-//               label: s.profile,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-// class TrainerHostScreen extends StatelessWidget {
-//   const TrainerHostScreen({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return MultiBlocProvider(
-//       providers: [BlocProvider(create: (context) => di.get<HostCubit>())],
-//       child: const UserHostScreenBody(),
-//     );
-//   }
-// }
-// Update TrainerHostScreen to use similar structure
 class TrainerHostScreen extends StatelessWidget {
   const TrainerHostScreen({super.key});
 
@@ -125,10 +44,9 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
     super.initState();
 
     _screens = [
-      const TrainerHomeScreen(), // Dashboard
-      const TrainerClientsScreen(), // Manage clients
+      const TrainerHomeScreen(),
+      const TrainerClientsScreen(),
       UserWorkoutsScreen(),
-      // const TrainerWorkoutsScreen(), // NEW: Separate workouts screen with tabs
       UserProgressScreen(isVisible: () => _currentIndex == 3),
       const UserProfileScreen(),
     ];
@@ -139,11 +57,10 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
     final s = S.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final screenWidth = MediaQuery.of(context).size.width;
-    final showText = screenWidth > 380; // Show text only on wider screens
+    final showText = screenWidth > 380;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      // body: IndexedStack(index: _currentIndex, children: _screens),
       body: _screens[_currentIndex],
       bottomNavigationBar: Container(
         color: Colors.transparent,
@@ -180,7 +97,7 @@ class _TrainerHostScreenBodyState extends State<TrainerHostScreenBody> {
                 tabBorderRadius: 25.r,
                 curve: Curves.easeInOutCubic,
                 duration: const Duration(milliseconds: 400),
-                gap: showText ? 6.w : 0, // No gap if icons only
+                gap: showText ? 6.w : 0,
                 color: isDark
                     ? ColorsManager.darkSecondaryText
                     : ColorsManager.lightSecondaryText,

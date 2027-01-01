@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/routing/routes.dart';
 import '../../../../../core/services/hive_service.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../generated/l10n.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/routing/routes.dart';
 import '../../../../notifications/presentation/cubit/notifications_cubit.dart';
 import '../../../../notifications/presentation/cubit/notifications_state.dart';
 import '../../../../notifications/presentation/widgets/notification_badge_painter.dart';
@@ -28,7 +28,6 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     )..repeat();
-
     _pulseAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
@@ -44,7 +43,7 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
   Widget build(BuildContext context) {
     final profile = HiveService().getProfile();
     final s = S.of(context);
-    var firstAndLastName =
+    final firstAndLastName =
         ((profile?.firstName?.isNotEmpty ?? false) ||
             (profile?.lastName?.isNotEmpty ?? false))
         ? '${profile?.firstName ?? ""} ${profile?.lastName ?? ""}'.trim()
@@ -87,14 +86,20 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
               ],
             ),
           ),
-          // Notification Bell Icon
-          _buildNotificationBell(context),
+          _HomeNotificationBell(pulseAnimation: _pulseAnimation),
         ],
       ),
     );
   }
+}
 
-  Widget _buildNotificationBell(BuildContext context) {
+class _HomeNotificationBell extends StatelessWidget {
+  final Animation<double> pulseAnimation;
+
+  const _HomeNotificationBell({required this.pulseAnimation});
+
+  @override
+  Widget build(BuildContext context) {
     return BlocBuilder<NotificationsCubit, NotificationsState>(
       builder: (context, state) {
         final unreadCount = state is NotificationsLoaded
@@ -110,11 +115,8 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
           },
           child: GestureDetector(
             onTap: () async {
-              // Navigate to notifications
               await Navigator.pushNamed(context, Routes.notifications);
-
-              // Refresh count when returning
-              if (mounted) {
+              if (context.mounted) {
                 context.read<NotificationsCubit>().fetchUnreadCount();
               }
             },
@@ -128,7 +130,7 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
                   BoxShadow(
                     color: ColorsManager.getPrimaryGreen(
                       context,
-                    ).withOpacity(hasUnread ? 0.3 : 0.1),
+                    ).withValues(alpha: hasUnread ? 0.3 : 0.1),
                     blurRadius: hasUnread ? 12 : 8,
                     offset: const Offset(0, 4),
                   ),
@@ -152,32 +154,34 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
                     Positioned(
                       top: 6.h,
                       right: 6.w,
-                      child: AnimatedBuilder(
-                        animation: _pulseAnimation,
-                        builder: (context, child) {
-                          return CustomPaint(
-                            size: Size(18.w, 18.h),
-                            painter: NotificationBadgePainter(
-                              badgeColor: ColorsManager.error,
-                              glowColor: ColorsManager.error,
-                              animate: true,
-                              animationValue: _pulseAnimation.value,
-                            ),
-                            child: Container(
-                              width: 18.w,
-                              height: 18.h,
-                              alignment: Alignment.center,
-                              child: Text(
-                                unreadCount > 9 ? '9+' : '$unreadCount',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: unreadCount > 9 ? 9.sp : 10.sp,
-                                  fontWeight: FontWeight.bold,
+                      child: RepaintBoundary(
+                        child: AnimatedBuilder(
+                          animation: pulseAnimation,
+                          builder: (context, _) {
+                            return CustomPaint(
+                              size: Size(18.w, 18.h),
+                              painter: NotificationBadgePainter(
+                                badgeColor: ColorsManager.error,
+                                glowColor: ColorsManager.error,
+                                animate: true,
+                                animationValue: pulseAnimation.value,
+                              ),
+                              child: Container(
+                                width: 18.w,
+                                height: 18.h,
+                                alignment: Alignment.center,
+                                child: Text(
+                                  unreadCount > 9 ? '9+' : '$unreadCount',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: unreadCount > 9 ? 9.sp : 10.sp,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ),
                 ],
