@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import '../../../../core/networking/dio_helper.dart';
 import '../../../../core/networking/error/failures.dart';
-import '../../data/models/trainee_data.dart';
-import '../../data/models/trainee_progress_data.dart';
-import '../../data/models/trainer_dashboard_data.dart';
-import '../../data/models/trainer_request.dart';
-import '../../data/models/user_dto.dart';
-import '../../data/models/workout_session_res.dart';
-import 'trainer_repository.dart';
+import '../models/trainee_data.dart';
+import '../models/trainee_progress_data.dart';
+import '../models/trainer_dashboard_data.dart';
+import '../models/trainer_request.dart';
+import '../models/user_dto.dart';
+import '../models/workout_session_res.dart';
+import '../../domain/repositories/trainer_repository.dart';
 
 class TrainerRepositoryImpl implements TrainerRepository {
   final ApiService _apiService;

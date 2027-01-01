@@ -3,11 +3,11 @@ import 'package:dio/dio.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
 import '../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/error/failures.dart';
-import '../../data/models/section_model.dart';
-import '../../data/models/exercise_model.dart';
-import '../../data/models/custom_exercise_request.dart';
-import '../../data/models/section_group_model.dart';
-import 'exercise_repository.dart';
+import '../models/section_model.dart';
+import '../models/exercise_model.dart';
+import '../models/custom_exercise_request.dart';
+import '../models/section_group_model.dart';
+import '../../domain/repositories/exercise_repository.dart';
 
 class ExerciseRepositoryImpl implements ExerciseRepository {
   final ApiService _apiService;

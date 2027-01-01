@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import '../../../core/helpers/repository_helper.dart';
-import '../../../core/networking/api_constants.dart';
-import '../../../core/networking/dio_helper.dart';
-import '../../../core/networking/error/failures.dart';
-import '../data/dashboard_model.dart';
-import '../data/trainee_model.dart';
-import 'home_repository.dart';
+import '../../../../core/helpers/repository_helper.dart';
+import '../../../../core/networking/api_constants.dart';
+import '../../../../core/networking/dio_helper.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../dashboard_model.dart';
+import '../trainee_model.dart';
+import '../../domain/home_repository.dart';
 
 class HomeRepositoryImpl extends RepositoryHelper implements HomeRepository {
   final ApiService _dioClient;

@@ -1,5 +1,5 @@
 import '../../../features/trainer/domain/repositories/trainer_repository.dart';
-import '../../../features/trainer/domain/repositories/trainer_repository_impl.dart';
+import '../../../features/trainer/data/repositories/trainer_repository_impl.dart';
 import '../../../features/trainer/presentation/cubits/trainee_details_cubit.dart';
 import '../../../features/trainer/presentation/cubits/trainee_progress_cubit.dart';
 import '../../../features/trainer/presentation/cubits/trainees_cubit.dart';

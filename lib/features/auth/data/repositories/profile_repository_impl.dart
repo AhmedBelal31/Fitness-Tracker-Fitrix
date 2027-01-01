@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import '../../../../../core/common_ui/widgets/app_logger.dart';
-import '../../../../../core/helpers/repository_helper.dart';
-import '../../../../../core/networking/api_constants.dart';
-import '../../../../../core/networking/dio_helper.dart';
-import '../../../../../core/networking/error/failures.dart';
-import '../../../data/models/login_profile_model.dart';
-import '../../../data/models/params/complete_profile_params.dart';
-import '../../../data/models/params/reset_password_request_params.dart';
-import '../../../data/models/params/update_profile_params.dart';
-import 'profile_repository.dart';
+import '../../../../core/common_ui/widgets/app_logger.dart';
+import '../../../../core/helpers/repository_helper.dart';
+import '../../../../core/networking/api_constants.dart';
+import '../../../../core/networking/dio_helper.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../models/login_profile_model.dart';
+import '../models/params/complete_profile_params.dart';
+import '../models/params/reset_password_request_params.dart';
+import '../models/params/update_profile_params.dart';
+import '../../domain/repositories/profile_repository/profile_repository.dart';
 
 class ProfileRepositoryImpl extends RepositoryHelper
     implements ProfileRepository {

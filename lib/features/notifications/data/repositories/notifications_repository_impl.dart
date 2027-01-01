@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import '../../../core/helpers/repository_helper.dart';
-import '../../../core/networking/dio_helper.dart';
-import '../../../core/networking/error/failures.dart';
-import '../data/models/notification_model.dart';
-import 'repository.dart';
+import '../../../../core/helpers/repository_helper.dart';
+import '../../../../core/networking/dio_helper.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../models/notification_model.dart';
+import '../../domain/repository.dart';
 
 class NotificationsRepositoryImpl extends RepositoryHelper
     implements NotificationsRepository {

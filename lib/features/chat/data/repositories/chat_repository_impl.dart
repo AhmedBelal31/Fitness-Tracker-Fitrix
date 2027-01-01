@@ -4,8 +4,8 @@ import '../../../../core/common_ui/widgets/app_logger.dart';
 import '../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/dio_helper.dart';
 import '../../../../core/networking/error/failures.dart';
-import '../../data/models/chat_conversation.dart';
-import '../../data/models/chat_message.dart';
+import '../models/chat_conversation.dart';
+import '../models/chat_message.dart';
 import '../../domain/repositories/chat_repository.dart';
 
 class ChatRepositoryImpl implements ChatRepository {

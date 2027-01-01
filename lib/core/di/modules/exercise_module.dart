@@ -1,5 +1,5 @@
 import '../../../features/exercises/domain/repositories/exercise_repository.dart';
-import '../../../features/exercises/domain/repositories/exercise_repository_impl.dart';
+import '../../../features/exercises/data/repositories/exercise_repository_impl.dart';
 import '../../../features/exercises/presentation/cubit/custom_exercises_cubit.dart';
 import '../../../features/exercises/presentation/cubit/exercises_cubit.dart';
 import '../../../features/exercises/presentation/cubit/sections_cubit.dart';

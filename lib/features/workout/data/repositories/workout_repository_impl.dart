@@ -4,8 +4,8 @@ import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
 import '../../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/error/failures.dart';
-import '../../data/workout_session_model.dart';
-import 'workout_repository.dart';
+import '../workout_session_model.dart';
+import '../../domain/repositories/workout_repository.dart';
 
 class WorkoutRepositoryImpl implements WorkoutRepository {
   final ApiService apiService;

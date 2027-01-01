@@ -6,11 +6,11 @@ import 'package:fitrix/core/networking/api_constants.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
 import 'package:fitrix/core/networking/error/failures.dart';
 import 'package:fitrix/core/networking/token_manager.dart';
-import '../../../data/models/login_response_model.dart';
-import '../../../data/models/params/login_params.dart';
-import '../../../data/models/params/register_params.dart';
-import '../../../data/models/user_model.dart';
-import 'auth_repository.dart';
+import '../models/login_response_model.dart';
+import '../models/params/login_params.dart';
+import '../models/params/register_params.dart';
+import '../models/user_model.dart';
+import '../../domain/repositories/auth_repositories/auth_repository.dart';
 
 class AuthRepositoryImpl extends RepositoryHelper implements AuthRepository {
   final ApiService _apiService;

@@ -4,8 +4,8 @@ import 'package:fitrix/core/helpers/repository_helper.dart';
 import 'package:fitrix/core/networking/api_constants.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
 import 'package:fitrix/core/networking/error/failures.dart';
-import '../data/achievements_models.dart';
-import 'achievements_repository.dart';
+import '../achievements_models.dart';
+import '../../domain/achievements_repository.dart';
 
 class AchievementsRepositoryImpl extends RepositoryHelper
     implements AchievementsRepository {

@@ -2,12 +2,12 @@ import 'package:dartz/dartz.dart';
 import 'package:fitrix/core/helpers/repository_helper.dart';
 import 'package:fitrix/core/networking/api_constants.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
-import '../../../core/networking/error/failures.dart';
-import '../../exercises/data/models/exercise_progress_response.dart';
-import '../data/models/measurement_chart_models.dart';
-import '../data/models/progress_models.dart';
-import '../data/models/statistics_model.dart';
-import 'progress_repository.dart';
+import '../../../../core/networking/error/failures.dart';
+import '../../../exercises/data/models/exercise_progress_response.dart';
+import '../models/measurement_chart_models.dart';
+import '../models/progress_models.dart';
+import '../models/statistics_model.dart';
+import '../../domain/progress_repository.dart';
 
 class ProgressRepositoryImpl extends RepositoryHelper
     implements ProgressRepository {

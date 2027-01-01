@@ -5,8 +5,8 @@ import '../../../../core/helpers/repository_helper.dart';
 import '../../../../core/networking/dio_helper.dart';
 import '../../../../core/networking/error/failures.dart';
 import '../../../../core/networking/api_constants.dart';
-import '../../data/trainer.dart';
-import 'user_requests_repository.dart';
+import '../trainer.dart';
+import '../../domain/repo/user_requests_repository.dart';
 
 class UserRequestsRepositoryImpl extends RepositoryHelper
     implements UserRequestsRepository {

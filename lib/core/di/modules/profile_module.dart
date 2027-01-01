@@ -1,6 +1,6 @@
 import 'package:fitrix/core/networking/dio_helper.dart';
 import '../../../features/auth/domain/repositories/profile_repository/profile_repository.dart';
-import '../../../features/auth/domain/repositories/profile_repository/profile_repository_impl.dart';
+import '../../../features/auth/data/repositories/profile_repository_impl.dart';
 import '../../../features/auth/presentation/cubits/profile_cubit/complete_profile_cubit.dart';
 import '../../../features/profile/presentation/cubits/delete_account_cubit/delete_account_cubit.dart';
 import '../../../features/profile/presentation/cubits/notifications_cubit/notifications_cubit.dart';

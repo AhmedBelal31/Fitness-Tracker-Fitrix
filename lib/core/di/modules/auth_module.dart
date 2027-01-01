@@ -3,7 +3,7 @@ import 'package:fitrix/core/networking/token_manager.dart';
 import 'package:fitrix/core/services/hive_service.dart';
 import 'package:fitrix/features/auth/domain/repositories/profile_repository/profile_repository.dart';
 import '../../../features/auth/domain/repositories/auth_repositories/auth_repository.dart';
-import '../../../features/auth/domain/repositories/auth_repositories/auth_repository_impl.dart';
+import '../../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../../features/auth/presentation/cubits/auth_check/auth_check_cubit.dart';
 import '../../../features/auth/presentation/cubits/forget_password/forgot_password_cubit.dart';
 import '../../../features/auth/presentation/cubits/login/login_cubit.dart';

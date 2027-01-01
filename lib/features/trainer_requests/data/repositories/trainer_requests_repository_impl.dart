@@ -4,7 +4,7 @@ import '../../../../core/helpers/repository_helper.dart';
 import '../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/dio_helper.dart';
 import '../../../../core/networking/error/failures.dart';
-import '../../data/models/trainee_request_model.dart';
+import '../models/trainee_request_model.dart';
 import '../../domain/repository/trainer_requests_repository.dart';
 
 class TrainerRequestsRepositoryImpl extends RepositoryHelper
