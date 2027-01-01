@@ -16,7 +16,6 @@ class SoundService {
     return _instance!;
   }
 
-  /// Initialize sound service and load settings
   Future<void> init() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -27,17 +26,14 @@ class SoundService {
     }
   }
 
-  /// Check if sound is enabled
   bool get isSoundEnabled => _soundEnabled;
 
-  /// Enable or disable sound
   Future<void> setSoundEnabled(bool enabled) async {
     try {
       _soundEnabled = enabled;
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_soundEnabledKey, enabled);
 
-      // Stop any playing sound when disabled
       if (!enabled) {
         await stopSound();
       }
@@ -48,7 +44,6 @@ class SoundService {
     }
   }
 
-  /// Play a sound from assets
   Future<void> playSound(String assetPath, {double volume = 1.0}) async {
     if (!_soundEnabled) {
       AppLogger.d('🔇 Sound disabled - skipping: $assetPath');
@@ -56,7 +51,6 @@ class SoundService {
     }
 
     try {
-      // Create new player for this sound
       _audioPlayer = AudioPlayer();
       await _audioPlayer!.setAsset(assetPath);
       await _audioPlayer!.setVolume(volume);
@@ -64,7 +58,6 @@ class SoundService {
 
       AppLogger.d('🔊 Playing sound: $assetPath');
 
-      // Auto-dispose after playback
       _audioPlayer!.playerStateStream.listen((state) {
         if (state.processingState == ProcessingState.completed) {
           _audioPlayer?.dispose();
@@ -76,7 +69,6 @@ class SoundService {
     }
   }
 
-  /// Stop currently playing sound
   Future<void> stopSound() async {
     try {
       if (_audioPlayer != null) {
@@ -90,7 +82,6 @@ class SoundService {
     }
   }
 
-  /// Dispose all resources
   Future<void> dispose() async {
     await stopSound();
   }
