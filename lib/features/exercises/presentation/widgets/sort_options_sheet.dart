@@ -23,7 +23,6 @@ void showSortOptionsSheet({
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Handle bar
           Container(
             width: 40.w,
             height: 4.h,
@@ -36,7 +35,6 @@ void showSortOptionsSheet({
             ),
           ),
 
-          // Title
           Text(
             s.sort_by,
             style: TextStyle(
@@ -47,7 +45,6 @@ void showSortOptionsSheet({
           ),
           SizedBox(height: 20.h),
 
-          // Sort options
           _buildSortOption(
             ctx,
             Icons.sort_by_alpha,

@@ -58,23 +58,19 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
       );
 
       if (response.statusCode == 200) {
-        // ✅ FIX: API returns {exercise: [], customExercise: []}
         final Map<String, dynamic> data = response.data as Map<String, dynamic>;
 
         final List<dynamic> exerciseList = data['exercise'] ?? [];
         final List<dynamic> customExerciseList = data['customExercise'] ?? [];
 
-        // Combine both lists
         final allExercises = <ExerciseModel>[];
 
-        // Add general exercises
         for (var json in exerciseList) {
           allExercises.add(
             ExerciseModel.fromJson(json as Map<String, dynamic>),
           );
         }
 
-        // Add custom exercises
         for (var json in customExerciseList) {
           allExercises.add(
             ExerciseModel.fromJson(json as Map<String, dynamic>),
@@ -95,8 +91,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
       return Left(ServerFailure('Unexpected error: ${e.toString()}'));
     }
   }
-
-  // @override
 
   @override
   Future<Either<Failure, List<ExerciseModel>>> getCustomExercises({
@@ -237,7 +231,6 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
     }
   }
 
-  // exercise_repository_impl.dart
   @override
   Future<Either<Failure, bool>> deleteCustomExercise(String exerciseId) async {
     try {
@@ -249,12 +242,10 @@ class ExerciseRepositoryImpl implements ExerciseRepository {
       if (response.statusCode == 200 || response.statusCode == 204) {
         return const Right(true);
       } else if (response.statusCode == 400) {
-        // Extract specific error message from API response
         final errorData = response.data;
         if (errorData != null && errorData is Map) {
           final errors = errorData['errors'];
           if (errors != null && errors is Map) {
-            // Get first error message
             final firstError = errors.values.first;
             if (firstError is List && firstError.isNotEmpty) {
               return Left(ServerFailure(firstError.first.toString()));

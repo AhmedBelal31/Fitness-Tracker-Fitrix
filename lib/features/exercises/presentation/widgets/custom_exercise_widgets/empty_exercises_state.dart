@@ -23,9 +23,8 @@ class EmptyExercisesState extends StatelessWidget {
     return TweenAnimationBuilder(
       duration: const Duration(milliseconds: 800),
       tween: Tween<double>(begin: 0, end: 1),
-      curve: Curves.easeOutCubic, // Changed from elasticOut to easeOutCubic
+      curve: Curves.easeOutCubic,
       builder: (context, double value, child) {
-        // Clamp opacity to valid range
         final clampedOpacity = value.clamp(0.0, 1.0);
 
         return Opacity(
@@ -60,14 +59,11 @@ class EmptyExercisesState extends StatelessWidget {
     return TweenAnimationBuilder(
       duration: const Duration(milliseconds: 1000),
       tween: Tween<double>(begin: 0, end: 1),
-      curve: Curves.easeOutBack, // Changed from elasticOut to easeOutBack
+      curve: Curves.easeOutBack,
       builder: (context, double value, child) {
         return Transform.rotate(
           angle: (1 - value) * 0.5,
-          child: Transform.scale(
-            scale: value.clamp(0.0, 1.0), // Clamp scale value
-            child: child,
-          ),
+          child: Transform.scale(scale: value.clamp(0.0, 1.0), child: child),
         );
       },
       child: Container(
@@ -108,10 +104,7 @@ class EmptyExercisesState extends StatelessWidget {
       tween: Tween<double>(begin: 0, end: 1),
       curve: Curves.easeOutBack,
       builder: (context, double value, child) {
-        return Transform.scale(
-          scale: value.clamp(0.8, 1.0), // Clamp scale value
-          child: child,
-        );
+        return Transform.scale(scale: value.clamp(0.8, 1.0), child: child);
       },
       child: ElevatedButton.icon(
         onPressed: onCreateTap,
@@ -136,10 +129,7 @@ class EmptyExercisesState extends StatelessWidget {
       tween: Tween<double>(begin: 0, end: 1),
       curve: Curves.easeOutBack,
       builder: (context, double value, child) {
-        return Transform.scale(
-          scale: value.clamp(0.8, 1.0), // Clamp scale value
-          child: child,
-        );
+        return Transform.scale(scale: value.clamp(0.8, 1.0), child: child);
       },
       child: ElevatedButton.icon(
         onPressed: onClearFilters,

@@ -8,7 +8,6 @@ class SectionAppBarPatternPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
 
-    // Draw diagonal lines pattern
     for (double i = -size.height; i < size.width + size.height; i += 25) {
       canvas.drawLine(
         Offset(i, 0),
@@ -17,7 +16,6 @@ class SectionAppBarPatternPainter extends CustomPainter {
       );
     }
 
-    // Draw some dots for extra detail
     final dotPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.05)
       ..style = PaintingStyle.fill;

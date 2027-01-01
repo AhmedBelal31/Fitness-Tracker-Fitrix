@@ -9,7 +9,6 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
 
   CustomExercisesCubit(this._repository) : super(CustomExercisesInitial());
 
-  /// Load all custom exercises with optional difficulty filter
   Future<void> loadCustomExercises({String? difficulty}) async {
     emit(CustomExercisesLoading());
 
@@ -21,7 +20,6 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
     );
   }
 
-  /// Create a new custom exercise
   Future<void> createCustomExercise(CreateCustomExerciseRequest request) async {
     emit(CustomExercisesCreating());
 
@@ -31,12 +29,10 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
       exercise,
     ) {
       emit(CustomExerciseCreated(exercise));
-      // Reload list after creation
       loadCustomExercises();
     });
   }
 
-  /// Update an existing custom exercise
   Future<void> updateCustomExercise({
     required String exerciseId,
     required String sectionId,
@@ -51,14 +47,11 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
     result.fold((failure) => emit(CustomExercisesError(failure.errorMessage)), (
       _,
     ) {
-      // Reload list after update
       loadCustomExercises();
     });
   }
 
-  /// Delete a custom exercise
   Future<void> deleteCustomExercise(String exerciseId) async {
-    // Preserve current exercises during deletion
     List<ExerciseModel> currentExercises = [];
 
     if (state is CustomExercisesLoaded) {
@@ -73,7 +66,6 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
 
     result.fold(
       (failure) {
-        // Keep the list visible when deletion fails
         emit(
           CustomExercisesError(
             failure.errorMessage,
@@ -82,7 +74,6 @@ class CustomExercisesCubit extends Cubit<CustomExercisesState> {
         );
       },
       (_) {
-        // Only reload on successful deletion
         loadCustomExercises();
       },
     );
