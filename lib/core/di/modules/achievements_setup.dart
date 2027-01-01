@@ -8,5 +8,5 @@ void setupAchievementsModule() {
     () => AchievementsRepositoryImpl(di()),
   );
 
-  di.registerLazySingleton(() => AchievementsCubit(di()));
+  di.registerFactory(() => AchievementsCubit(di()));
 }

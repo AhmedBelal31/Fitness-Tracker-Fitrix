@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../generated/l10n.dart';
 import '../theming/app_colors.dart';
 
 class SnackBarManager {
@@ -55,6 +56,7 @@ class SnackBarManager {
     required IconData icon,
     String? actionLabel,
   }) {
+    if (!context.mounted) return;
     final now = DateTime.now();
 
     if (_lastMessage == message &&
@@ -66,9 +68,12 @@ class SnackBarManager {
     _lastMessage = message;
     _lastShownTime = now;
 
-    ScaffoldMessenger.of(context).clearSnackBars();
+    final messenger = ScaffoldMessenger.of(context);
+    final dismissLabel =
+        actionLabel ?? S.maybeOf(context)?.dismiss ?? 'Dismiss';
+    messenger.clearSnackBars();
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    messenger.showSnackBar(
       SnackBar(
         content: Row(
           children: [
@@ -94,10 +99,10 @@ class SnackBarManager {
         margin: EdgeInsets.only(bottom: 20.h, left: 16.w, right: 16.w),
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
-          label: actionLabel ?? 'Dismiss',
+          label: dismissLabel,
           textColor: ColorsManager.white,
           onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            messenger.hideCurrentSnackBar();
             _lastMessage = null;
             _lastShownTime = null;
           },

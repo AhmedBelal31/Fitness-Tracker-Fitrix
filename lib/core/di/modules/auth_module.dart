@@ -29,7 +29,7 @@ void setupAuthModule() {
     () => ForgotPasswordCubit(di<AuthRepository>()),
   );
 
-  di.registerLazySingleton<ChangePasswordCubit>(
+  di.registerFactory<ChangePasswordCubit>(
     () => ChangePasswordCubit(di<ProfileRepository>()),
   );
 }

@@ -23,7 +23,7 @@ void setupProfileModule() {
     () => DeleteAccountCubit(di<ProfileRepository>()),
   );
 
-  di.registerLazySingleton<NotificationsCubit>(
+  di.registerFactory<NotificationsCubit>(
     () => NotificationsCubit(di<NotificationService>()),
   );
 

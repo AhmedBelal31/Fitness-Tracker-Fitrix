@@ -13,12 +13,21 @@ import '../widgets/records/records_loading_state.dart';
 import '../widgets/records/records_stats_summary.dart';
 
 class AllRecordsScreen extends StatelessWidget {
-  const AllRecordsScreen({super.key});
+  final AchievementsCubit? cubit;
+
+  const AllRecordsScreen({super.key, this.cubit});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: di<AchievementsCubit>(),
+    final providedCubit = cubit;
+    if (providedCubit != null) {
+      return BlocProvider.value(
+        value: providedCubit,
+        child: const _AllRecordsView(),
+      );
+    }
+    return BlocProvider(
+      create: (_) => di<AchievementsCubit>()..loadAchievements(),
       child: const _AllRecordsView(),
     );
   }

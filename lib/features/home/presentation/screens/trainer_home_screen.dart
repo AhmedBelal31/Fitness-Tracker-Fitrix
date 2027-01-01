@@ -22,8 +22,8 @@ class TrainerHomeScreen extends StatelessWidget {
           create: (_) => di.get<TrainerDashboardCubit>()..loadDashboard(),
         ),
         BlocProvider(create: (_) => di.get<SectionsCubit>()..loadSections()),
-        BlocProvider(
-          create: (_) => di.get<NotificationsCubit>()..fetchUnreadCount(),
+        BlocProvider.value(
+          value: di.get<NotificationsCubit>()..fetchUnreadCount(),
         ),
       ],
       child: const TrainerHomeScreenBody(),

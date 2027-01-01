@@ -52,12 +52,17 @@ class UserHomeRecords extends StatelessWidget {
                 UserHomeSectionHeader(
                   title: s.personal_records,
                   onSeeAll: _shouldShowSeeAll(state)
-                      ? () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const AllRecordsScreen(),
-                          ),
-                        )
+                      ? () {
+                          final achievementsCubit = context
+                              .read<AchievementsCubit>();
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  AllRecordsScreen(cubit: achievementsCubit),
+                            ),
+                          );
+                        }
                       : null,
                 ),
                 SizedBox(height: 16.h),
