@@ -1,4 +1,3 @@
-// Trainee Model
 class TraineeModel {
   final String traineeId;
   final String fullName;

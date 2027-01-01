@@ -87,7 +87,6 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
               ],
             ),
           ),
-          // Notification Bell Icon
           _buildNotificationBell(context),
         ],
       ),
@@ -110,10 +109,8 @@ class _UserHomeHeaderState extends State<UserHomeHeader>
           },
           child: GestureDetector(
             onTap: () async {
-              // Navigate to notifications
               await Navigator.pushNamed(context, Routes.notifications);
 
-              // Refresh count when returning
               if (context.mounted) {
                 context.read<NotificationsCubit>().fetchUnreadCount();
               }

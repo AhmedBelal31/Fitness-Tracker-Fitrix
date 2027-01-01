@@ -33,7 +33,6 @@ class AchievementsRepositoryImpl implements AchievementsRepository {
     }
   }
 
-  // Handle HTTP Status Codes
   Failure _handleStatusCode(int statusCode) {
     switch (statusCode) {
       case 400:
@@ -86,7 +85,6 @@ class AchievementsRepositoryImpl implements AchievementsRepository {
     }
   }
 
-  // Handle DioException
   Failure _handleDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:

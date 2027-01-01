@@ -9,7 +9,6 @@ import '../data/dashboard_model.dart';
 import '../data/trainee_model.dart';
 import 'home_repository.dart';
 
-// Repository Implementation
 class HomeRepositoryImpl implements HomeRepository {
   final ApiService _dioClient;
   final S _locale = S.current;
@@ -79,7 +78,6 @@ class HomeRepositoryImpl implements HomeRepository {
     }
   }
 
-  // Handle HTTP Status Codes
   Failure _handleStatusCode(int statusCode) {
     switch (statusCode) {
       case 400:
@@ -132,7 +130,6 @@ class HomeRepositoryImpl implements HomeRepository {
     }
   }
 
-  // Handle DioException
   Failure _handleDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:

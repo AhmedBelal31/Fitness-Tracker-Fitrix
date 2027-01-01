@@ -7,7 +7,6 @@ class HomeCubit extends Cubit<HomeState> {
 
   HomeCubit(this._repository) : super(const HomeInitial());
 
-  /// Load User Dashboard
   Future<void> loadUserDashboard() async {
     emit(const HomeLoading());
 
@@ -18,7 +17,6 @@ class HomeCubit extends Cubit<HomeState> {
     ) {
       if (dashboard.recentWorkouts == null ||
           dashboard.recentWorkouts!.isEmpty) {
-        // Dashboard loaded but no workout
         emit(HomeLoaded(dashboard));
       } else {
         emit(HomeLoaded(dashboard));
@@ -26,7 +24,6 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
-  /// Load Trainees (for Trainers)
   Future<void> loadTrainees() async {
     emit(const HomeLoading());
 
@@ -41,9 +38,7 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
-  /// Refresh Dashboard (for pull-to-refresh)
   Future<void> refreshDashboard() async {
-    // Keep current data visible while refreshing
     if (state is HomeLoaded) {
       final currentDashboard = (state as HomeLoaded).dashboard;
       emit(HomeRefreshing(currentDashboard: currentDashboard));
@@ -59,9 +54,7 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  /// Refresh Trainees (for pull-to-refresh)
   Future<void> refreshTrainees() async {
-    // Keep current data visible while refreshing
     if (state is TraineesLoaded) {
       final currentTrainees = (state as TraineesLoaded).trainees;
       emit(HomeRefreshing(currentTrainees: currentTrainees));
@@ -80,7 +73,6 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
-  /// Generic refresh method
   void refresh() {
     if (state is HomeLoaded || state is HomeRefreshing) {
       loadUserDashboard();
@@ -89,12 +81,10 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  /// Reset to initial state
   void reset() {
     emit(const HomeInitial());
   }
 
-  /// Load specific trainee dashboard
   Future<void> loadTraineeDashboard(String traineeId) async {
     emit(const HomeLoading());
 

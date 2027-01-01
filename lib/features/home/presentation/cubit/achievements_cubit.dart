@@ -7,7 +7,6 @@ class AchievementsCubit extends Cubit<AchievementsState> {
 
   AchievementsCubit(this._repository) : super(const AchievementsInitial());
 
-  /// Load Achievements
   Future<void> loadAchievements() async {
     emit(const AchievementsLoading());
 
@@ -25,9 +24,7 @@ class AchievementsCubit extends Cubit<AchievementsState> {
     });
   }
 
-  /// Refresh Achievements (for pull-to-refresh)
   Future<void> refreshAchievements() async {
-    // Keep current data visible while refreshing
     if (state is AchievementsLoaded) {
       final currentAchievements = (state as AchievementsLoaded).achievements;
       emit(AchievementsRefreshing(currentAchievements));
@@ -49,7 +46,6 @@ class AchievementsCubit extends Cubit<AchievementsState> {
     });
   }
 
-  /// Reset to initial state
   void reset() {
     emit(const AchievementsInitial());
   }

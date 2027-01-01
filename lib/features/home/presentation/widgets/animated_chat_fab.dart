@@ -23,7 +23,6 @@ class _AnimatedChatFABState extends State<AnimatedChatFAB>
   void initState() {
     super.initState();
 
-    // Scale animation for entrance
     _scaleController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
@@ -33,7 +32,6 @@ class _AnimatedChatFABState extends State<AnimatedChatFAB>
       CurvedAnimation(parent: _scaleController, curve: Curves.elasticOut),
     );
 
-    // Pulse animation for attention
     _pulseController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,

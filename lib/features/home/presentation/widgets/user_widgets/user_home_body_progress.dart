@@ -31,12 +31,7 @@ class UserHomeBodyProgress extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          UserHomeSectionHeader(
-            title: s.body_progress,
-            onSeeAll: () {
-              // Navigate to full progress screen
-            },
-          ),
+          UserHomeSectionHeader(title: s.body_progress, onSeeAll: () {}),
           SizedBox(height: 16.h),
           Container(
             padding: EdgeInsets.all(16.w),

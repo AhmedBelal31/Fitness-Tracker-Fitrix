@@ -35,7 +35,6 @@ class WelcomeHeader extends StatelessWidget {
   }
 
   String _getMotivationalQuote(S s) {
-    // Get a quote based on day of the month for variety
     final quoteIndex = (DateTime.now().day % 8) + 1;
 
     switch (quoteIndex) {

@@ -9,17 +9,14 @@ abstract class HomeState extends Equatable {
   List<Object?> get props => [];
 }
 
-// Initial State
 class HomeInitial extends HomeState {
   const HomeInitial();
 }
 
-// Loading State
 class HomeLoading extends HomeState {
   const HomeLoading();
 }
 
-// User Dashboard Loaded State
 class HomeLoaded extends HomeState {
   final DashboardModel dashboard;
 
@@ -29,7 +26,6 @@ class HomeLoaded extends HomeState {
   List<Object?> get props => [dashboard];
 }
 
-// Trainees Loaded State (for Trainers)
 class TraineesLoaded extends HomeState {
   final List<TraineeModel> trainees;
 
@@ -39,7 +35,6 @@ class TraineesLoaded extends HomeState {
   List<Object?> get props => [trainees];
 }
 
-// Error State
 class HomeError extends HomeState {
   final String message;
 
@@ -49,7 +44,6 @@ class HomeError extends HomeState {
   List<Object?> get props => [message];
 }
 
-// Refreshing State (for pull-to-refresh without blocking UI)
 class HomeRefreshing extends HomeState {
   final DashboardModel? currentDashboard;
   final List<TraineeModel>? currentTrainees;
@@ -60,7 +54,6 @@ class HomeRefreshing extends HomeState {
   List<Object?> get props => [currentDashboard, currentTrainees];
 }
 
-// Empty State
 class HomeEmpty extends HomeState {
   final String message;
 
