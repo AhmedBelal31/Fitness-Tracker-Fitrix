@@ -30,6 +30,18 @@ Every refactoring step is executed one spec at a time following `.agents/rules/d
 | `SPEC-13` | User Requests (`features/user_requests`) | 15 | `[x]` | Cleared all 42 analyzer issues (22 `withOpacity`, 19 unused/duplicate imports, missing `@override`), added `user_requests_models_test.dart`. |
 
 ## Progress Tracker
-- **Completed**: `.agents/` Setup + `SPEC-00` through `SPEC-13` (**14 / 14 specs closed — All Specs Complete**)
-- **Next Up**: None (all baseline specs verified, tested, committed, and pushed)
-- **Remaining**: 0 specs remaining (incremental widget/style modularization and deeper widget tests can continue per feature branch as needed)
+- **Completed**: Phase 0 (`.agents/` Setup) + Phase 1 (`SPEC-00` through `SPEC-13`, 14 / 14 specs closed) + Phase 2 (Production Hardening, Security, SOLID & Performance Refactoring Waves 1–7)
+- **Next Up**: None (all baseline & Phase 2 hardening waves verified, tested, committed, and pushed)
+- **Remaining**: Optional incremental UI polish (legacy `Colors.*` / `isDark ?` multi-theme token migration & remaining `>150`-line file splits)
+
+## Phase 2 — Production Hardening, Security, SOLID & Performance Waves
+
+| Wave | Commit | Status | Summary |
+| --- | --- | :---: | --- |
+| Wave 1 | `9d9fe2b` | `[x]` | Fixed `AuthInterceptor.onResponse` 401 refresh bug (under `validateStatus < 500`), refactored `ApiService` DI & hardened `PrettyDioLogger`, bounded `NTP.now()` timeout, registered core singletons in DI, extracted `FirebaseTokenService`, fixed `NotificationService` daily cancel ID bug & listener leak/dispose, cleared SignalR handlers on disconnect, unified `ApiEndpoints.serverBaseUrl`, removed duplicate `ServerFailureWithFields`, hardened `AndroidManifest.xml` (`allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`). |
+| Wave 2 | `4fd8432` | `[x]` | Eliminated all 197 raw/PII `dev.log`/`log`/`print` calls across `lib/`, added `AuthRepository.refreshSession()`, refactored `AuthRepositoryImpl` to extend `RepositoryHelper`, decoupled `AuthCheckCubit` from `Dio`, added `auth_check_cubit_test.dart`. |
+| Wave 3 | `c93b4a6` | `[x]` | Fixed singleton Cubit lifecycle crashes (`ChangePasswordCubit`, profile `NotificationsCubit`, `AchievementsCubit` -> `registerFactory`), fixed `TrainerHomeScreen` & `Routes.selectSection` provider leaks, hardened `AppRouter` with `_readArg<T>` fallback to `ErrorScreen`, hardened `SnackBarManager` (`context.mounted` + localized dismiss label), added `app_router_test.dart`. |
+| Wave 4 | `f8f098f` | `[x]` | Added pure-Dart `CancelSignal` + `CancelSignalDioX` + `SafeEmitMixin` (`cancelToken`, `cancelSignal`, `nextRequestId`, `isCurrentRequest`, `safeEmit`, `close`), added `Equatable` to all 11 Cubit state files, hardened all async Cubits with `isClosed`/stale-response/duplicate-submit/`CancelledFailure` guards, added `cubit_safety_mixin_test.dart` & `chat_cubit_test.dart`. |
+| Wave 5 | `7ee2fe6` | `[x]` | Moved all 12 `*_repository_impl.dart` files from `domain/` to `data/repositories/` and updated all DI module imports (0 infra imports remaining in `domain/`). |
+| Wave 6 | `4c6fcfd` | `[x]` | Added `memCacheWidth`/`memCacheHeight` bounds on `CachedNetworkImage`, added `RepaintBoundary` around animated overlays/painters/charts, DRYed `TrainerRepositoryImpl`, `TrainerRequestsRepositoryImpl`, and `ChatRepositoryImpl` via `RepositoryHelper`, eliminated all 39 `Widget _build*()` helpers across 21 files. |
+| Wave 7 | `HEAD` | `[x]` | Full static audit (0 raw logs, 0 repo impls in domain, 0 infra imports in domain, 0 missing `Equatable`, 0 missing `isClosed`, 0 `Widget _build*()`, 1 canonical `ServerFailureWithFields`, 862/862 ARB parity), `dart format` clean (739 files), `flutter analyze` (0 issues), all tests passing. |
