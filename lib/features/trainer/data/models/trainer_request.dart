@@ -1,5 +1,3 @@
-// lib/features/trainer/domain/models/trainer_request.dart
-
 import 'user_dto.dart';
 
 class TrainerRequestResponse {

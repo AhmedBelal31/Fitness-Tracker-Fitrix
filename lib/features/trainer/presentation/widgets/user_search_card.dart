@@ -57,7 +57,6 @@ class UserSearchCard extends StatelessWidget {
         padding: EdgeInsets.all(16.w),
         child: Row(
           children: [
-            // Avatar
             CircleAvatar(
               radius: 28.r,
               backgroundColor: ColorsManager.getPrimaryGreen(
@@ -80,7 +79,6 @@ class UserSearchCard extends StatelessWidget {
 
             SizedBox(width: 16.w),
 
-            // Info
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +116,6 @@ class UserSearchCard extends StatelessWidget {
               ),
             ),
 
-            // Action Button
             if (user.isInRelation)
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),

@@ -9,8 +9,6 @@ import '../../data/models/user_dto.dart';
 import '../../data/models/workout_session_res.dart';
 import 'trainer_repository.dart';
 
-// Move from: lib/features/trainer/domain/repositories/trainer_repository_impl.dart
-
 class TrainerRepositoryImpl implements TrainerRepository {
   final ApiService _apiService;
 
@@ -29,22 +27,14 @@ class TrainerRepositoryImpl implements TrainerRepository {
     }
   }
 
-  // lib/features/trainer/data/repositories/trainer_repository_impl.dart
-  // lib/features/trainer/data/repositories/trainer_repository_impl.dart
-
   @override
   Future<Either<Failure, TraineeData>> getTrainee(String traineeId) async {
     try {
-      // Get all trainees (since the API returns a list)
-      final response = await _apiService.get(
-        '/Trainer/trainees', // Remove trailing slash
-      );
+      final response = await _apiService.get('/Trainer/trainees');
 
-      // Parse the list
       if (response.data is List) {
         final traineesList = response.data as List;
 
-        // Find the trainee with matching ID
         final traineeJson = traineesList.firstWhere(
           (item) => item['traineeId'] == traineeId,
           orElse: () => null,

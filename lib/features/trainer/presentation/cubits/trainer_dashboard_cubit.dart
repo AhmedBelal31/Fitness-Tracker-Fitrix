@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/cubits/trainer_dashboard_cubit.dart
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/models/trainer_dashboard_data.dart';

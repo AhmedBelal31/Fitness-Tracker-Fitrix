@@ -18,7 +18,6 @@ class UserDto {
   });
 
   factory UserDto.fromJson(Map<String, dynamic> json) {
-    // Split userName into firstName and lastName
     String firstName = '';
     String lastName = '';
 
@@ -54,6 +53,5 @@ class UserDto {
     'isInRelation': isInRelation,
   };
 
-  // Helper getter for full name
   String get fullName => '$firstName $lastName'.trim();
 }

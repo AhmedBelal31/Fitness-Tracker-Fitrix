@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/client_workout_card.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -43,7 +42,6 @@ class ClientWorkoutCard extends StatelessWidget {
             padding: EdgeInsets.all(16.w),
             child: Row(
               children: [
-                // Avatar
                 CircleAvatar(
                   radius: 30.r,
                   backgroundColor: ColorsManager.getPrimaryGreen(
@@ -68,7 +66,6 @@ class ClientWorkoutCard extends StatelessWidget {
 
                 SizedBox(width: 16.w),
 
-                // Info
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,7 +101,6 @@ class ClientWorkoutCard extends StatelessWidget {
                   ),
                 ),
 
-                // Create Button
                 Container(
                   padding: EdgeInsets.all(12.w),
                   decoration: BoxDecoration(

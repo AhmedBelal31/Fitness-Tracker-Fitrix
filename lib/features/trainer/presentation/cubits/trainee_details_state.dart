@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/cubits/trainee_details_state.dart
 part of 'trainee_details_cubit.dart';
 
 abstract class TraineeDetailsState {

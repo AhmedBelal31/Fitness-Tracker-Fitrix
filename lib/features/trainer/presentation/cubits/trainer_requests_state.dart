@@ -1,5 +1,3 @@
-// States
-// lib/features/trainer/presentation/cubits/trainer_requests_state.dart
 part of 'trainer_requests_cubit.dart';
 
 abstract class TrainerRequestsState {

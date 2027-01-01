@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/active_trainees_tab.dart
 import 'package:fitrix/features/trainer/presentation/cubits/trainees_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,9 +9,7 @@ import '../../../../generated/l10n.dart';
 import '../../data/models/trainee_data.dart';
 import '../cubits/trainees_states.dart';
 
-// lib/features/trainer/presentation/widgets/active_trainees_tab.dart
-
-import 'trainee_card.dart'; // ADD THIS IMPORT
+import 'trainee_card.dart';
 
 class ActiveTraineesTab extends StatelessWidget {
   const ActiveTraineesTab({super.key});
@@ -97,13 +94,8 @@ class ActiveTraineesTab extends StatelessWidget {
     );
   }
 
-  // In active_trainees_tab.dart
   void _navigateToTraineeDetails(BuildContext context, TraineeData trainee) {
-    Navigator.pushNamed(
-      context,
-      Routes.traineeDetails,
-      arguments: trainee, // Pass the entire TraineeData object
-    );
+    Navigator.pushNamed(context, Routes.traineeDetails, arguments: trainee);
   }
 
   void _showRemoveDialog(BuildContext context, trainee) {
@@ -114,9 +106,7 @@ class ActiveTraineesTab extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(s.remove_client),
-        content: Text(
-          'Are you sure you want to remove $name as a client?', // Simple string
-        ),
+        content: Text('Are you sure you want to remove $name as a client?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),

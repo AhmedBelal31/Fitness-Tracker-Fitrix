@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/cubits/trainee_progress_cubit.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/models/trainee_progress_data.dart';
 import '../../domain/repositories/trainer_repository.dart';

@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/widgets/trainer_quick_actions.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -40,9 +39,7 @@ class TrainerQuickActions extends StatelessWidget {
                 icon: Icons.fitness_center,
                 label: S.of(context).create_workout,
                 color: ColorsManager.info,
-                onTap: () {
-                  // Navigate to workout creation
-                },
+                onTap: () {},
               ),
             ),
           ],

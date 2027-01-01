@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/cubits/trainer_requests_cubit.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/models/trainer_request.dart';
 import '../../data/models/user_dto.dart';
@@ -10,7 +9,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
 
   TrainerRequestsCubit(this._repository) : super(TrainerRequestsInitial());
 
-  /// Load received trainer requests
   Future<void> loadReceivedRequests({
     int pageSize = 20,
     int pageNumber = 1,
@@ -26,7 +24,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Accept a trainer request
   Future<void> acceptRequest(String requestId) async {
     final result = await _repository.acceptRequest(requestId);
     result.fold(
@@ -35,7 +32,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Reject a trainer request
   Future<void> rejectRequest(String requestId) async {
     final result = await _repository.rejectRequest(requestId);
     result.fold(
@@ -44,7 +40,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Send a request to a user
   Future<void> sendRequest({required String userId, String? message}) async {
     final result = await _repository.sendRequest(
       userId: userId,
@@ -56,7 +51,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Get all users (for searching potential clients)
   Future<void> getAllUsers({
     String? searchTerm,
     int pageNumber = 1,
@@ -74,7 +68,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Cancel a sent request
   Future<void> cancelRequest(String requestId) async {
     final result = await _repository.cancelRequest(requestId);
     result.fold(
@@ -83,7 +76,6 @@ class TrainerRequestsCubit extends Cubit<TrainerRequestsState> {
     );
   }
 
-  /// Reset state to initial
   void resetState() {
     emit(TrainerRequestsInitial());
   }

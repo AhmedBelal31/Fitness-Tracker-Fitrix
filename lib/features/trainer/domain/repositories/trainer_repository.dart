@@ -1,4 +1,3 @@
-// lib/features/trainer/domain/repositories/trainer_repository.dart
 import 'package:dartz/dartz.dart';
 import '../../../../core/networking/error/failures.dart';
 import '../../data/models/trainee_data.dart';

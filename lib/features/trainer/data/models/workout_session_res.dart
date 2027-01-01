@@ -1,4 +1,3 @@
-// lib/features/workouts/data/models/workout_session_res.dart
 class WorkoutSessionRes {
   final String id;
   final String userId;

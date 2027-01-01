@@ -1,4 +1,3 @@
-// lib/features/trainer/presentation/screens/trainer_clients_screen.dart
 import 'package:fitrix/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +18,6 @@ class TrainerClientsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Provide BOTH cubits at the top level
     return MultiBlocProvider(
       providers: [
         BlocProvider<TraineesCubit>(
@@ -87,7 +85,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
         children: [
           SizedBox(height: 16.h),
 
-          // Tabs
           Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),
@@ -106,7 +103,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
           ),
           SizedBox(height: 16.h),
 
-          // Tab Views
           Expanded(
             child: TabBarView(
               controller: _tabController,
