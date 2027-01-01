@@ -34,7 +34,6 @@ class UserRequestsRepositoryImpl extends RepositoryHelper
     throw DioException(requestOptions: res.requestOptions, response: res);
   });
 
-  // @override
   @override
   Future<Either<Failure, List<UserRequest>>> getReceivedRequests({
     int pageSize = 10,
@@ -46,10 +45,8 @@ class UserRequestsRepositoryImpl extends RepositoryHelper
         queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
       );
 
-      // Parse the nested response
       final responseData = UserRequestResponse.fromJson(response.data);
 
-      // Only return pending requests (status = 1)
       final pendingRequests = responseData.requests
           .where((request) => request.status == 1)
           .toList();

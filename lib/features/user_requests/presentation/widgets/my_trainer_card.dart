@@ -34,7 +34,6 @@ class MyTrainerCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Profile Image with Gender Badge
           Stack(
             children: [
               Container(
@@ -73,7 +72,6 @@ class MyTrainerCard extends StatelessWidget {
                       : null,
                 ),
               ),
-              // Gender Badge
               Positioned(
                 bottom: 0,
                 right: 0,
@@ -110,7 +108,6 @@ class MyTrainerCard extends StatelessWidget {
             ],
           ),
           SizedBox(width: 16.w),
-          // Trainer Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -9,7 +9,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
 
   UserRequestsCubit(this._repository) : super(UserRequestsInitial());
 
-  // Helper to get current data or create new one
   UserRequestsData _getCurrentData() {
     if (state is UserRequestsData) {
       return state as UserRequestsData;
@@ -56,7 +55,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
         emit(_getCurrentData().copyWith(error: failure.errorMessage));
       },
       (_) {
-        // Refresh requests on success
         getReceivedRequests();
       },
     );
@@ -69,7 +67,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
         emit(_getCurrentData().copyWith(error: failure.errorMessage));
       },
       (_) {
-        // Refresh requests on success
         getReceivedRequests();
       },
     );
@@ -83,7 +80,6 @@ class UserRequestsCubit extends Cubit<UserRequestsState> {
         emit(_getCurrentData().copyWith(error: failure.errorMessage));
       },
       (_) {
-        // Refresh trainers to update hasRequestPending status
         getAllTrainers();
       },
     );

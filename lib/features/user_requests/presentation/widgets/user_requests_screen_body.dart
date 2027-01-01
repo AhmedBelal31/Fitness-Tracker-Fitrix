@@ -32,7 +32,6 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
     searchController.clear();
 
     if (tabController.index == 2) {
-      // All Trainers tab - reload trainers
       context.read<UserRequestsCubit>().getAllTrainers();
     }
   }
@@ -40,7 +39,6 @@ class UserRequestsScreenBodyState extends State<UserRequestsScreenBody>
   void _onSearchChanged() {
     final query = searchController.text.trim();
 
-    // Only apply search on "All Trainers" tab (index 2)
     if (tabController.index == 2) {
       context.read<UserRequestsCubit>().searchTrainers(query);
     }
