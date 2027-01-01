@@ -1,6 +1,7 @@
-import 'dart:developer' as dev;
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import '../../../../../core/common_ui/widgets/app_logger.dart';
+import '../../../../../core/helpers/repository_helper.dart';
 import '../../../../../core/networking/api_constants.dart';
 import '../../../../../core/networking/dio_helper.dart';
 import '../../../../../core/networking/error/failures.dart';
@@ -10,267 +11,83 @@ import '../../../data/models/params/reset_password_request_params.dart';
 import '../../../data/models/params/update_profile_params.dart';
 import 'profile_repository.dart';
 
-class ProfileRepositoryImpl implements ProfileRepository {
+class ProfileRepositoryImpl extends RepositoryHelper
+    implements ProfileRepository {
   final ApiService _apiService;
 
   ProfileRepositoryImpl(this._apiService);
 
+  LoginProfileModel _parseProfile(Response response) {
+    final data = response.data;
+    if (data == null) {
+      throw const FormatException('No profile data received');
+    }
+    return LoginProfileModel.fromJson(data as Map<String, dynamic>);
+  }
+
+  Never _throwBadResponse(Response response) {
+    throw DioException(
+      requestOptions: response.requestOptions,
+      response: response,
+      type: DioExceptionType.badResponse,
+    );
+  }
+
   @override
   Future<Either<Failure, LoginProfileModel>> completeProfile(
     CompleteProfileParams params,
-  ) async {
-    try {
-      dev.log('📤 Sending complete profile request', name: 'ProfileRepository');
-
-      final response = await _apiService.postRequestWithUrlEncoded(
-        ApiEndpoints.completeProfile,
-        params.toMap(),
-      );
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        dev.log('✅ Profile completion successful', name: 'ProfileRepository');
-
-        final profileData = response.data;
-
-        if (profileData == null) {
-          dev.log('⚠️ No profile data in response', name: 'ProfileRepository');
-          return Left(ServerFailure('No profile data received'));
-        }
-
-        try {
-          final profileModel = LoginProfileModel.fromJson(profileData);
-
-          dev.log(
-            '✅ Profile parsed: ${profileModel.firstName} ${profileModel.lastName} (Role: ${profileModel.role})',
-            name: 'ProfileRepository',
-          );
-
-          return Right(profileModel);
-        } catch (e) {
-          dev.log(
-            '❌ Failed to parse profile data: $e',
-            name: 'ProfileRepository',
-          );
-          return Left(ServerFailure('Failed to parse profile data: $e'));
-        }
-      } else {
-        dev.log(
-          '❌ Profile completion failed: ${response.statusCode}',
-          name: 'ProfileRepository',
-        );
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
-        );
-      }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during profile completion: ${e.message}',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during profile completion: $e',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure(e.toString()));
+  ) => execute(() async {
+    final response = await _apiService.postRequestWithUrlEncoded(
+      ApiEndpoints.completeProfile,
+      params.toMap(),
+    );
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      return _parseProfile(response);
     }
-  }
+    _throwBadResponse(response);
+  });
 
   @override
-  Future<Either<Failure, LoginProfileModel>> getProfile() async {
-    try {
-      dev.log('📤 Fetching user profile', name: 'ProfileRepository');
-
-      final response = await _apiService.get(ApiEndpoints.getProfile);
-
-      if (response.statusCode == 200) {
-        dev.log('✅ Profile retrieved successfully', name: 'ProfileRepository');
-
-        final profileData = response.data;
-
-        if (profileData == null) {
-          dev.log('⚠️ No profile data in response', name: 'ProfileRepository');
-          return Left(ServerFailure('No profile data received'));
-        }
-
-        try {
-          final profileModel = LoginProfileModel.fromJson(profileData);
-
-          dev.log(
-            '✅ Profile parsed: ${profileModel.firstName} ${profileModel.lastName}',
-            name: 'ProfileRepository',
-          );
-
-          return Right(profileModel);
-        } catch (e) {
-          dev.log(
-            '❌ Failed to parse profile data: $e',
-            name: 'ProfileRepository',
-          );
-          return Left(ServerFailure('Failed to parse profile data: $e'));
-        }
-      } else {
-        dev.log(
-          '❌ Profile retrieval failed: ${response.statusCode}',
-          name: 'ProfileRepository',
-        );
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
-        );
-      }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during profile retrieval: ${e.message}',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during profile retrieval: $e',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure(e.toString()));
+  Future<Either<Failure, LoginProfileModel>> getProfile() => execute(() async {
+    final response = await _apiService.get(ApiEndpoints.getProfile);
+    if (response.statusCode == 200) {
+      return _parseProfile(response);
     }
-  }
+    _throwBadResponse(response);
+  });
 
   @override
   Future<Either<Failure, LoginProfileModel>> updateProfile(
     UpdateProfileParams params,
-  ) async {
-    try {
-      dev.log(
-        '📤 Sending update profile request (PATCH with multipart/form-data)',
-        name: 'ProfileRepository',
-      );
-
-      final response = await _apiService.patchRequestWithFormData(
-        ApiEndpoints.updateProfile,
-        params.toFormData(),
-      );
-
-      if (response.statusCode == 200) {
-        dev.log('✅ Profile update successful', name: 'ProfileRepository');
-
-        final profileData = response.data;
-
-        if (profileData == null) {
-          dev.log('⚠️ No profile data in response', name: 'ProfileRepository');
-          return Left(ServerFailure('No profile data received'));
-        }
-
-        try {
-          final profileModel = LoginProfileModel.fromJson(profileData);
-
-          dev.log(
-            '✅ Updated profile parsed: ${profileModel.firstName} ${profileModel.lastName}',
-            name: 'ProfileRepository',
-          );
-
-          return Right(profileModel);
-        } catch (e) {
-          dev.log(
-            '❌ Failed to parse profile data: $e',
-            name: 'ProfileRepository',
-          );
-          return Left(ServerFailure('Failed to parse profile data: $e'));
-        }
-      } else {
-        dev.log(
-          '❌ Profile update failed: ${response.statusCode}',
-          name: 'ProfileRepository',
-        );
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
-        );
-      }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during profile update: ${e.message}',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during profile update: $e',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure(e.toString()));
+  ) => execute(() async {
+    final response = await _apiService.patchRequestWithFormData(
+      ApiEndpoints.updateProfile,
+      params.toFormData(),
+    );
+    if (response.statusCode == 200) {
+      return _parseProfile(response);
     }
-  }
+    _throwBadResponse(response);
+  });
 
   @override
-  Future<Either<Failure, void>> changePassword(
-    ChangePasswordRequest request,
-  ) async {
-    try {
-      dev.log('📤 Sending change password request', name: 'ProfileRepository');
-
-      final response = await _apiService.postRequest(
-        ApiEndpoints.changePassword,
-        data: request.toJson(),
-      );
-
-      if (response.statusCode == 200 || response.statusCode == 204) {
-        dev.log('✅ Password changed successfully', name: 'ProfileRepository');
-        return const Right(null);
-      } else {
-        dev.log(
-          '❌ Password change failed: ${response.statusCode}',
-          name: 'ProfileRepository',
+  Future<Either<Failure, void>> changePassword(ChangePasswordRequest request) =>
+      execute(() async {
+        final response = await _apiService.postRequest(
+          ApiEndpoints.changePassword,
+          data: request.toJson(),
         );
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
-        );
-      }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during password change: ${e.message}',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during password change: $e',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure(e.toString()));
-    }
-  }
+        if (response.statusCode == 200 || response.statusCode == 204) return;
+        _throwBadResponse(response);
+      });
 
   @override
-  Future<Either<Failure, void>> deleteAccount() async {
-    try {
-      dev.log('📤 Sending delete account request', name: 'ProfileRepository');
-
-      final response = await _apiService.deleteRequest(
-        ApiEndpoints.deleteAccount,
-      );
-
-      if (response.statusCode == 200 || response.statusCode == 204) {
-        dev.log('✅ Account deleted successfully', name: 'ProfileRepository');
-        return const Right(null);
-      } else {
-        dev.log(
-          '❌ Account deletion failed: ${response.statusCode}',
-          name: 'ProfileRepository',
-        );
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
-        );
-      }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during account deletion: ${e.message}',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during account deletion: $e',
-        name: 'ProfileRepository',
-      );
-      return Left(ServerFailure(e.toString()));
-    }
-  }
+  Future<Either<Failure, void>> deleteAccount() => execute(() async {
+    final response = await _apiService.deleteRequest(
+      ApiEndpoints.deleteAccount,
+    );
+    if (response.statusCode == 200 || response.statusCode == 204) return;
+    AppLogger.w('Account deletion failed with status ${response.statusCode}');
+    _throwBadResponse(response);
+  });
 }

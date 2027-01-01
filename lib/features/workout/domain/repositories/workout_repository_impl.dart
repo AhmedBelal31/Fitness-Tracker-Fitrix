@@ -1,12 +1,11 @@
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
 import 'package:fitrix/core/networking/dio_helper.dart';
 import '../../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/error/failures.dart';
 import '../../data/workout_session_model.dart';
 import 'workout_repository.dart';
-
-import 'dart:developer' as dev;
-import 'package:dartz/dartz.dart';
 
 class WorkoutRepositoryImpl implements WorkoutRepository {
   final ApiService apiService;
@@ -33,11 +32,14 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
       final session = WorkoutSessionModel.fromJson(response.data);
       return Right(session.id);
     } on DioException catch (e) {
-      dev.log('❌ DioException during session creation: ${e.message}');
       return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log('❌ Unexpected error during session creation: $e');
-      return Left(ServerFailure('Failed to create workout session: $e'));
+    } catch (e, stack) {
+      AppLogger.e(
+        'Unexpected error during session creation',
+        error: e,
+        stackTrace: stack,
+      );
+      return Left(ServerFailure('Failed to create workout session.'));
     }
   }
 
@@ -48,11 +50,6 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
     String? customExerciseId,
   }) async {
     try {
-      dev.log(
-        '📤 Adding exercise to workout - Session: $sessionId',
-        name: 'WorkoutRepository',
-      );
-
       final response = await apiService.postRequest(
         ApiEndpoints.addExerciseToWorkout,
         queryParameters: {
@@ -64,34 +61,23 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         if (response.data == null) {
-          dev.log('❌ Empty response from server', name: 'WorkoutRepository');
           return Left(ServerFailure('No data received from server'));
         }
-
-        dev.log('✅ Exercise added successfully', name: 'WorkoutRepository');
         return Right(WorkoutExerciseModel.fromJson(response.data));
       } else {
-        dev.log(
-          '❌ Failed to add exercise: ${response.statusCode}',
-          name: 'WorkoutRepository',
-        );
         return Left(
           ServerFailure.fromResponse(response.statusCode, response.data),
         );
       }
     } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during add exercise: ${e.response?.statusCode}',
-        name: 'WorkoutRepository',
-      );
-
       return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during add exercise: $e',
-        name: 'WorkoutRepository',
+    } catch (e, stack) {
+      AppLogger.e(
+        'Unexpected error during add exercise',
+        error: e,
+        stackTrace: stack,
       );
-      return Left(ServerFailure('Failed to add exercise: $e'));
+      return Left(ServerFailure('Failed to add exercise.'));
     }
   }
 
@@ -288,11 +274,6 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
     String? notes,
   }) async {
     try {
-      dev.log(
-        '📤 Creating workout session for trainee: $traineeId',
-        name: 'WorkoutRepository',
-      );
-
       final response = await apiService.postRequest(
         '/Trainer/trainees/$traineeId/sessions',
         queryParameters: {
@@ -303,33 +284,22 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final session = WorkoutSessionModel.fromJson(response.data);
-        dev.log(
-          '✅ Workout session created for trainee: ${session.id}',
-          name: 'WorkoutRepository',
-        );
         return Right(session.id);
       } else {
-        dev.log(
-          '❌ Failed to create session: ${response.statusCode}',
-          name: 'WorkoutRepository',
-        );
         return Left(
           ServerFailure.fromResponse(response.statusCode, response.data),
         );
       }
     } on DioException catch (e) {
-      dev.log(
-        '❌ DioException during session creation: ${e.message}',
-        name: 'WorkoutRepository',
-      );
       return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Unexpected error during session creation: $e',
-        name: 'WorkoutRepository',
+    } catch (e, stack) {
+      AppLogger.e(
+        'Unexpected error during trainee session creation',
+        error: e,
+        stackTrace: stack,
       );
       return Left(
-        ServerFailure('Failed to create workout session for trainee: $e'),
+        ServerFailure('Failed to create workout session for trainee.'),
       );
     }
   }
@@ -342,11 +312,6 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
     int pageNumber = 1,
   }) async {
     try {
-      dev.log(
-        '📤 Getting workout history for trainee: $traineeId',
-        name: 'WorkoutRepository',
-      );
-
       final response = await apiService.get(
         '/Trainer/trainees/$traineeId/sessions',
         queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
@@ -356,24 +321,16 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
           .map((json) => WorkoutSessionModel.fromJson(json))
           .toList();
 
-      dev.log(
-        '✅ Loaded ${sessions.length} workouts for trainee',
-        name: 'WorkoutRepository',
-      );
-
       return Right(sessions);
     } on DioException catch (e) {
-      dev.log(
-        '❌ DioException loading trainee workouts: ${e.message}',
-        name: 'WorkoutRepository',
-      );
       return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      dev.log(
-        '❌ Error loading trainee workouts: $e',
-        name: 'WorkoutRepository',
+    } catch (e, stack) {
+      AppLogger.e(
+        'Error loading trainee workouts',
+        error: e,
+        stackTrace: stack,
       );
-      return Left(ServerFailure('Failed to load trainee workout history: $e'));
+      return Left(ServerFailure('Failed to load trainee workout history.'));
     }
   }
 }

@@ -1,140 +1,74 @@
-import 'dart:developer' as dev;
-import 'package:dio/dio.dart';
-import 'package:fitrix/core/networking/api_constants.dart';
-import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/common_ui/widgets/app_logger.dart';
 import '../../../../../core/networking/token_manager.dart';
 import '../../../../../core/services/hive_service.dart';
+import '../../../data/models/login_profile_model.dart';
+import '../../../domain/repositories/auth_repositories/auth_repository.dart';
 
 part 'auth_check_state.dart';
 
 class AuthCheckCubit extends Cubit<AuthCheckState> {
-  final TokenManager _tokenManager = TokenManager.instance;
-  final HiveService _hiveService = HiveService();
+  final AuthRepository _authRepository;
+  final TokenManager _tokenManager;
+  final HiveService _hiveService;
 
-  AuthCheckCubit() : super(AuthCheckInitial());
+  AuthCheckCubit({
+    required AuthRepository authRepository,
+    TokenManager? tokenManager,
+    HiveService? hiveService,
+  }) : _authRepository = authRepository,
+       _tokenManager = tokenManager ?? TokenManager.instance,
+       _hiveService = hiveService ?? HiveService(),
+       super(AuthCheckInitial());
 
   Future<void> checkAuthStatus() async {
-    dev.log('🚀 Checking auth status...', name: 'AuthCheckCubit');
+    if (isClosed) return;
     emit(AuthCheckLoading());
 
     try {
       final isSessionRemembered = await _tokenManager.isSessionRemembered();
-
       if (!isSessionRemembered) {
-        dev.log(
-          '⏳ Session was temporary - clearing and redirecting to login',
-          name: 'AuthCheckCubit',
-        );
-        await _tokenManager.clearTokens();
-        await _hiveService.clearProfile();
-        emit(AuthCheckUnauthenticated());
+        await _clearSessionAndEmitUnauthenticated();
         return;
       }
-
-      dev.log(
-        '✅ Session is remembered, checking token...',
-        name: 'AuthCheckCubit',
-      );
 
       final token = await _tokenManager.getAccessToken();
-
       if (token == null || token.isEmpty) {
-        dev.log(
-          '❌ No token found - user needs to login',
-          name: 'AuthCheckCubit',
-        );
-        emit(AuthCheckUnauthenticated());
+        if (!isClosed) emit(AuthCheckUnauthenticated());
         return;
       }
 
-      dev.log('✅ Token found, checking expiry...', name: 'AuthCheckCubit');
-
       final isExpired = await _tokenManager.isTokenExpired();
-
       if (isExpired) {
-        dev.log('⏰ Token expired - trying refresh...', name: 'AuthCheckCubit');
-
-        final refreshToken = await _tokenManager.getRefreshToken();
-        final expiredAccessToken = await _tokenManager.getAccessToken();
-
-        if (refreshToken != null &&
-            refreshToken.isNotEmpty &&
-            expiredAccessToken != null) {
-          try {
-            final dio = Dio();
-            final response = await dio.post(
-              '${ApiEndpoints.apiBaseUrl}${ApiEndpoints.refreshToken}',
-              data: {
-                "refreshToken": refreshToken,
-                "expiredAccessToken": expiredAccessToken,
-              },
-            );
-
-            final data = response.data;
-            final newAccessToken = data['accessToken'] ?? data['access_token'];
-            final newRefreshToken = data['refreshToken'] ?? refreshToken;
-            final expiresOnUtc = DateTime.parse(data['expiresOnUtc']);
-
-            if (newAccessToken != null) {
-              await _tokenManager.saveTokens(
-                accessToken: newAccessToken,
-                refreshToken: newRefreshToken,
-                expiresOnUtc: expiresOnUtc,
-              );
-
-              dev.log(
-                '✅ Token refreshed successfully - continue session',
-                name: 'AuthCheckCubit',
-              );
-            } else {
-              throw Exception('No new token in response');
-            }
-          } catch (e) {
-            dev.log('❌ Refresh token failed: $e', name: 'AuthCheckCubit');
-            await _tokenManager.clearTokens();
-            await _hiveService.clearProfile();
-            emit(AuthCheckUnauthenticated());
-            return;
-          }
-        } else {
-          dev.log('⚠️ No refresh token found', name: 'AuthCheckCubit');
-          await _tokenManager.clearTokens();
-          await _hiveService.clearProfile();
-          emit(AuthCheckUnauthenticated());
+        final refreshResult = await _authRepository.refreshSession();
+        if (isClosed) return;
+        final refreshed = refreshResult.isRight();
+        if (!refreshed) {
+          AppLogger.w('Session refresh failed during auth check');
+          await _clearSessionAndEmitUnauthenticated();
           return;
         }
       }
 
-      dev.log(
-        '✅ Token valid, loading profile from Hive...',
-        name: 'AuthCheckCubit',
-      );
-
+      if (isClosed) return;
       final userProfile = _hiveService.getProfile();
-
       if (userProfile == null) {
-        dev.log(
-          '❌ No profile found in Hive - user needs to login',
-          name: 'AuthCheckCubit',
-        );
         await _tokenManager.clearTokens();
-        emit(AuthCheckUnauthenticated());
+        if (!isClosed) emit(AuthCheckUnauthenticated());
         return;
       }
 
-      dev.log(
-        '✅ Profile loaded from Hive: ${userProfile.firstName ?? "Incomplete"}',
-        name: 'AuthCheckCubit',
-      );
-
       emit(AuthCheckAuthenticated(userProfile));
-    } catch (e) {
-      dev.log('❌ Error during auth check: $e', name: 'AuthCheckCubit');
-      await _tokenManager.clearTokens();
-      await _hiveService.clearProfile();
-      emit(AuthCheckUnauthenticated());
+    } catch (e, stack) {
+      AppLogger.e('Error during auth check', error: e, stackTrace: stack);
+      await _clearSessionAndEmitUnauthenticated();
     }
+  }
+
+  Future<void> _clearSessionAndEmitUnauthenticated() async {
+    await _tokenManager.clearTokens();
+    await _hiveService.clearProfile();
+    if (!isClosed) emit(AuthCheckUnauthenticated());
   }
 }

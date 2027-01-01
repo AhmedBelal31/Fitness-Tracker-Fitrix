@@ -1,4 +1,3 @@
-import 'dart:developer' as dev;
 import 'package:flutter/material.dart';
 import 'package:fitrix/core/routing/routes.dart';
 import 'package:fitrix/features/auth/data/models/login_profile_model.dart';
@@ -35,14 +34,6 @@ class CompleteProfileListener {
     Future.delayed(const Duration(milliseconds: 500), () {
       if (context.mounted) {
         final route = _getHomeRouteForProfile(profile);
-
-        dev.log(
-          '🎯 Profile completed for ${profile?.roleString ?? "Unknown"} '
-          '(${profile?.firstName} ${profile?.lastName})',
-          name: 'CompleteProfileListener',
-        );
-        dev.log('🚀 Navigating to: $route', name: 'CompleteProfileListener');
-
         Navigator.of(context).pushNamedAndRemoveUntil(route, (route) => false);
       }
     });
@@ -80,24 +71,9 @@ class CompleteProfileListener {
   }
 
   static String _getHomeRouteForProfile(LoginProfileModel? profile) {
-    if (profile == null) {
-      dev.log(
-        '⚠️ No profile data, defaulting to user home',
-        name: 'CompleteProfileListener',
-      );
-      return Routes.userHostScreen;
-    }
-
-    if (profile.isUser) {
-      return Routes.userHostScreen;
-    } else if (profile.isTrainer) {
+    if (profile != null && profile.isTrainer) {
       return Routes.trainerHostScreen;
-    } else {
-      dev.log(
-        '⚠️ Unknown role (${profile.role}), defaulting to user home',
-        name: 'CompleteProfileListener',
-      );
-      return Routes.userHostScreen;
     }
+    return Routes.userHostScreen;
   }
 }

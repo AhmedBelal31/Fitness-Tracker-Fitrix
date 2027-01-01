@@ -1,5 +1,5 @@
-import 'dart:developer' as dev;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
 import 'package:fitrix/core/networking/token_manager.dart';
 import 'package:fitrix/core/services/hive_service.dart';
 import 'package:fitrix/core/services/signalr_service.dart';
@@ -8,35 +8,45 @@ import 'delete_account_state.dart';
 
 class DeleteAccountCubit extends Cubit<DeleteAccountState> {
   final ProfileRepository _profileRepository;
+  final TokenManager _tokenManager;
+  final HiveService _hiveService;
+  final SignalRService _signalRService;
 
-  DeleteAccountCubit(this._profileRepository) : super(DeleteAccountInitial());
+  DeleteAccountCubit(
+    this._profileRepository, {
+    TokenManager? tokenManager,
+    HiveService? hiveService,
+    SignalRService? signalRService,
+  }) : _tokenManager = tokenManager ?? TokenManager.instance,
+       _hiveService = hiveService ?? HiveService(),
+       _signalRService = signalRService ?? SignalRService.instance,
+       super(DeleteAccountInitial());
 
   Future<void> deleteAccount() async {
+    if (state is DeleteAccountLoading) return;
     emit(DeleteAccountLoading());
 
     final result = await _profileRepository.deleteAccount();
+    if (isClosed) return;
 
     await result.fold(
       (failure) async {
-        dev.log(
-          '❌ Delete account failed: ${failure.errorMessage}',
-          name: 'DeleteAccountCubit',
-        );
+        AppLogger.w('Delete account failed');
         emit(DeleteAccountError(failure.errorMessage));
       },
       (_) async {
-        dev.log('✅ Account successfully deleted', name: 'DeleteAccountCubit');
         try {
-          await SignalRService.instance.disconnect();
-          await HiveService().clearAll();
-          await TokenManager.instance.clearAll();
-        } catch (e) {
-          dev.log(
-            '⚠️ Error during post-deletion cleanup: $e',
-            name: 'DeleteAccountCubit',
+          await _signalRService.disconnect();
+          await _hiveService.clearAll();
+          await _tokenManager.clearAll();
+        } catch (e, stack) {
+          AppLogger.w(
+            'Error during post-deletion cleanup',
+            error: e,
+            stackTrace: stack,
           );
         }
-        emit(DeleteAccountSuccess());
+        if (!isClosed) emit(DeleteAccountSuccess());
       },
     );
   }

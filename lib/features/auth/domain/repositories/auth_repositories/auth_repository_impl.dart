@@ -1,207 +1,151 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
 import 'package:fitrix/core/helpers/repository_helper.dart';
+import 'package:fitrix/core/networking/api_constants.dart';
+import 'package:fitrix/core/networking/dio_helper.dart';
+import 'package:fitrix/core/networking/error/failures.dart';
 import 'package:fitrix/core/networking/token_manager.dart';
-import '../../../../../core/networking/api_constants.dart';
-import '../../../../../core/networking/dio_helper.dart';
-import '../../../../../core/networking/error/error_response_model.dart';
-import '../../../../../core/networking/error/failures.dart';
-import '../../../data/models/params/login_params.dart';
 import '../../../data/models/login_response_model.dart';
+import '../../../data/models/params/login_params.dart';
 import '../../../data/models/params/register_params.dart';
 import '../../../data/models/user_model.dart';
 import 'auth_repository.dart';
-import 'dart:developer' as dev;
 
-class AuthRepositoryImpl implements AuthRepository {
+class AuthRepositoryImpl extends RepositoryHelper implements AuthRepository {
   final ApiService _apiService;
-  AuthRepositoryImpl(this._apiService);
-  final TokenManager _tokenManager = TokenManager.instance;
+  final TokenManager _tokenManager;
+
+  AuthRepositoryImpl(this._apiService, {TokenManager? tokenManager})
+    : _tokenManager = tokenManager ?? TokenManager.instance;
 
   @override
-  Future<Either<Failure, UserModel>> register(RegisterParams params) async {
-    try {
-      dev.log('🚀 Starting registration request', name: 'AuthRepository');
-      dev.log('📦 Request data: ${params.toJson()}', name: 'AuthRepository');
-
+  Future<Either<Failure, UserModel>> register(RegisterParams params) {
+    return execute(() async {
       final response = await _apiService.postRequest(
         ApiEndpoints.register,
         data: params.toJson(),
       );
-
-      dev.log(
-        '✅ Response received: ${response.statusCode}',
-        name: 'AuthRepository',
-      );
-      dev.log('📥 Response data: ${response.data}', name: 'AuthRepository');
-
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data;
-
         final userData = data['data'] ?? data['user'] ?? data;
-
-        final user = UserModel.fromJson(userData as Map<String, dynamic>);
-
-        dev.log(
-          '✅ User created successfully: ${user.userName}',
-          name: 'AuthRepository',
-        );
-        return Right(user);
-      } else {
-        dev.log(
-          '❌ Error response: ${response.statusCode}',
-          name: 'AuthRepository',
-        );
-        return Left(_handleErrorResponse(response.statusCode, response.data));
+        return UserModel.fromJson(userData as Map<String, dynamic>);
       }
-    } on DioException catch (e) {
-      dev.log('❌ DioException caught', name: 'AuthRepository');
-      dev.log('Type: ${e.type}', name: 'AuthRepository');
-      dev.log('Message: ${e.message}', name: 'AuthRepository');
-      dev.log('Error: ${e.error}', name: 'AuthRepository');
-      dev.log('Response: ${e.response?.data}', name: 'AuthRepository');
-      dev.log(
-        'RequestOptions: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
-        name: 'AuthRepository',
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.badResponse,
       );
-      dev.log('Headers: ${e.requestOptions.headers}', name: 'AuthRepository');
-
-      return Left(_handleDioException(e));
-    } catch (e, stackTrace) {
-      dev.log('❌ Unexpected error: $e', name: 'AuthRepository');
-      dev.log('StackTrace: $stackTrace', name: 'AuthRepository');
-      return Left(ServerFailure('Unexpected error occurred: ${e.toString()}'));
-    }
-  }
-
-  ServerFailure _handleErrorResponse(int? statusCode, dynamic responseData) {
-    try {
-      if (responseData is Map<String, dynamic>) {
-        final errorModel = ErrorResponseModel.fromJson(responseData);
-
-        if (errorModel.hasValidationErrors) {
-          return ServerFailureWithFields(
-            errorModel.formattedMessage,
-            fieldErrors: _convertToFieldErrorMap(errorModel.errors),
-          );
-        }
-
-        return ServerFailure.fromResponse(statusCode, responseData);
-      }
-    } catch (e) {
-      dev.log('❌ Error parsing response: $e', name: 'AuthRepository');
-    }
-
-    return ServerFailure.fromResponse(statusCode, responseData);
-  }
-
-  ServerFailure _handleDioException(DioException e) {
-    dev.log(
-      '🔍 Request URL: ${e.requestOptions.baseUrl}${e.requestOptions.path}',
-      name: 'DioError',
-    );
-    dev.log('🔍 Request Method: ${e.requestOptions.method}', name: 'DioError');
-    dev.log('🔍 Request Data: ${e.requestOptions.data}', name: 'DioError');
-
-    if (e.response != null) {
-      return _handleErrorResponse(e.response?.statusCode, e.response?.data);
-    }
-
-    return ServerFailure.fromDioException(e);
-  }
-
-  Map<String, String>? _convertToFieldErrorMap(
-    Map<String, List<String>>? errors,
-  ) {
-    if (errors == null || errors.isEmpty) return null;
-
-    final Map<String, String> fieldErrors = {};
-    errors.forEach((field, messages) {
-      if (messages.isNotEmpty) {
-        fieldErrors[field] = messages.first;
-      }
     });
-
-    return fieldErrors.isNotEmpty ? fieldErrors : null;
   }
 
   @override
   Future<Either<Failure, LoginResponseModel>> login(LoginParams params) async {
     try {
-      dev.log('🚀 Starting login request', name: 'AuthRepository');
-      dev.log('📦 Request data: ${params.toJson()}', name: 'AuthRepository');
-      dev.log(
-        '📱 FCM Token included: ${params.fcmToken != null}',
-        name: 'AuthRepository',
-      );
-
       final response = await _apiService.postRequest(
         ApiEndpoints.login,
         data: params.toJson(),
       );
-
-      dev.log(
-        '✅ Response received: ${response.statusCode}',
-        name: 'AuthRepository',
-      );
-
       if (response.statusCode == 200 || response.statusCode == 201) {
         final loginResponse = LoginResponseModel.fromJson(
           response.data as Map<String, dynamic>,
         );
-
         await _tokenManager.saveTokens(
           accessToken: loginResponse.token.accessToken,
           refreshToken: loginResponse.token.refreshToken,
           expiresOnUtc: loginResponse.token.expiresOnUtc,
         );
-
-        dev.log('✅ Login successful, tokens saved', name: 'AuthRepository');
         return Right(loginResponse);
-      } else if (response.statusCode == 404 || response.statusCode == 401) {
+      }
+      if (response.statusCode == 404 || response.statusCode == 401) {
         return Left(
           ServerFailure('Invalid email or password. Please try again.'),
         );
-      } else {
-        return Left(_handleErrorResponse(response.statusCode, response.data));
       }
-    } on DioException catch (e) {
-      dev.log(
-        '❌ Login DioException: ${e.type} - ${e.message}',
-        name: 'AuthRepository',
+      return Left(
+        ServerFailure.fromResponse(response.statusCode, response.data),
       );
-
+    } on DioException catch (e) {
       if (e.response?.statusCode == 404 || e.response?.statusCode == 401) {
         return Left(
           ServerFailure('Invalid email or password. Please try again.'),
         );
       }
-
-      return Left(_handleDioException(e));
-    } catch (e) {
-      dev.log('❌ Login Unexpected error: $e', name: 'AuthRepository');
-      return Left(ServerFailure('Unexpected error occurred: ${e.toString()}'));
+      return Left(ServerFailure.fromDioException(e));
+    } catch (e, stack) {
+      AppLogger.e('Login unexpected error', error: e, stackTrace: stack);
+      return Left(ServerFailure('Unexpected error occurred.'));
     }
   }
 
   @override
-  Future<Either<Failure, void>> forgotPassword(String email) async {
-    try {
+  Future<Either<Failure, void>> forgotPassword(String email) {
+    return execute(() async {
       final response = await _apiService.postRequest(
         ApiEndpoints.forgotPassword,
-        data: {"email": email},
+        data: {'email': email},
       );
-      if (response.statusCode == 200) {
-        return const Right(null);
-      } else {
-        return Left(
-          ServerFailure.fromResponse(response.statusCode, response.data),
+      if (response.statusCode == 200) return;
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.badResponse,
+      );
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> refreshSession() async {
+    final refreshToken = await _tokenManager.getRefreshToken();
+    final expiredAccessToken = await _tokenManager.getAccessToken();
+    if (refreshToken == null ||
+        refreshToken.isEmpty ||
+        expiredAccessToken == null ||
+        expiredAccessToken.isEmpty) {
+      return Left(ServerFailure('Missing session credentials.'));
+    }
+
+    return execute(() async {
+      final response = await _apiService.postRequest(
+        ApiEndpoints.refreshToken,
+        data: {
+          'refreshToken': refreshToken,
+          'expiredAccessToken': expiredAccessToken,
+        },
+      );
+      if (response.statusCode != 200 ||
+          response.data is! Map<String, dynamic>) {
+        throw DioException(
+          requestOptions: response.requestOptions,
+          response: response,
+          type: DioExceptionType.badResponse,
         );
       }
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
-    }
+      final data = response.data as Map<String, dynamic>;
+      final newAccessToken = data['accessToken'] ?? data['access_token'];
+      if (newAccessToken is! String || newAccessToken.isEmpty) {
+        throw DioException(
+          requestOptions: response.requestOptions,
+          response: response,
+          type: DioExceptionType.badResponse,
+        );
+      }
+      final newRefreshToken = data['refreshToken'] ?? data['refresh_token'];
+      final expiresRaw = data['expiresOnUtc'];
+      final fallbackExpiry = DateTime.now().toUtc().add(
+        const Duration(hours: 1),
+      );
+      final expiresOnUtc = expiresRaw is String
+          ? (DateTime.tryParse(expiresRaw) ?? fallbackExpiry)
+          : fallbackExpiry;
+
+      await _tokenManager.saveTokens(
+        accessToken: newAccessToken,
+        refreshToken: newRefreshToken is String
+            ? newRefreshToken
+            : refreshToken,
+        expiresOnUtc: expiresOnUtc,
+      );
+    });
   }
 }

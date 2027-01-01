@@ -9,4 +9,5 @@ abstract class AuthRepository {
   Future<Either<Failure, UserModel>> register(RegisterParams params);
   Future<Either<Failure, LoginResponseModel>> login(LoginParams params);
   Future<Either<Failure, void>> forgotPassword(String email);
+  Future<Either<Failure, void>> refreshSession();
 }

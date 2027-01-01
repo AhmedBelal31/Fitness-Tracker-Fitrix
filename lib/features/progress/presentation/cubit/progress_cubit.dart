@@ -6,7 +6,6 @@ import '../../data/models/measurement_chart_models.dart';
 import '../../data/models/progress_models.dart';
 import '../../domain/progress_repository.dart';
 import 'progress_state.dart';
-import 'dart:developer';
 
 class ProgressCubit extends Cubit<ProgressState> {
   final ProgressRepository _repository;
@@ -22,7 +21,9 @@ class ProgressCubit extends Cubit<ProgressState> {
 
     await cardsResult.fold(
       (failure) async {
-        log('❌ Failed to load measurement cards: ${failure.errorMessage}');
+        AppLogger.w(
+          'Failed to load measurement cards: ${failure.errorMessage}',
+        );
         emit(ProgressError(failure.errorMessage));
       },
       (cards) async {
@@ -114,7 +115,9 @@ class ProgressCubit extends Cubit<ProgressState> {
 
     result.fold(
       (failure) {
-        log('❌ Failed to load measurement charts: ${failure.errorMessage}');
+        AppLogger.w(
+          'Failed to load measurement charts: ${failure.errorMessage}',
+        );
         emit(ChartError(failure.errorMessage));
       },
       (charts) {
@@ -163,7 +166,9 @@ class ProgressCubit extends Cubit<ProgressState> {
 
     result.fold(
       (failure) {
-        log('❌ Failed to load exercise progress: ${failure.errorMessage}');
+        AppLogger.w(
+          'Failed to load exercise progress: ${failure.errorMessage}',
+        );
         emit(ExerciseProgressError(failure.errorMessage));
       },
       (response) {
