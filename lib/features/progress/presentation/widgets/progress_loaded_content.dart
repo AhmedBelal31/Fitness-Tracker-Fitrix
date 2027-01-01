@@ -14,7 +14,7 @@ import '../widgets/celebration_overlay.dart';
 
 class ProgressLoadedContent extends StatelessWidget {
   final ProgressLoaded state;
-  final bool Function()? isVisible; // ✅ Add visibility callback
+  final bool Function()? isVisible;
 
   const ProgressLoadedContent({super.key, required this.state, this.isVisible});
 

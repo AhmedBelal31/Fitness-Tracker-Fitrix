@@ -15,26 +15,20 @@ class ProgressCubit extends Cubit<ProgressState> {
     : _repository = repository,
       super(ProgressInitial());
 
-  /// Load all progress data (cards + statistics)
   Future<void> loadProgress() async {
     emit(ProgressLoading());
 
-    // Get measurement cards
     final cardsResult = await _repository.getMeasurementCards();
 
     await cardsResult.fold(
-      // Left - Failure case
       (failure) async {
         log('❌ Failed to load measurement cards: ${failure.errorMessage}');
         emit(ProgressError(failure.errorMessage));
       },
-      // Right - Success case
       (cards) async {
-        // Load statistics
         final statsResult = await _repository.getStatistics();
 
         statsResult.fold(
-          // Statistics failed - still show cards with null stats
           (failure) {
             AppLogger.d('⚠️ Statistics failed: ${failure.errorMessage}');
             emit(
@@ -45,7 +39,6 @@ class ProgressCubit extends Cubit<ProgressState> {
               ),
             );
           },
-          // Both succeeded
           (stats) {
             emit(
               ProgressLoaded(
@@ -55,7 +48,6 @@ class ProgressCubit extends Cubit<ProgressState> {
               ),
             );
 
-            // Check for celebration after loading
             _checkAndCelebrate(cards);
           },
         );
@@ -63,7 +55,6 @@ class ProgressCubit extends Cubit<ProgressState> {
     );
   }
 
-  /// Refresh progress data
   Future<void> refreshData() async {
     if (state is! ProgressLoaded) return;
 
@@ -72,8 +63,7 @@ class ProgressCubit extends Cubit<ProgressState> {
     await cardsResult.fold(
       (failure) {
         AppLogger.d('⚠️ Refresh failed: ${failure.errorMessage}');
-        // Optionally show a snackbar or toast here
-        // Don't emit error state to keep existing data visible
+        // Keep existing data visible on refresh failure instead of emitting an error state.
       },
       (cards) async {
         final statsResult = await _repository.getStatistics();
@@ -105,21 +95,18 @@ class ProgressCubit extends Cubit<ProgressState> {
     );
   }
 
-  /// Switch card type in progress screen
   void switchCardType(MeasurementCardType type) {
     if (state is ProgressLoaded) {
       emit((state as ProgressLoaded).copyWith(selectedCardType: type));
     }
   }
 
-  /// Dismiss celebration overlay
   void dismissCelebration() {
     if (state is ProgressLoaded) {
       emit((state as ProgressLoaded).copyWith(shouldShowCelebration: false));
     }
   }
 
-  /// Load measurement charts for history screen
   Future<void> loadMeasurementCharts({int days = 30}) async {
     emit(ChartLoading());
 
@@ -144,19 +131,16 @@ class ProgressCubit extends Cubit<ProgressState> {
     );
   }
 
-  /// Change time period in history screen
   void changeTimePeriod(TimePeriod period) {
     loadMeasurementCharts(days: period.days);
   }
 
-  /// Change metric in history screen
   void changeMetric(MeasurementCardType metric) {
     if (state is ChartLoaded) {
       emit((state as ChartLoaded).copyWith(selectedMetric: metric));
     }
   }
 
-  /// Change chart type in history screen
   void changeChartType(ChartType chartType) {
     if (state is ChartLoaded) {
       emit((state as ChartLoaded).copyWith(selectedChartType: chartType));
@@ -165,7 +149,6 @@ class ProgressCubit extends Cubit<ProgressState> {
 
   String? _currentExerciseId;
 
-  /// Load exercise progress charts
   Future<void> loadExerciseProgress(
     String exerciseId, {
     TimePeriod period = TimePeriod.month,
@@ -195,7 +178,6 @@ class ProgressCubit extends Cubit<ProgressState> {
     );
   }
 
-  /// Change exercise metric
   void changeExerciseMetric(ExerciseMetricType metric) {
     if (state is ExerciseProgressLoaded) {
       final currentState = state as ExerciseProgressLoaded;
@@ -203,14 +185,12 @@ class ProgressCubit extends Cubit<ProgressState> {
     }
   }
 
-  /// Change exercise time period
   void changeExerciseTimePeriod(TimePeriod period) {
     if (state is ExerciseProgressLoaded && _currentExerciseId != null) {
       loadExerciseProgress(_currentExerciseId!, period: period);
     }
   }
 
-  /// Change exercise chart type
   void changeExerciseChartType(ChartType chartType) {
     if (state is ExerciseProgressLoaded) {
       final currentState = state as ExerciseProgressLoaded;
@@ -218,9 +198,7 @@ class ProgressCubit extends Cubit<ProgressState> {
     }
   }
 
-  /// Check and celebrate progress achievements
   void _checkAndCelebrate(MeasurementCardsResponse cards) async {
-    // Check if celebrations are disabled
     final isCelebrationDisabled =
         await CelebrationPrefs.isCelebrationDisabled();
     if (isCelebrationDisabled) {
@@ -243,7 +221,6 @@ class ProgressCubit extends Cubit<ProgressState> {
 
         final isGoodDirection = progressPercent > 0;
 
-        // Get localized message
         final message = _getLocalizedCelebrationMessage(
           weightChange: weightChange,
           isGoodDirection: isGoodDirection,
@@ -264,12 +241,10 @@ class ProgressCubit extends Cubit<ProgressState> {
     }
   }
 
-  /// Helper method to get localized celebration message
   String _getLocalizedCelebrationMessage({
     required double weightChange,
     required bool isGoodDirection,
   }) {
-    // Get current locale
     final locale = Intl.getCurrentLocale();
     final isArabic = locale.startsWith('ar');
 

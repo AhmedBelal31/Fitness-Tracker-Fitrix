@@ -21,8 +21,8 @@ class MeasurementCardsResponse {
 class WeightCard {
   final double firstWeight;
   final double lastWeight;
-  final double? weightGoal; // Made nullable
-  final double weightGained; // Changed from weightLost to weightGained
+  final double? weightGoal;
+  final double weightGained;
 
   WeightCard({
     required this.firstWeight,
@@ -35,21 +35,19 @@ class WeightCard {
     return WeightCard(
       firstWeight: (json['firstWeight'] as num?)?.toDouble() ?? 0.0,
       lastWeight: (json['lastWeight'] as num?)?.toDouble() ?? 0.0,
-      weightGoal: (json['weightGoal'] as num?)?.toDouble(), // Allow null
-      weightGained:
-          (json['weightGained'] as num?)?.toDouble() ?? 0.0, // Changed key
+      weightGoal: (json['weightGoal'] as num?)?.toDouble(),
+      weightGained: (json['weightGained'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
-  // Helper getter for weight lost (if needed)
   double get weightLost => -weightGained;
 }
 
 class BodyFatCard {
   final double firstBodyFat;
   final double lastBodyFat;
-  final double? bodyFatGoal; // Made nullable
-  final double bodyFatGained; // Changed from bodyFatLost to bodyFatGained
+  final double? bodyFatGoal;
+  final double bodyFatGained;
 
   BodyFatCard({
     required this.firstBodyFat,
@@ -62,9 +60,8 @@ class BodyFatCard {
     return BodyFatCard(
       firstBodyFat: (json['firstBodyFat'] as num?)?.toDouble() ?? 0.0,
       lastBodyFat: (json['lastBodyFat'] as num?)?.toDouble() ?? 0.0,
-      bodyFatGoal: (json['bodyFatGoal'] as num?)?.toDouble(), // Allow null
-      bodyFatGained:
-          (json['bodyFatGained'] as num?)?.toDouble() ?? 0.0, // Changed key
+      bodyFatGoal: (json['bodyFatGoal'] as num?)?.toDouble(),
+      bodyFatGained: (json['bodyFatGained'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
@@ -88,8 +85,7 @@ class MuscleMassCard {
     return MuscleMassCard(
       firstMuscleMass: (json['firstMuscleMass'] as num?)?.toDouble() ?? 0.0,
       lastMuscleMass: (json['lastMuscleMass'] as num?)?.toDouble() ?? 0.0,
-      muscleMassGoal: (json['muscleMassGoal'] as num?)
-          ?.toDouble(), // Allow null
+      muscleMassGoal: (json['muscleMassGoal'] as num?)?.toDouble(),
       muscleMassGained: (json['muscleMassGained'] as num?)?.toDouble() ?? 0.0,
     );
   }

@@ -63,7 +63,7 @@ enum TimePeriod {
   year(365, 'period_1_year');
 
   final int days;
-  final String labelKey; // ✅ Now stores localization key
+  final String labelKey;
   const TimePeriod(this.days, this.labelKey);
 
   String getLabel(S s) {
