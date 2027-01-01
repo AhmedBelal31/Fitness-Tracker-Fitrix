@@ -1,5 +1,7 @@
+import '../networking/api_constants.dart';
+
 class ImageUrlHelper {
-  static const String baseUrl = 'https://gymassistantapi.runasp.net';
+  static const String baseUrl = ApiEndpoints.serverBaseUrl;
 
   static String getFullImageUrl(String? imageUrl) {
     if (imageUrl == null || imageUrl.isEmpty) {

@@ -69,6 +69,9 @@ class SignalRService {
     if (connection == null) return;
     _hubConnection = null;
 
+    connection.off('ReceiveMessage');
+    connection.off('MessageRead');
+
     try {
       await connection.stop();
       AppLogger.i('SignalR disconnected');

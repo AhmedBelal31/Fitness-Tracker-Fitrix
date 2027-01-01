@@ -3,33 +3,34 @@ import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'api_constants.dart';
 import 'auth_interceptor.dart';
+import 'token_manager.dart';
 
 class ApiService {
   final Dio _dio;
 
-  ApiService()
-    : _dio = Dio(
-        BaseOptions(
-          baseUrl: ApiEndpoints.apiBaseUrl,
-          connectTimeout: const Duration(seconds: 30),
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-          },
-          // Allow 4xx responses through so repositories can parse structured error payloads manually.
-          validateStatus: (status) {
-            return status != null && status < 500;
-          },
-        ),
-      ) {
+  ApiService({Dio? dio, TokenManager? tokenManager})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: ApiEndpoints.apiBaseUrl,
+              connectTimeout: const Duration(seconds: 30),
+              sendTimeout: const Duration(seconds: 30),
+              receiveTimeout: const Duration(seconds: 30),
+              headers: const {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+              },
+              // Allow 4xx responses through so repositories can parse structured error payloads manually.
+              validateStatus: _validateStatus,
+            ),
+          ) {
     _dio.interceptors.addAll([
-      AuthInterceptor(_dio),
+      AuthInterceptor(_dio, tokenManager: tokenManager),
       PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseBody: true,
+        requestHeader: false,
+        requestBody: false,
+        responseBody: false,
         responseHeader: false,
         error: true,
         compact: true,
@@ -39,23 +40,32 @@ class ApiService {
     ]);
   }
 
+  static bool _validateStatus(int? status) => status != null && status < 500;
+
+  Options _buildOptions({
+    Map<String, String>? headers,
+    String? defaultContentType,
+    String? contentType,
+  }) => Options(
+    headers: defaultContentType == null
+        ? headers
+        : {'Content-Type': defaultContentType, ...?headers},
+    followRedirects: false,
+    validateStatus: _validateStatus,
+    contentType: contentType,
+  );
+
   Future<Response> get(
     String endpoint, {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.get(
-      endpoint,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: headers,
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.get(
+    endpoint,
+    queryParameters: queryParameters,
+    options: _buildOptions(headers: headers),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> postRequest(
     String endpoint, {
@@ -63,59 +73,47 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.post(
-      endpoint,
-      data: data,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: {'Content-Type': 'application/json', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.post(
+    endpoint,
+    data: data,
+    queryParameters: queryParameters,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'application/json',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> postRequestWithFormData(
     String endpoint,
     FormData formData, {
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.post(
-      endpoint,
-      data: formData,
-      options: Options(
-        headers: {'Content-Type': 'multipart/form-data', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.post(
+    endpoint,
+    data: formData,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'multipart/form-data',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> postRequestWithUrlEncoded(
     String endpoint,
     Map<String, dynamic> data, {
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.post(
-      endpoint,
-      data: data,
-      options: Options(
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          ...?headers,
-        },
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-        contentType: Headers.formUrlEncodedContentType,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.post(
+    endpoint,
+    data: data,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'application/x-www-form-urlencoded',
+      contentType: Headers.formUrlEncodedContentType,
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> putRequest(
     String endpoint, {
@@ -123,37 +121,31 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.put(
-      endpoint,
-      data: data,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: {'Content-Type': 'application/json', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.put(
+    endpoint,
+    data: data,
+    queryParameters: queryParameters,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'application/json',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> putRequestWithFormData(
     String endpoint,
     FormData formData, {
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.put(
-      endpoint,
-      data: formData,
-      options: Options(
-        headers: {'Content-Type': 'multipart/form-data', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.put(
+    endpoint,
+    data: formData,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'multipart/form-data',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> patchRequest(
     String endpoint, {
@@ -161,19 +153,16 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.patch(
-      endpoint,
-      data: data,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: {'Content-Type': 'application/json', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.patch(
+    endpoint,
+    data: data,
+    queryParameters: queryParameters,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'application/json',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> patchRequestWithUrlEncoded(
     String endpoint, {
@@ -181,40 +170,31 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.patch(
-      endpoint,
-      data: data,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          ...?headers,
-        },
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.patch(
+    endpoint,
+    data: data,
+    queryParameters: queryParameters,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'application/x-www-form-urlencoded',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> patchRequestWithFormData(
     String endpoint,
     FormData formData, {
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.patch(
-      endpoint,
-      data: formData,
-      options: Options(
-        headers: {'Content-Type': 'multipart/form-data', ...?headers},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.patch(
+    endpoint,
+    data: formData,
+    options: _buildOptions(
+      headers: headers,
+      defaultContentType: 'multipart/form-data',
+    ),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> deleteRequest(
     String endpoint, {
@@ -222,19 +202,13 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Map<String, String>? headers,
     CancelToken? cancelToken,
-  }) {
-    return _dio.delete(
-      endpoint,
-      data: data,
-      queryParameters: queryParameters,
-      options: Options(
-        headers: headers,
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
-      cancelToken: cancelToken,
-    );
-  }
+  }) => _dio.delete(
+    endpoint,
+    data: data,
+    queryParameters: queryParameters,
+    options: _buildOptions(headers: headers),
+    cancelToken: cancelToken,
+  );
 
   Future<Response> downloadFile(
     String endpoint,
@@ -242,15 +216,13 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
     ProgressCallback? onReceiveProgress,
-  }) {
-    return _dio.download(
-      endpoint,
-      savePath,
-      queryParameters: queryParameters,
-      cancelToken: cancelToken,
-      onReceiveProgress: onReceiveProgress,
-    );
-  }
+  }) => _dio.download(
+    endpoint,
+    savePath,
+    queryParameters: queryParameters,
+    cancelToken: cancelToken,
+    onReceiveProgress: onReceiveProgress,
+  );
 
   Future<Response> uploadFile(
     String endpoint,
@@ -262,17 +234,12 @@ class ApiService {
   }) async {
     final formData = FormData.fromMap({
       fileKey: await MultipartFile.fromFile(filePath),
-      if (additionalData != null) ...additionalData,
+      ...?additionalData,
     });
-
     return _dio.post(
       endpoint,
       data: formData,
-      options: Options(
-        headers: {'Content-Type': 'multipart/form-data'},
-        followRedirects: false,
-        validateStatus: (status) => status != null && status < 500,
-      ),
+      options: _buildOptions(defaultContentType: 'multipart/form-data'),
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
     );

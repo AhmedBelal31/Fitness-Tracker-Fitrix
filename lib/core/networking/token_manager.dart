@@ -28,7 +28,7 @@ class TokenManager {
 
   static Future<DateTime> _fetchUtcNow() async {
     try {
-      return (await NTP.now()).toUtc();
+      return (await NTP.now().timeout(const Duration(seconds: 3))).toUtc();
     } catch (_) {
       return DateTime.now().toUtc();
     }
@@ -155,11 +155,5 @@ class TokenManager {
   Future<void> clearAll() async {
     await clearTokens();
     await clearSavedEmail();
-  }
-
-  Future<void> debugPrintAll() async {
-    final hasAccess = (await getAccessToken()) != null;
-    final hasRefresh = (await getRefreshToken()) != null;
-    AppLogger.d('TokenManager state: access=$hasAccess, refresh=$hasRefresh');
   }
 }

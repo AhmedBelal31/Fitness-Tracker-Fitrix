@@ -47,6 +47,32 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
+  Future<void> onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) async {
+    if (response.statusCode != 401 ||
+        _shouldSkipAuth(response.requestOptions.path) ||
+        response.requestOptions.extra[_retriedExtraKey] == true) {
+      return handler.next(response);
+    }
+
+    final newToken = await _getOrRefreshAccessToken();
+    if (newToken == null || newToken.isEmpty) {
+      return handler.next(response);
+    }
+
+    try {
+      final retryOptions = response.requestOptions
+        ..headers['Authorization'] = 'Bearer $newToken'
+        ..extra[_retriedExtraKey] = true;
+      return handler.resolve(await _dio.fetch(retryOptions));
+    } catch (_) {
+      return handler.next(response);
+    }
+  }
+
+  @override
   Future<void> onError(
     DioException err,
     ErrorInterceptorHandler handler,
@@ -132,9 +158,11 @@ class AuthInterceptor extends Interceptor {
     return newAccessToken;
   }
 
-  bool _shouldSkipAuth(String path) =>
-      path.contains('login') ||
-      path.contains('register') ||
-      path.contains('refresh-token') ||
-      path.contains('forgot-password');
+  bool _shouldSkipAuth(String path) {
+    final normalized = path.toLowerCase();
+    return normalized.contains('auth/login') ||
+        normalized.contains('auth/register') ||
+        normalized.contains('auth/refresh-token') ||
+        normalized.contains('auth/forgot-password');
+  }
 }

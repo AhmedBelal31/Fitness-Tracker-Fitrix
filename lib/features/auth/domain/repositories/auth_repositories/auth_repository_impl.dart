@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:fitrix/core/helpers/repository_helper.dart';
 import 'package:fitrix/core/networking/token_manager.dart';
 import '../../../../../core/networking/api_constants.dart';
 import '../../../../../core/networking/dio_helper.dart';
@@ -203,10 +204,4 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ServerFailure(e.toString()));
     }
   }
-}
-
-class ServerFailureWithFields extends ServerFailure {
-  final Map<String, String>? fieldErrors;
-
-  ServerFailureWithFields(super.errorMessage, {this.fieldErrors});
 }

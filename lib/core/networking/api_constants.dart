@@ -1,5 +1,6 @@
 class ApiEndpoints {
-  static const String apiBaseUrl = "https://gymassistantapi.runasp.net/api/";
+  static const String serverBaseUrl = 'https://gymassistantapi.runasp.net';
+  static const String apiBaseUrl = '$serverBaseUrl/api/';
 
   static const String login = "Auth/login";
   static const String register = "Auth/register";

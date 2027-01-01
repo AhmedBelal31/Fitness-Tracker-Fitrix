@@ -177,5 +177,99 @@ void main() {
         expect(refreshCalls, 1);
       },
     );
+
+    test(
+      'refreshes token once for concurrent 401 responses when validateStatus allows 4xx',
+      () async {
+        final tokenManager = _FakeTokenManager(
+          accessToken: 'expired-tok',
+          refreshToken: 'refresh-tok',
+        );
+        int refreshCalls = 0;
+
+        final refreshDio = Dio(
+          BaseOptions(baseUrl: 'https://example.test/api/'),
+        );
+        refreshDio.httpClientAdapter = _StubAdapter((options) async {
+          refreshCalls++;
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          return _jsonResponse({
+            'accessToken': 'fresh-tok',
+            'refreshToken': 'fresh-refresh',
+          }, 200);
+        });
+
+        final dio = Dio(
+          BaseOptions(
+            baseUrl: 'https://example.test/api/',
+            validateStatus: (status) => status != null && status < 500,
+          ),
+        );
+        dio.httpClientAdapter = _StubAdapter((options) async {
+          if (options.headers['Authorization'] == 'Bearer fresh-tok') {
+            return _jsonResponse({'path': options.path}, 200);
+          }
+          return _jsonResponse({'message': 'Unauthorized'}, 401);
+        });
+        dio.interceptors.add(
+          AuthInterceptor(
+            dio,
+            tokenManager: tokenManager,
+            refreshDioFactory: () => refreshDio,
+          ),
+        );
+
+        final responses = await Future.wait([dio.get('one'), dio.get('two')]);
+
+        expect(refreshCalls, 1);
+        expect(tokenManager.saveCalls, 1);
+        expect(responses[0].statusCode, 200);
+        expect(responses[1].statusCode, 200);
+      },
+    );
+
+    test(
+      'returns 401 without looping when retried response is still 401 under validateStatus < 500',
+      () async {
+        final tokenManager = _FakeTokenManager(
+          accessToken: 'expired-tok',
+          refreshToken: 'refresh-tok',
+        );
+        int refreshCalls = 0;
+
+        final refreshDio = Dio(
+          BaseOptions(baseUrl: 'https://example.test/api/'),
+        );
+        refreshDio.httpClientAdapter = _StubAdapter((options) async {
+          refreshCalls++;
+          return _jsonResponse({
+            'accessToken': 'still-bad-tok',
+            'refreshToken': 'refresh-2',
+          }, 200);
+        });
+
+        final dio = Dio(
+          BaseOptions(
+            baseUrl: 'https://example.test/api/',
+            validateStatus: (status) => status != null && status < 500,
+          ),
+        );
+        dio.httpClientAdapter = _StubAdapter((options) async {
+          return _jsonResponse({'message': 'Unauthorized'}, 401);
+        });
+        dio.interceptors.add(
+          AuthInterceptor(
+            dio,
+            tokenManager: tokenManager,
+            refreshDioFactory: () => refreshDio,
+          ),
+        );
+
+        final response = await dio.get('protected');
+
+        expect(response.statusCode, 401);
+        expect(refreshCalls, 1);
+      },
+    );
   });
 }
