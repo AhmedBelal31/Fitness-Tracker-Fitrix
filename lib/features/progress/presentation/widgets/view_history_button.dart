@@ -1,6 +1,6 @@
+import 'package:fitrix/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fitrix/generated/l10n.dart';
 import '../../../../core/theming/app_colors.dart';
 import '../screens/measurement_history_screen.dart';
 
@@ -92,23 +92,20 @@ class ViewHistoryButton extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _buildMiniChartIcon(
-                  Icons.show_chart,
-                  s.line_chart,
-                  isDark,
-                  context,
+                _MiniChartIcon(
+                  icon: Icons.show_chart,
+                  label: s.line_chart,
+                  isDark: isDark,
                 ),
-                _buildMiniChartIcon(
-                  Icons.bar_chart,
-                  s.bar_chart,
-                  isDark,
-                  context,
+                _MiniChartIcon(
+                  icon: Icons.bar_chart,
+                  label: s.bar_chart,
+                  isDark: isDark,
                 ),
-                _buildMiniChartIcon(
-                  Icons.area_chart,
-                  s.area_chart,
-                  isDark,
-                  context,
+                _MiniChartIcon(
+                  icon: Icons.area_chart,
+                  label: s.area_chart,
+                  isDark: isDark,
                 ),
               ],
             ),
@@ -117,13 +114,21 @@ class ViewHistoryButton extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildMiniChartIcon(
-    IconData icon,
-    String label,
-    bool isDark,
-    context,
-  ) {
+class _MiniChartIcon extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isDark;
+
+  const _MiniChartIcon({
+    required this.icon,
+    required this.label,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       children: [
         Container(

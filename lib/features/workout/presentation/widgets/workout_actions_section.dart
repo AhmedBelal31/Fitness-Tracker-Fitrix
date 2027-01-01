@@ -26,24 +26,50 @@ class WorkoutActionsSection extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.0, end: 1.0),
       duration: const Duration(milliseconds: 600),
-      builder: (context, value, child) {
+      builder: (context, value, _) {
         return Transform.scale(
           scale: value,
           child: AnimatedBuilder(
             animation: timerManager,
-            builder: (context, child) {
-              if (workout.isCompleted) return _buildCompletedBadge(s, context);
-              if (!timerManager.isRunning) return _buildStartButton(context, s);
-              return _buildCompleteButton(context, s);
+            builder: (context, _) {
+              if (workout.isCompleted) {
+                return _CompletedBadge(label: s.workout_completed);
+              }
+              if (!timerManager.isRunning) {
+                return _StartWorkoutButton(
+                  workoutId: workoutId,
+                  timerManager: timerManager,
+                  label: s.start_workout,
+                );
+              }
+              return _CompleteWorkoutButton(
+                workoutId: workoutId,
+                timerManager: timerManager,
+                label: '${timerManager.elapsedTime} - ${s.complete_workout}',
+              );
             },
           ),
         );
       },
     );
   }
+}
 
-  Widget _buildStartButton(BuildContext context, S s) {
+class _StartWorkoutButton extends StatelessWidget {
+  final String workoutId;
+  final WorkoutTimerManager timerManager;
+  final String label;
+
+  const _StartWorkoutButton({
+    required this.workoutId,
+    required this.timerManager,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final foreground = isDark ? ColorsManager.darkScaffold : Colors.white;
 
     return SizedBox(
       width: double.infinity,
@@ -54,16 +80,13 @@ class WorkoutActionsSection extends StatelessWidget {
             context.read<WorkoutsCubit>().startWorkoutSession(workoutId);
           }
         },
-        icon: Icon(
-          Icons.play_arrow,
-          color: isDark ? ColorsManager.darkScaffold : Colors.white,
-        ),
+        icon: Icon(Icons.play_arrow, color: foreground),
         label: Text(
-          s.start_workout,
+          label,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: isDark ? ColorsManager.darkScaffold : Colors.white,
+            color: foreground,
           ),
         ),
         style: ElevatedButton.styleFrom(
@@ -76,9 +99,23 @@ class WorkoutActionsSection extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildCompleteButton(BuildContext context, S s) {
+class _CompleteWorkoutButton extends StatelessWidget {
+  final String workoutId;
+  final WorkoutTimerManager timerManager;
+  final String label;
+
+  const _CompleteWorkoutButton({
+    required this.workoutId,
+    required this.timerManager,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final foreground = isDark ? ColorsManager.darkScaffold : Colors.white;
 
     return SizedBox(
       width: double.infinity,
@@ -92,16 +129,13 @@ class WorkoutActionsSection extends StatelessWidget {
             );
           }
         },
-        icon: Icon(
-          Icons.check_circle,
-          color: isDark ? ColorsManager.darkScaffold : Colors.white,
-        ),
+        icon: Icon(Icons.check_circle, color: foreground),
         label: Text(
-          '${timerManager.elapsedTime} - ${s.complete_workout}',
+          label,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: isDark ? ColorsManager.darkScaffold : Colors.white,
+            color: foreground,
           ),
         ),
         style: ElevatedButton.styleFrom(
@@ -114,8 +148,15 @@ class WorkoutActionsSection extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildCompletedBadge(S s, BuildContext context) {
+class _CompletedBadge extends StatelessWidget {
+  final String label;
+
+  const _CompletedBadge({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -131,8 +172,8 @@ class WorkoutActionsSection extends StatelessWidget {
           const Icon(Icons.check_circle, color: ColorsManager.success),
           SizedBox(width: 8.w),
           Text(
-            s.workout_completed,
-            style: TextStyle(
+            label,
+            style: const TextStyle(
               fontSize: 14,
               color: ColorsManager.success,
               fontWeight: FontWeight.bold,

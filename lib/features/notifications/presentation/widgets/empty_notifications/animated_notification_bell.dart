@@ -89,57 +89,59 @@ class _AnimatedNotificationBellState extends State<AnimatedNotificationBell>
     final secondaryGreen = ColorsManager.getSecondaryGreen(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return AnimatedBuilder(
-      animation: Listenable.merge([
-        _floatController,
-        _rotateController,
-        _particleController,
-        _shimmerController,
-      ]),
-      builder: (context, child) {
-        return Transform.translate(
-          offset: Offset(0, _floatAnimation.value),
-          child: Transform.rotate(
-            angle: _rotateAnimation.value,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                CustomPaint(
-                  size: Size(250.w, 250.h),
-                  painter: ParticlesPainter(
-                    particles: _particles,
-                    animationValue: _particleAnimation.value,
-                    primaryColor: primaryGreen,
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: Listenable.merge([
+          _floatController,
+          _rotateController,
+          _particleController,
+          _shimmerController,
+        ]),
+        builder: (context, child) {
+          return Transform.translate(
+            offset: Offset(0, _floatAnimation.value),
+            child: Transform.rotate(
+              angle: _rotateAnimation.value,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  CustomPaint(
+                    size: Size(250.w, 250.h),
+                    painter: ParticlesPainter(
+                      particles: _particles,
+                      animationValue: _particleAnimation.value,
+                      primaryColor: primaryGreen,
+                    ),
                   ),
-                ),
-                CustomPaint(
-                  size: Size(200.w, 200.h),
-                  painter: Enhanced3DBellPainter(
-                    primaryColor: primaryGreen,
-                    secondaryColor: secondaryGreen,
-                    isDark: isDark,
-                    shimmerValue: _shimmerAnimation.value,
+                  CustomPaint(
+                    size: Size(200.w, 200.h),
+                    painter: Enhanced3DBellPainter(
+                      primaryColor: primaryGreen,
+                      secondaryColor: secondaryGreen,
+                      isDark: isDark,
+                      shimmerValue: _shimmerAnimation.value,
+                    ),
                   ),
-                ),
-                Container(
-                  width: 200.w,
-                  height: 200.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: primaryGreen.withValues(alpha: 0.3),
-                        blurRadius: 40,
-                        spreadRadius: 10,
-                      ),
-                    ],
+                  Container(
+                    width: 200.w,
+                    height: 200.h,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: primaryGreen.withValues(alpha: 0.3),
+                          blurRadius: 40,
+                          spreadRadius: 10,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitrix/core/theming/styles.dart';
 import 'package:fitrix/generated/l10n.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
 
 class MeasurementsListCard extends StatelessWidget {
@@ -21,12 +21,31 @@ class MeasurementsListCard extends StatelessWidget {
         boxShadow: ColorsManager.cardShadow,
       ),
       child: Column(
-        children: measurements.map((m) => _buildMeasurementItem(m)).toList(),
+        children: measurements
+            .map((m) => _MeasurementItemRow(measurement: m, unit: s.cm))
+            .toList(),
       ),
     );
   }
 
-  Widget _buildMeasurementItem(Map<String, String> measurement) {
+  List<Map<String, String>> _getMeasurements() {
+    return [
+      {'label': s.chest, 'value': '102', 'change': '+2'},
+      {'label': s.waist, 'value': '85', 'change': '-3'},
+      {'label': s.arms, 'value': '38', 'change': '+1'},
+      {'label': s.thighs, 'value': '58', 'change': '+2'},
+    ];
+  }
+}
+
+class _MeasurementItemRow extends StatelessWidget {
+  final Map<String, String> measurement;
+  final String unit;
+
+  const _MeasurementItemRow({required this.measurement, required this.unit});
+
+  @override
+  Widget build(BuildContext context) {
     final change = double.parse(measurement['change']!);
     final isPositive = change > 0;
 
@@ -39,42 +58,47 @@ class MeasurementsListCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                '${measurement['value']} ${s.cm}',
+                '${measurement['value']} $unit',
                 style: TextStyles.font16PrimaryTextRegular,
               ),
               SizedBox(width: 8.w),
-              _buildChangeBadge(change, isPositive),
+              _MeasurementChangeBadge(
+                change: change,
+                isPositive: isPositive,
+                unit: unit,
+              ),
             ],
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildChangeBadge(double change, bool isPositive) {
+class _MeasurementChangeBadge extends StatelessWidget {
+  final double change;
+  final bool isPositive;
+  final String unit;
+
+  const _MeasurementChangeBadge({
+    required this.change,
+    required this.isPositive,
+    required this.unit,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isPositive ? ColorsManager.success : ColorsManager.error;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: isPositive
-            ? ColorsManager.success.withValues(alpha: 0.1)
-            : ColorsManager.error.withValues(alpha: 0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Text(
-        '${isPositive ? '+' : ''}${change.toStringAsFixed(0)} ${s.cm}',
-        style: TextStyles.caption.copyWith(
-          color: isPositive ? ColorsManager.success : ColorsManager.error,
-        ),
+        '${isPositive ? '+' : ''}${change.toStringAsFixed(0)} $unit',
+        style: TextStyles.caption.copyWith(color: color),
       ),
     );
-  }
-
-  List<Map<String, String>> _getMeasurements() {
-    return [
-      {'label': s.chest, 'value': '102', 'change': '+2'},
-      {'label': s.waist, 'value': '85', 'change': '-3'},
-      {'label': s.arms, 'value': '38', 'change': '+1'},
-      {'label': s.thighs, 'value': '58', 'change': '+2'},
-    ];
   }
 }

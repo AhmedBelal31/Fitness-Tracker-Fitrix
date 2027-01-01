@@ -1,14 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import '../../../../core/common_ui/widgets/app_logger.dart';
+import '../../../../core/helpers/repository_helper.dart';
 import '../../../../core/networking/api_constants.dart';
 import '../../../../core/networking/dio_helper.dart';
 import '../../../../core/networking/error/failures.dart';
+import '../../domain/repositories/chat_repository.dart';
 import '../models/chat_conversation.dart';
 import '../models/chat_message.dart';
-import '../../domain/repositories/chat_repository.dart';
 
-class ChatRepositoryImpl implements ChatRepository {
+class ChatRepositoryImpl extends RepositoryHelper implements ChatRepository {
   final ApiService apiService;
 
   ChatRepositoryImpl({required this.apiService});
@@ -17,23 +17,15 @@ class ChatRepositoryImpl implements ChatRepository {
   Future<Either<Failure, List<ChatConversation>>> getConversations({
     int pageSize = 20,
     int pageNumber = 1,
-  }) async {
-    try {
-      final response = await apiService.get(
-        ApiEndpoints.chatConversations,
-        queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
-      );
-      final conversations = (response.data as List)
-          .map((json) => ChatConversation.fromJson(json))
-          .toList();
-      return Right(conversations);
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e, stack) {
-      AppLogger.e('Failed to load conversations', error: e, stackTrace: stack);
-      return Left(ServerFailure('Failed to load conversations.'));
-    }
-  }
+  }) => execute(() async {
+    final response = await apiService.get(
+      ApiEndpoints.chatConversations,
+      queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
+    );
+    return (response.data as List)
+        .map((json) => ChatConversation.fromJson(json))
+        .toList();
+  });
 
   @override
   Future<Either<Failure, ChatConversation>> getOrCreateConversation({
@@ -57,12 +49,7 @@ class ChatRepositoryImpl implements ChatRepository {
         }
       }
       return Left(ServerFailure.fromDioException(e));
-    } catch (e, stack) {
-      AppLogger.e(
-        'Failed to get or create conversation',
-        error: e,
-        stackTrace: stack,
-      );
+    } catch (_) {
       return Left(ServerFailure('Failed to get/create conversation.'));
     }
   }
@@ -71,61 +58,40 @@ class ChatRepositoryImpl implements ChatRepository {
   Future<Either<Failure, ChatMessage>> sendMessage({
     required String conversationId,
     required String content,
-  }) async {
-    try {
-      final formData = FormData.fromMap({'Content': content, 'Type': 'Text'});
-      final response = await apiService.postRequest(
-        '${ApiEndpoints.chatConversations}/$conversationId/messages',
-        data: formData,
-      );
-      return Right(ChatMessage.fromJson(response.data));
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e, stack) {
-      AppLogger.e('Failed to send message', error: e, stackTrace: stack);
-      return Left(ServerFailure('Failed to send message.'));
-    }
-  }
+  }) => execute(() async {
+    final formData = FormData.fromMap({'Content': content, 'Type': 'Text'});
+    final response = await apiService.postRequest(
+      '${ApiEndpoints.chatConversations}/$conversationId/messages',
+      data: formData,
+    );
+    return ChatMessage.fromJson(response.data);
+  });
 
   @override
   Future<Either<Failure, List<ChatMessage>>> getMessages({
     required String conversationId,
     int pageSize = 50,
     int pageNumber = 1,
-  }) async {
-    try {
-      final response = await apiService.get(
-        '${ApiEndpoints.chatConversations}/$conversationId/messages',
-        queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
-      );
-      if (response.data is! List) return const Right(<ChatMessage>[]);
-      final messages = (response.data as List)
-          .map((json) => ChatMessage.fromJson(json))
-          .toList();
-      return Right(messages);
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e, stack) {
-      AppLogger.e('Failed to load messages', error: e, stackTrace: stack);
-      return Left(ServerFailure('Failed to load messages.'));
-    }
-  }
+  }) => execute(() async {
+    final response = await apiService.get(
+      '${ApiEndpoints.chatConversations}/$conversationId/messages',
+      queryParameters: {'pageSize': pageSize, 'pageNumber': pageNumber},
+    );
+    if (response.data is! List) return const <ChatMessage>[];
+    return (response.data as List)
+        .map((json) => ChatMessage.fromJson(json))
+        .toList();
+  });
 
   @override
-  Future<Either<Failure, int>> getUnreadCount({String? conversationId}) async {
-    try {
-      final response = await apiService.get(
-        ApiEndpoints.chatUnreadCount,
-        queryParameters: conversationId != null
-            ? {'conversationId': conversationId}
-            : null,
-      );
-      return Right(response.data as int);
-    } on DioException catch (e) {
-      return Left(ServerFailure.fromDioException(e));
-    } catch (e, stack) {
-      AppLogger.e('Failed to get unread count', error: e, stackTrace: stack);
-      return Left(ServerFailure('Failed to get unread count.'));
-    }
-  }
+  Future<Either<Failure, int>> getUnreadCount({String? conversationId}) =>
+      execute(() async {
+        final response = await apiService.get(
+          ApiEndpoints.chatUnreadCount,
+          queryParameters: conversationId != null
+              ? {'conversationId': conversationId}
+              : null,
+        );
+        return response.data as int;
+      });
 }

@@ -95,9 +95,36 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildTabItem("Active", 0),
-                _buildTabItem("Requests", 1),
-                _buildTabItem("Find", 2),
+                _ClientTabItem(
+                  title: 'Active',
+                  isSelected: selectedIndex == 0,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 0;
+                      _tabController.animateTo(0);
+                    });
+                  },
+                ),
+                _ClientTabItem(
+                  title: 'Requests',
+                  isSelected: selectedIndex == 1,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 1;
+                      _tabController.animateTo(1);
+                    });
+                  },
+                ),
+                _ClientTabItem(
+                  title: 'Find',
+                  isSelected: selectedIndex == 2,
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 2;
+                      _tabController.animateTo(2);
+                    });
+                  },
+                ),
               ],
             ),
           ),
@@ -114,39 +141,6 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTabItem(String title, int index) {
-    bool isSelected = selectedIndex == index;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-          _tabController.animateTo(index);
-        });
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 18.w),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? ColorsManager.getSecondaryGreen(context)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Text(
-          title,
-          style: TextStyle(
-            color: isSelected
-                ? Colors.black
-                : ColorsManager.getSecondaryText(context),
-            fontWeight: FontWeight.w600,
-            fontSize: 13.sp,
-          ),
-        ),
       ),
     );
   }
@@ -170,6 +164,45 @@ class _TrainerClientsScreenBodyState extends State<TrainerClientsScreenBody>
             child: Text(S.of(context).find_clients),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ClientTabItem extends StatelessWidget {
+  final String title;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _ClientTabItem({
+    required this.title,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 18.w),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? ColorsManager.getSecondaryGreen(context)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Text(
+          title,
+          style: TextStyle(
+            color: isSelected
+                ? Colors.black
+                : ColorsManager.getSecondaryText(context),
+            fontWeight: FontWeight.w600,
+            fontSize: 13.sp,
+          ),
+        ),
       ),
     );
   }

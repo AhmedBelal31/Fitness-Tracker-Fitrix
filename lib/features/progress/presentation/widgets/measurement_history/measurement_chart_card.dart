@@ -21,36 +21,6 @@ class MeasurementChartCard extends StatelessWidget {
     required this.onChartTypeChanged,
   });
 
-  Widget _buildChartWidget() {
-    final data = getMeasurementChartData(state);
-    final unit = getMeasurementUnit(state.selectedMetric);
-    final color = getMeasurementColor(state.selectedMetric);
-
-    switch (state.selectedChartType) {
-      case ChartType.line:
-        return ProgressLineChart(
-          key: ValueKey('line_${state.selectedMetric}'),
-          data: data,
-          unit: unit,
-          lineColor: color,
-        );
-      case ChartType.bar:
-        return ProgressBarChart(
-          key: ValueKey('bar_${state.selectedMetric}'),
-          data: data,
-          unit: unit,
-          barColor: color,
-        );
-      case ChartType.area:
-        return ProgressAreaChart(
-          key: ValueKey('area_${state.selectedMetric}'),
-          data: data,
-          unit: unit,
-          areaColor: color,
-        );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
@@ -109,7 +79,7 @@ class MeasurementChartCard extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             color: dividerColor,
           ),
-          _buildChartWidget(),
+          _SelectedMeasurementChart(state: state),
           Container(
             height: 1,
             margin: EdgeInsets.symmetric(horizontal: 16.w),
@@ -119,5 +89,39 @@ class MeasurementChartCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _SelectedMeasurementChart extends StatelessWidget {
+  final ChartLoaded state;
+
+  const _SelectedMeasurementChart({required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    final data = getMeasurementChartData(state);
+    final unit = getMeasurementUnit(state.selectedMetric);
+    final color = getMeasurementColor(state.selectedMetric);
+
+    return switch (state.selectedChartType) {
+      ChartType.line => ProgressLineChart(
+        key: ValueKey('line_${state.selectedMetric}'),
+        data: data,
+        unit: unit,
+        lineColor: color,
+      ),
+      ChartType.bar => ProgressBarChart(
+        key: ValueKey('bar_${state.selectedMetric}'),
+        data: data,
+        unit: unit,
+        barColor: color,
+      ),
+      ChartType.area => ProgressAreaChart(
+        key: ValueKey('area_${state.selectedMetric}'),
+        data: data,
+        unit: unit,
+        areaColor: color,
+      ),
+    };
   }
 }

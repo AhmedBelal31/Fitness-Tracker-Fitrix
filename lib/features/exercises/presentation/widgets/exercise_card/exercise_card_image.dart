@@ -43,6 +43,9 @@ class ExerciseCardImage extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: url,
                     fit: BoxFit.cover,
+                    memCacheWidth: 180,
+                    memCacheHeight: 180,
+                    fadeInDuration: const Duration(milliseconds: 150),
                     placeholder: (context, _) => Center(
                       child: CircularProgressIndicator(
                         color: ColorsManager.getPrimaryGreen(context),

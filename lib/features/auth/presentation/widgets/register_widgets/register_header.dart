@@ -8,11 +8,10 @@ class RegisterHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       children: [
-        _buildLogo(context, isDark),
+        const _RegisterLogo(),
         const SizedBox(height: 24),
         Text(
           s.createAccount,
@@ -35,8 +34,14 @@ class RegisterHeader extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildLogo(BuildContext context, bool isDark) {
+class _RegisterLogo extends StatelessWidget {
+  const _RegisterLogo();
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 80,
       height: 80,

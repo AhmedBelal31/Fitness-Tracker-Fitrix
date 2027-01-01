@@ -45,12 +45,12 @@ class SectionSelectionCard extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildIcon(),
+                    _SectionIconBadge(icon: _getSectionIcon(section.name)),
                     SizedBox(height: 12.h),
-                    _buildTitle(),
+                    _SectionTitle(name: section.name ?? ''),
                     if (section.description != null) ...[
                       SizedBox(height: 4.h),
-                      _buildDescription(),
+                      _SectionDescription(description: section.description!),
                     ],
                   ],
                 ),
@@ -78,24 +78,46 @@ class SectionSelectionCard extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon() {
+  static IconData _getSectionIcon(String? rawName) {
+    final name = rawName?.toLowerCase() ?? '';
+    if (name.contains('chest')) return Icons.fitness_center;
+    if (name.contains('back')) return Icons.accessibility_new;
+    if (name.contains('leg')) return Icons.directions_run;
+    if (name.contains('arm')) return Icons.sports_martial_arts;
+    if (name.contains('shoulder')) return Icons.sports_gymnastics;
+    if (name.contains('core') || name.contains('abs')) return Icons.spa;
+    if (name.contains('cardio')) return Icons.favorite;
+    return Icons.fitness_center;
+  }
+}
+
+class _SectionIconBadge extends StatelessWidget {
+  final IconData icon;
+
+  const _SectionIconBadge({required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.2),
         shape: BoxShape.circle,
       ),
-      child: Icon(
-        _getSectionIcon(),
-        color: ColorsManager.whiteText,
-        size: 32.sp,
-      ),
+      child: Icon(icon, color: ColorsManager.whiteText, size: 32.sp),
     );
   }
+}
 
-  Widget _buildTitle() {
+class _SectionTitle extends StatelessWidget {
+  final String name;
+
+  const _SectionTitle({required this.name});
+
+  @override
+  Widget build(BuildContext context) {
     return Text(
-      section.name ?? '',
+      name,
       style: TextStyles.headline3.copyWith(
         color: ColorsManager.whiteText,
         fontSize: 16.sp,
@@ -105,10 +127,17 @@ class SectionSelectionCard extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
     );
   }
+}
 
-  Widget _buildDescription() {
+class _SectionDescription extends StatelessWidget {
+  final String description;
+
+  const _SectionDescription({required this.description});
+
+  @override
+  Widget build(BuildContext context) {
     return Text(
-      section.description ?? '',
+      description,
       style: TextStyles.caption.copyWith(
         color: ColorsManager.whiteText.withValues(alpha: 0.8),
       ),
@@ -116,20 +145,6 @@ class SectionSelectionCard extends StatelessWidget {
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
     );
-  }
-
-  IconData _getSectionIcon() {
-    final name = section.name?.toLowerCase() ?? '';
-
-    if (name.contains('chest')) return Icons.fitness_center;
-    if (name.contains('back')) return Icons.accessibility_new;
-    if (name.contains('leg')) return Icons.directions_run;
-    if (name.contains('arm')) return Icons.sports_martial_arts;
-    if (name.contains('shoulder')) return Icons.sports_gymnastics;
-    if (name.contains('core') || name.contains('abs')) return Icons.spa;
-    if (name.contains('cardio')) return Icons.favorite;
-
-    return Icons.fitness_center;
   }
 }
 

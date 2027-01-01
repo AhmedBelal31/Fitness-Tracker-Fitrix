@@ -18,21 +18,50 @@ class ChartTypeSwitcher extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _buildTypeButton(ChartType.line, Icons.show_chart, context),
+        _ChartTypeButton(
+          type: ChartType.line,
+          icon: Icons.show_chart,
+          isSelected: selectedType == ChartType.line,
+          onTap: () => onTypeChanged(ChartType.line),
+        ),
         SizedBox(width: 8.w),
-        _buildTypeButton(ChartType.bar, Icons.bar_chart, context),
+        _ChartTypeButton(
+          type: ChartType.bar,
+          icon: Icons.bar_chart,
+          isSelected: selectedType == ChartType.bar,
+          onTap: () => onTypeChanged(ChartType.bar),
+        ),
         SizedBox(width: 8.w),
-        _buildTypeButton(ChartType.area, Icons.area_chart, context),
+        _ChartTypeButton(
+          type: ChartType.area,
+          icon: Icons.area_chart,
+          isSelected: selectedType == ChartType.area,
+          onTap: () => onTypeChanged(ChartType.area),
+        ),
       ],
     );
   }
+}
 
-  Widget _buildTypeButton(ChartType type, IconData icon, BuildContext context) {
-    final isSelected = selectedType == type;
+class _ChartTypeButton extends StatelessWidget {
+  final ChartType type;
+  final IconData icon;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _ChartTypeButton({
+    required this.type,
+    required this.icon,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
-      onTap: () => onTypeChanged(type),
+      onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         padding: EdgeInsets.all(10.w),
@@ -59,7 +88,7 @@ class ChartTypeSwitcher extends StatelessWidget {
                     offset: const Offset(0, 4),
                   ),
                 ]
-              : [],
+              : const [],
         ),
         child: Icon(
           icon,

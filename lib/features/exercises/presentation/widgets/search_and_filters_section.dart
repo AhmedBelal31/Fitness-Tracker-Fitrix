@@ -39,15 +39,34 @@ class SearchAndFiltersSection extends StatelessWidget {
             onChanged: onSearchChanged,
           ),
           SizedBox(height: 16.h),
-          _buildFilterChips(s),
+          _DifficultyFilterStrip(
+            currentFilter: currentFilter,
+            onFilterChanged: onFilterChanged,
+          ),
           SizedBox(height: 16.h),
-          _buildCountAndSort(s, context),
+          _ExerciseCountAndSortRow(
+            currentSort: currentSort,
+            onSortChanged: onSortChanged,
+            isAddingToWorkout: isAddingToWorkout,
+          ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildFilterChips(S s) {
+class _DifficultyFilterStrip extends StatelessWidget {
+  final String currentFilter;
+  final ValueChanged<String> onFilterChanged;
+
+  const _DifficultyFilterStrip({
+    required this.currentFilter,
+    required this.onFilterChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -83,8 +102,22 @@ class SearchAndFiltersSection extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildCountAndSort(S s, BuildContext context) {
+class _ExerciseCountAndSortRow extends StatelessWidget {
+  final String currentSort;
+  final ValueChanged<String> onSortChanged;
+  final bool isAddingToWorkout;
+
+  const _ExerciseCountAndSortRow({
+    required this.currentSort,
+    required this.onSortChanged,
+    required this.isAddingToWorkout,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
     return BlocBuilder<ExercisesCubit, ExercisesState>(
       builder: (context, state) {
         final count = state is ExercisesLoaded ? state.exercises.length : 0;
@@ -95,7 +128,7 @@ class SearchAndFiltersSection extends StatelessWidget {
             TweenAnimationBuilder<int>(
               tween: IntTween(begin: 0, end: count),
               duration: const Duration(milliseconds: 600),
-              builder: (context, value, child) {
+              builder: (context, value, _) {
                 return Text(
                   '$value ${s.exercises}',
                   style: TextStyle(
@@ -112,13 +145,11 @@ class SearchAndFiltersSection extends StatelessWidget {
                   Icons.sort,
                   color: ColorsManager.getPrimaryGreen(context),
                 ),
-                onPressed: () {
-                  showSortOptionsSheet(
-                    context: context,
-                    currentSort: currentSort,
-                    onSortChanged: onSortChanged,
-                  );
-                },
+                onPressed: () => showSortOptionsSheet(
+                  context: context,
+                  currentSort: currentSort,
+                  onSortChanged: onSortChanged,
+                ),
               ),
           ],
         );

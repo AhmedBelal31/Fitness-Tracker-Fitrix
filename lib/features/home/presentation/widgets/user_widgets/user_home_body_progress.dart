@@ -42,28 +42,28 @@ class UserHomeBodyProgress extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _buildProgressItem(
-                  s.current_weight,
-                  '${bodyProgress.currentWeight} ${s.kg}',
-                  bodyProgress.weightChange.toString(),
-                  Icons.monitor_weight_outlined,
-                  ColorsManager.info,
+                _BodyProgressMetricRow(
+                  label: s.current_weight,
+                  value: '${bodyProgress.currentWeight} ${s.kg}',
+                  change: bodyProgress.weightChange.toString(),
+                  icon: Icons.monitor_weight_outlined,
+                  color: ColorsManager.info,
                 ),
                 SizedBox(height: 16.h),
-                _buildProgressItem(
-                  s.body_fat,
-                  '${bodyProgress.bodyFatChange}%',
-                  bodyProgress.bodyFatChange.toString(),
-                  Icons.percent,
-                  ColorsManager.warning,
+                _BodyProgressMetricRow(
+                  label: s.body_fat,
+                  value: '${bodyProgress.bodyFatChange}%',
+                  change: bodyProgress.bodyFatChange.toString(),
+                  icon: Icons.percent,
+                  color: ColorsManager.warning,
                 ),
                 SizedBox(height: 16.h),
-                _buildProgressItem(
-                  s.muscle_mass,
-                  '${bodyProgress.muscleMassChange} ${s.kg}',
-                  bodyProgress.muscleMassChange.toString(),
-                  Icons.fitness_center,
-                  ColorsManager.success,
+                _BodyProgressMetricRow(
+                  label: s.muscle_mass,
+                  value: '${bodyProgress.muscleMassChange} ${s.kg}',
+                  change: bodyProgress.muscleMassChange.toString(),
+                  icon: Icons.fitness_center,
+                  color: ColorsManager.success,
                 ),
               ],
             ),
@@ -72,14 +72,25 @@ class UserHomeBodyProgress extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildProgressItem(
-    String label,
-    String value,
-    String change,
-    IconData icon,
-    Color color,
-  ) {
+class _BodyProgressMetricRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final String change;
+  final IconData icon;
+  final Color color;
+
+  const _BodyProgressMetricRow({
+    required this.label,
+    required this.value,
+    required this.change,
+    required this.icon,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isPositive = change.startsWith('+');
     final changeColor = isPositive
         ? ColorsManager.success

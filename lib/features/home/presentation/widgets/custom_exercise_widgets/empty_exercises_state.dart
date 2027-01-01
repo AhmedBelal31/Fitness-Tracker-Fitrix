@@ -36,24 +36,62 @@ class EmptyExercisesState extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildIcon(),
+              _EmptyExercisesIcon(hasFilters: hasFilters),
               SizedBox(height: 24.h),
-              _buildTitle(s),
+              Text(
+                hasFilters ? s.no_exercises_found : s.no_custom_exercises_yet,
+                style: TextStyles.headline3,
+                textAlign: TextAlign.center,
+              ),
               SizedBox(height: 12.h),
-              _buildDescription(s),
+              Text(
+                hasFilters
+                    ? s.try_different_filters
+                    : s.create_your_own_exercises,
+                style: TextStyles.bodyMedium.copyWith(
+                  color: ColorsManager.secondaryText,
+                ),
+                textAlign: TextAlign.center,
+              ),
               SizedBox(height: 32.h),
               if (hasFilters)
-                _buildClearFiltersButton(s)
+                ElevatedButton.icon(
+                  onPressed: onClearFilters,
+                  icon: const Icon(Icons.clear, size: 20),
+                  label: Text(s.clear_filters),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ColorsManager.primaryGreen,
+                    foregroundColor: ColorsManager.whiteText,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 32.w,
+                      vertical: 16.h,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    elevation: 4,
+                  ),
+                )
               else
-                _buildCreateButton(s),
+                _CreateExerciseButton(
+                  label: s.create_your_first_exercise,
+                  onPressed: onCreateTap,
+                ),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildIcon() {
+class _EmptyExercisesIcon extends StatelessWidget {
+  final bool hasFilters;
+
+  const _EmptyExercisesIcon({required this.hasFilters});
+
+  @override
+  Widget build(BuildContext context) {
     return TweenAnimationBuilder(
       duration: const Duration(milliseconds: 1000),
       tween: Tween<double>(begin: 0, end: 1),
@@ -79,24 +117,16 @@ class EmptyExercisesState extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildTitle(S s) {
-    return Text(
-      hasFilters ? s.no_exercises_found : s.no_custom_exercises_yet,
-      style: TextStyles.headline3,
-      textAlign: TextAlign.center,
-    );
-  }
+class _CreateExerciseButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
 
-  Widget _buildDescription(S s) {
-    return Text(
-      hasFilters ? s.try_different_filters : s.create_your_own_exercises,
-      style: TextStyles.bodyMedium.copyWith(color: ColorsManager.secondaryText),
-      textAlign: TextAlign.center,
-    );
-  }
+  const _CreateExerciseButton({required this.label, required this.onPressed});
 
-  Widget _buildCreateButton(S s) {
+  @override
+  Widget build(BuildContext context) {
     return TweenAnimationBuilder(
       duration: const Duration(milliseconds: 600),
       tween: Tween<double>(begin: 0, end: 1),
@@ -105,9 +135,9 @@ class EmptyExercisesState extends StatelessWidget {
         return Transform.scale(scale: value, child: child);
       },
       child: ElevatedButton.icon(
-        onPressed: onCreateTap,
+        onPressed: onPressed,
         icon: const Icon(Icons.add, size: 20),
-        label: Text(s.create_your_first_exercise),
+        label: Text(label),
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorsManager.primaryGreen,
           foregroundColor: ColorsManager.whiteText,
@@ -117,23 +147,6 @@ class EmptyExercisesState extends StatelessWidget {
           ),
           elevation: 4,
         ),
-      ),
-    );
-  }
-
-  Widget _buildClearFiltersButton(S s) {
-    return ElevatedButton.icon(
-      onPressed: onClearFilters,
-      icon: const Icon(Icons.clear, size: 20),
-      label: Text(s.clear_filters),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: ColorsManager.primaryGreen,
-        foregroundColor: ColorsManager.whiteText,
-        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        elevation: 4,
       ),
     );
   }

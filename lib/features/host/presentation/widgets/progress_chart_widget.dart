@@ -24,8 +24,7 @@ class ProgressChartWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildProgressItem(
-            context,
+          _HostProgressItemRow(
             icon: Icons.monitor_weight,
             title: s.current_weight,
             value: '${bodyProgress.currentWeight} ${s.kg}',
@@ -33,21 +32,18 @@ class ProgressChartWidget extends StatelessWidget {
             color: ColorsManager.info,
           ),
           SizedBox(height: 16.h),
-
-          if (bodyProgress.currentBodyFat != null)
-            _buildProgressItem(
-              context,
+          if (bodyProgress.currentBodyFat != null) ...[
+            _HostProgressItemRow(
               icon: Icons.speed,
               title: s.body_fat,
               value: '${bodyProgress.currentBodyFat}%',
               change: bodyProgress.bodyFatChange,
               color: ColorsManager.caloriesBurned,
             ),
-          if (bodyProgress.currentBodyFat != null) SizedBox(height: 16.h),
-
+            SizedBox(height: 16.h),
+          ],
           if (bodyProgress.muscleMassChange != null)
-            _buildProgressItem(
-              context,
+            _HostProgressItemRow(
               icon: Icons.fitness_center,
               title: s.muscle_mass,
               value: '+${bodyProgress.muscleMassChange} ${s.kg}',
@@ -58,17 +54,28 @@ class ProgressChartWidget extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildProgressItem(
-    BuildContext context, {
-    required IconData icon,
-    required String title,
-    required String value,
-    required double? change,
-    required Color color,
-  }) {
-    final isPositive = change != null && change > 0;
-    final isNegative = change != null && change < 0;
+class _HostProgressItemRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String value;
+  final double? change;
+  final Color color;
+
+  const _HostProgressItemRow({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.change,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final currentChange = change;
+    final isPositive = currentChange != null && currentChange > 0;
+    final isNegative = currentChange != null && currentChange < 0;
 
     return Row(
       children: [
@@ -81,7 +88,6 @@ class ProgressChartWidget extends StatelessWidget {
           child: Icon(icon, color: color, size: 24.sp),
         ),
         SizedBox(width: 12.w),
-
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,8 +98,7 @@ class ProgressChartWidget extends StatelessWidget {
             ],
           ),
         ),
-
-        if (change != null)
+        if (currentChange != null)
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
             decoration: BoxDecoration(
@@ -122,7 +127,7 @@ class ProgressChartWidget extends StatelessWidget {
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '${change.abs()} ${S.of(context).kg}',
+                  '${currentChange.abs()} ${S.of(context).kg}',
                   style: TextStyles.caption.copyWith(
                     color: isPositive
                         ? ColorsManager.success

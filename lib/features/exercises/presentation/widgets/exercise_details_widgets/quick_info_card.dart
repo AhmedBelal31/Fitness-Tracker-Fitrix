@@ -123,7 +123,11 @@ class _QuickInfoCardState extends State<QuickInfoCard>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildAnimatedIcon(),
+                _QuickInfoAnimatedIcon(
+                  pulseAnimation: _continuousPulse,
+                  icon: widget.icon,
+                  color: widget.color,
+                ),
                 SizedBox(height: 8.h),
                 Text(
                   widget.title,
@@ -145,47 +149,62 @@ class _QuickInfoCardState extends State<QuickInfoCard>
       ),
     );
   }
+}
 
-  Widget _buildAnimatedIcon() {
-    return AnimatedBuilder(
-      animation: _continuousPulse,
-      builder: (context, child) {
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              width: 40.w * _continuousPulse.value,
-              height: 40.w * _continuousPulse.value,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: widget.color.withValues(
-                      alpha: 0.3 * (2 - _continuousPulse.value),
+class _QuickInfoAnimatedIcon extends StatelessWidget {
+  final Animation<double> pulseAnimation;
+  final IconData icon;
+  final Color color;
+
+  const _QuickInfoAnimatedIcon({
+    required this.pulseAnimation,
+    required this.icon,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: pulseAnimation,
+        builder: (context, _) {
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 40.w * pulseAnimation.value,
+                height: 40.w * pulseAnimation.value,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(
+                        alpha: 0.3 * (2 - pulseAnimation.value),
+                      ),
+                      blurRadius: 20,
+                      spreadRadius: 2,
                     ),
-                    blurRadius: 20,
-                    spreadRadius: 2,
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Transform.scale(
-              scale: _continuousPulse.value,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 800),
-                curve: Curves.elasticOut,
-                builder: (context, value, child) {
-                  return Transform.rotate(
-                    angle: value * 0.1,
-                    child: Icon(widget.icon, color: widget.color, size: 24.sp),
-                  );
-                },
+              Transform.scale(
+                scale: pulseAnimation.value,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(milliseconds: 800),
+                  curve: Curves.elasticOut,
+                  builder: (context, value, _) {
+                    return Transform.rotate(
+                      angle: value * 0.1,
+                      child: Icon(icon, color: color, size: 24.sp),
+                    );
+                  },
+                ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }

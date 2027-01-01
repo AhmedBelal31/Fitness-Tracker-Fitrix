@@ -47,12 +47,10 @@ class LanguageSelectorSheet extends StatelessWidget {
             builder: (context, state) {
               return Column(
                 children: [
-                  _buildLanguageOption(
-                    context,
+                  _LanguageOptionTile(
                     flag: '🇬🇧',
                     title: 'English',
                     subtitle: 'English',
-                    languageCode: 'en',
                     isSelected: state.locale.languageCode == 'en',
                     onTap: () {
                       context.read<LocaleCubit>().changeLocale('en');
@@ -60,12 +58,10 @@ class LanguageSelectorSheet extends StatelessWidget {
                     },
                   ),
                   SizedBox(height: 12.h),
-                  _buildLanguageOption(
-                    context,
+                  _LanguageOptionTile(
                     flag: '🇪🇬',
                     title: 'العربية',
                     subtitle: 'Arabic',
-                    languageCode: 'ar',
                     isSelected: state.locale.languageCode == 'ar',
                     onTap: () {
                       context.read<LocaleCubit>().changeLocale('ar');
@@ -81,17 +77,27 @@ class LanguageSelectorSheet extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildLanguageOption(
-    BuildContext context, {
-    required String flag,
-    required String title,
-    required String subtitle,
-    required String languageCode,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
+class _LanguageOptionTile extends StatelessWidget {
+  final String flag;
+  final String title;
+  final String subtitle;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _LanguageOptionTile({
+    required this.flag,
+    required this.title,
+    required this.subtitle,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryGreen = ColorsManager.getPrimaryGreen(context);
 
     return InkWell(
       onTap: onTap,
@@ -100,17 +106,13 @@ class LanguageSelectorSheet extends StatelessWidget {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: isSelected
-              ? ColorsManager.getPrimaryGreen(
-                  context,
-                ).withValues(alpha: isDark ? 0.2 : 0.1)
+              ? primaryGreen.withValues(alpha: isDark ? 0.2 : 0.1)
               : (isDark
                     ? ColorsManager.darkInputBackground
                     : ColorsManager.lightInputBackground),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isSelected
-                ? ColorsManager.getPrimaryGreen(context)
-                : Colors.transparent,
+            color: isSelected ? primaryGreen : Colors.transparent,
             width: 2,
           ),
         ),
@@ -120,9 +122,7 @@ class LanguageSelectorSheet extends StatelessWidget {
               padding: EdgeInsets.all(10.w),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? ColorsManager.getPrimaryGreen(
-                        context,
-                      ).withValues(alpha: 0.2)
+                    ? primaryGreen.withValues(alpha: 0.2)
                     : (isDark
                           ? ColorsManager.darkBorder.withValues(alpha: 0.3)
                           : ColorsManager.lightBorder.withValues(alpha: 0.5)),
@@ -141,7 +141,7 @@ class LanguageSelectorSheet extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: isSelected
-                          ? ColorsManager.getPrimaryGreen(context)
+                          ? primaryGreen
                           : ColorsManager.getPrimaryText(context),
                     ),
                   ),
@@ -157,11 +157,7 @@ class LanguageSelectorSheet extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              Icon(
-                Icons.check_circle,
-                color: ColorsManager.getPrimaryGreen(context),
-                size: 24.sp,
-              ),
+              Icon(Icons.check_circle, color: primaryGreen, size: 24.sp),
           ],
         ),
       ),

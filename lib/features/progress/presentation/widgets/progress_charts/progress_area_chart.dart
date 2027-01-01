@@ -21,127 +21,129 @@ class ProgressAreaChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (data.isEmpty) {
-      return _buildEmptyState(context);
+      return const _ProgressAreaChartEmptyState();
     }
 
-    return Container(
-      height: 320.h,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-      child: LineChart(
-        LineChartData(
-          gridData: FlGridData(
-            show: true,
-            drawVerticalLine: false,
-            horizontalInterval: 1,
-            getDrawingHorizontalLine: (value) {
-              return FlLine(
-                color: ColorsManager.getSecondaryText(
-                  context,
-                ).withValues(alpha: 0.2),
-                strokeWidth: 1,
-              );
-            },
-          ),
-          titlesData: FlTitlesData(
-            show: true,
-            rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+    return RepaintBoundary(
+      child: Container(
+        height: 320.h,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        child: LineChart(
+          LineChartData(
+            gridData: FlGridData(
+              show: true,
+              drawVerticalLine: false,
+              horizontalInterval: 1,
+              getDrawingHorizontalLine: (value) {
+                return FlLine(
+                  color: ColorsManager.getSecondaryText(
+                    context,
+                  ).withValues(alpha: 0.2),
+                  strokeWidth: 1,
+                );
+              },
             ),
-            topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 32.h,
-                interval: _getBottomInterval(),
-                getTitlesWidget: (value, meta) {
-                  final index = value.toInt();
-                  if (index < 0 || index >= data.length) {
-                    return const SizedBox();
-                  }
-                  final date = data[index].date;
-                  return Padding(
-                    padding: EdgeInsets.only(top: 8.h),
-                    child: Text(
-                      DateFormat('MMM d').format(date),
+            titlesData: FlTitlesData(
+              show: true,
+              rightTitles: const AxisTitles(
+                sideTitles: SideTitles(showTitles: false),
+              ),
+              topTitles: const AxisTitles(
+                sideTitles: SideTitles(showTitles: false),
+              ),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 32.h,
+                  interval: _getBottomInterval(),
+                  getTitlesWidget: (value, meta) {
+                    final index = value.toInt();
+                    if (index < 0 || index >= data.length) {
+                      return const SizedBox();
+                    }
+                    final date = data[index].date;
+                    return Padding(
+                      padding: EdgeInsets.only(top: 8.h),
+                      child: Text(
+                        DateFormat('MMM d').format(date),
+                        style: TextStyle(
+                          fontSize: 9.sp,
+                          color: ColorsManager.getSecondaryText(context),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              leftTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 45.w,
+                  getTitlesWidget: (value, meta) {
+                    return Text(
+                      '${value.toInt()}$unit',
                       style: TextStyle(
-                        fontSize: 9.sp,
+                        fontSize: 10.sp,
                         color: ColorsManager.getSecondaryText(context),
                       ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 45.w,
-                getTitlesWidget: (value, meta) {
-                  return Text(
-                    '${value.toInt()}$unit',
-                    style: TextStyle(
-                      fontSize: 10.sp,
-                      color: ColorsManager.getSecondaryText(context),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-          borderData: FlBorderData(show: false),
-          minX: 0,
-          maxX: (data.length - 1).toDouble(),
-          minY: _getMinY(),
-          maxY: _getMaxY(),
-          lineBarsData: [
-            LineChartBarData(
-              spots: data.asMap().entries.map((entry) {
-                return FlSpot(entry.key.toDouble(), entry.value.value ?? 0);
-              }).toList(),
-              isCurved: true,
-              curveSmoothness: 0.4,
-              color: areaColor,
-              barWidth: 0,
-              dotData: const FlDotData(show: false),
-              belowBarData: BarAreaData(
-                show: true,
-                gradient: LinearGradient(
-                  colors: [
-                    areaColor.withValues(alpha: 0.5),
-                    areaColor.withValues(alpha: 0.2),
-                    areaColor.withValues(alpha: 0.0),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+                    );
+                  },
                 ),
               ),
             ),
-          ],
-          lineTouchData: LineTouchData(
-            enabled: true,
-            touchTooltipData: LineTouchTooltipData(
-              getTooltipColor: (LineBarSpot touchedSpot) =>
-                  Theme.of(context).cardTheme.color!,
-              tooltipBorderRadius: BorderRadius.circular(8.r),
-              tooltipPadding: EdgeInsets.symmetric(
-                horizontal: 12.w,
-                vertical: 8.h,
+            borderData: FlBorderData(show: false),
+            minX: 0,
+            maxX: (data.length - 1).toDouble(),
+            minY: _getMinY(),
+            maxY: _getMaxY(),
+            lineBarsData: [
+              LineChartBarData(
+                spots: data.asMap().entries.map((entry) {
+                  return FlSpot(entry.key.toDouble(), entry.value.value ?? 0);
+                }).toList(),
+                isCurved: true,
+                curveSmoothness: 0.4,
+                color: areaColor,
+                barWidth: 0,
+                dotData: const FlDotData(show: false),
+                belowBarData: BarAreaData(
+                  show: true,
+                  gradient: LinearGradient(
+                    colors: [
+                      areaColor.withValues(alpha: 0.5),
+                      areaColor.withValues(alpha: 0.2),
+                      areaColor.withValues(alpha: 0.0),
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                ),
               ),
-              getTooltipItems: (touchedSpots) {
-                return touchedSpots.map((spot) {
-                  final date = data[spot.x.toInt()].date;
-                  return LineTooltipItem(
-                    '${spot.y.toStringAsFixed(1)}$unit\n${DateFormat('MMM d').format(date)}',
-                    TextStyle(
-                      fontSize: 12,
-                      color: ColorsManager.getPrimaryText(context),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  );
-                }).toList();
-              },
+            ],
+            lineTouchData: LineTouchData(
+              enabled: true,
+              touchTooltipData: LineTouchTooltipData(
+                getTooltipColor: (LineBarSpot touchedSpot) =>
+                    Theme.of(context).cardTheme.color!,
+                tooltipBorderRadius: BorderRadius.circular(8.r),
+                tooltipPadding: EdgeInsets.symmetric(
+                  horizontal: 12.w,
+                  vertical: 8.h,
+                ),
+                getTooltipItems: (touchedSpots) {
+                  return touchedSpots.map((spot) {
+                    final date = data[spot.x.toInt()].date;
+                    return LineTooltipItem(
+                      '${spot.y.toStringAsFixed(1)}$unit\n${DateFormat('MMM d').format(date)}',
+                      TextStyle(
+                        fontSize: 12,
+                        color: ColorsManager.getPrimaryText(context),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    );
+                  }).toList();
+                },
+              ),
             ),
           ),
         ),
@@ -169,8 +171,13 @@ class ProgressAreaChart extends StatelessWidget {
     final max = values.reduce((a, b) => a > b ? a : b);
     return max + 10;
   }
+}
 
-  Widget _buildEmptyState(BuildContext context) {
+class _ProgressAreaChartEmptyState extends StatelessWidget {
+  const _ProgressAreaChartEmptyState();
+
+  @override
+  Widget build(BuildContext context) {
     final s = S.of(context);
     return Container(
       height: 250.h,

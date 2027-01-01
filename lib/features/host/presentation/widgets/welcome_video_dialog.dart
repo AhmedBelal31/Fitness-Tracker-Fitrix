@@ -75,7 +75,7 @@ class _WelcomeVideoDialogState extends State<WelcomeVideoDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildHeader(context),
+            const _WelcomeVideoHeader(),
 
             Expanded(
               child: Padding(
@@ -118,8 +118,13 @@ class _WelcomeVideoDialogState extends State<WelcomeVideoDialog> {
       ),
     );
   }
+}
 
-  Widget _buildHeader(BuildContext context) {
+class _WelcomeVideoHeader extends StatelessWidget {
+  const _WelcomeVideoHeader();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(

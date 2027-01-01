@@ -21,51 +21,56 @@ class DetailsHeroOverlay extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        AnimatedBuilder(
-          animation: pulseAnimation,
-          builder: (_, _) {
-            return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    ColorsManager.primaryGreen.withValues(
-                      alpha: 0.1 * pulseAnimation.value,
-                    ),
-                    ColorsManager.primaryGreen.withValues(
-                      alpha: 0.3 * pulseAnimation.value,
-                    ),
-                  ],
+        RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: pulseAnimation,
+            builder: (_, _) {
+              return Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      ColorsManager.primaryGreen.withValues(
+                        alpha: 0.1 * pulseAnimation.value,
+                      ),
+                      ColorsManager.primaryGreen.withValues(
+                        alpha: 0.3 * pulseAnimation.value,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
         CachedNetworkImage(
           imageUrl: imageUrl,
           fit: BoxFit.cover,
+          memCacheWidth: 1080,
           placeholder: (_, _) => placeholder,
           errorWidget: (_, _, _) => placeholder,
         ),
-        AnimatedBuilder(
-          animation: rotationController,
-          builder: (_, child) => Positioned(
-            left: -100 + (rotationController.value * 500),
-            child: child!,
-          ),
-          child: Transform.rotate(
-            angle: 0.5,
-            child: Container(
-              width: 100,
-              height: 500,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Colors.white.withValues(alpha: 0),
-                    Colors.white.withValues(alpha: 0.3),
-                    Colors.white.withValues(alpha: 0),
-                  ],
+        RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: rotationController,
+            builder: (_, child) => Positioned(
+              left: -100 + (rotationController.value * 500),
+              child: child!,
+            ),
+            child: Transform.rotate(
+              angle: 0.5,
+              child: Container(
+                width: 100,
+                height: 500,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.white.withValues(alpha: 0),
+                      Colors.white.withValues(alpha: 0.3),
+                      Colors.white.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),

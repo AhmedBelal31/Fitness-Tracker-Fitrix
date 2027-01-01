@@ -36,29 +36,25 @@ class CustomExercisesFilterChips extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _buildFilterChip(
-                context,
+              _DifficultyFilterChip(
                 label: s.all,
                 isSelected: selectedDifficulty == null,
                 onTap: () => onFilterChanged(null),
               ),
               SizedBox(width: 8.w),
-              _buildFilterChip(
-                context,
+              _DifficultyFilterChip(
                 label: s.beginner,
                 isSelected: selectedDifficulty == 'Beginner',
                 onTap: () => onFilterChanged('Beginner'),
               ),
               SizedBox(width: 8.w),
-              _buildFilterChip(
-                context,
+              _DifficultyFilterChip(
                 label: s.intermediate,
                 isSelected: selectedDifficulty == 'Intermediate',
                 onTap: () => onFilterChanged('Intermediate'),
               ),
               SizedBox(width: 8.w),
-              _buildFilterChip(
-                context,
+              _DifficultyFilterChip(
                 label: s.advanced,
                 isSelected: selectedDifficulty == 'Advanced',
                 onTap: () => onFilterChanged('Advanced'),
@@ -69,13 +65,21 @@ class CustomExercisesFilterChips extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildFilterChip(
-    BuildContext context, {
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
+class _DifficultyFilterChip extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _DifficultyFilterChip({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return TweenAnimationBuilder(

@@ -24,7 +24,7 @@ class WorkoutExercisesList extends StatelessWidget {
     final s = S.of(context);
 
     if (workout.workoutExercises.isEmpty) {
-      return _buildEmptyState(s, context);
+      return const _EmptyWorkoutExercisesState();
     }
 
     return Column(
@@ -63,8 +63,14 @@ class WorkoutExercisesList extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildEmptyState(S s, BuildContext context) {
+class _EmptyWorkoutExercisesState extends StatelessWidget {
+  const _EmptyWorkoutExercisesState();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
     return Center(
       child: Padding(
         padding: EdgeInsets.all(40.w),
@@ -74,7 +80,7 @@ class WorkoutExercisesList extends StatelessWidget {
               tween: Tween(begin: 0.0, end: 1.0),
               duration: const Duration(milliseconds: 800),
               curve: Curves.easeOutCubic,
-              builder: (context, value, child) {
+              builder: (context, value, _) {
                 return Transform.scale(
                   scale: value,
                   child: Icon(
