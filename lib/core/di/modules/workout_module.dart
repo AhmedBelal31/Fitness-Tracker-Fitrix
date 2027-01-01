@@ -5,7 +5,6 @@ import '../../../features/workout/presentation/cubit/workouts_cubit.dart';
 import '../get_it.dart';
 
 void setupWorkoutModule() {
-  // Repositories
   di.registerLazySingleton<WorkoutRepository>(
     () => WorkoutRepositoryImpl(apiService: di<ApiService>()),
   );

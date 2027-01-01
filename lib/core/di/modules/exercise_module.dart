@@ -6,12 +6,10 @@ import '../../../features/exercises/presentation/cubit/sections_cubit.dart';
 import '../get_it.dart';
 
 void setupExerciseModule() {
-  // Repositories
   di.registerLazySingleton<ExerciseRepository>(
     () => ExerciseRepositoryImpl(di()),
   );
 
-  // Cubits
   di.registerFactory(() => SectionsCubit(di()));
   di.registerFactory(() => ExercisesCubit(di()));
   di.registerFactory(() => CustomExercisesCubit(di()));

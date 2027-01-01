@@ -4,11 +4,9 @@ import '../../../features/notifications/presentation/cubit/notifications_cubit.d
 import '../get_it.dart';
 
 void setupNotificationsModule() {
-  // Repository
   di.registerLazySingleton<NotificationsRepository>(
     () => NotificationsRepositoryImpl(apiService: di()),
   );
 
-  // Cubit
   di.registerLazySingleton(() => NotificationsCubit(repository: di()));
 }

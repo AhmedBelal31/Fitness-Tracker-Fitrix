@@ -9,12 +9,10 @@ import '../../networking/dio_helper.dart';
 import '../get_it.dart';
 
 void setupTrainerModule() {
-  // Repository
   di.registerLazySingleton<TrainerRepository>(
     () => TrainerRepositoryImpl(di.get<ApiService>()),
   );
 
-  // Cubits
   di.registerFactory<TraineesCubit>(() => TraineesCubit(di()));
   di.registerFactory<TrainerDashboardCubit>(() => TrainerDashboardCubit(di()));
   di.registerFactory<TrainerRequestsCubit>(() => TrainerRequestsCubit(di()));

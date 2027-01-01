@@ -27,6 +27,5 @@ void setupProfileModule() {
     () => NotificationsCubit(di<NotificationService>()),
   );
 
-  // Sound Cubit
   di.registerFactory<SoundCubit>(() => SoundCubit(di<SoundService>()));
 }
