@@ -1,11 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
+import 'package:fitrix/core/helpers/cubit_safety_mixin.dart';
 import 'package:fitrix/core/services/hive_service.dart';
 import '../../../../auth/data/models/params/update_profile_params.dart';
 import '../../../../auth/domain/repositories/profile_repository/profile_repository.dart';
 import 'update_profile_state.dart';
 
-class UpdateProfileCubit extends Cubit<UpdateProfileState> {
+class UpdateProfileCubit extends Cubit<UpdateProfileState>
+    with SafeEmitMixin<UpdateProfileState> {
   final ProfileRepository _profileRepository;
   final HiveService _hiveService;
 

@@ -1,24 +1,24 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/helpers/cubit_safety_mixin.dart';
+import '../../../../../core/networking/error/failures.dart';
 import '../../../data/models/params/register_params.dart';
 import '../../../data/models/user_model.dart';
 import '../../../domain/repositories/auth_repositories/auth_repository.dart';
 
 part 'register_state.dart';
 
-class RegisterCubit extends Cubit<RegisterState> {
+class RegisterCubit extends Cubit<RegisterState>
+    with SafeEmitMixin<RegisterState> {
   final AuthRepository _authRepository;
 
   RegisterCubit(this._authRepository) : super(const RegisterState());
 
-  void togglePasswordVisibility() {
-    emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
-  }
+  void togglePasswordVisibility() =>
+      safeEmit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
 
-  void setLoading(bool isLoading) {
-    emit(state.copyWith(isLoading: isLoading));
-  }
+  void setLoading(bool isLoading) =>
+      safeEmit(state.copyWith(isLoading: isLoading));
 
   Future<void> register({
     required String userName,
@@ -27,7 +27,8 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String phoneNumber,
     required int role,
   }) async {
-    emit(
+    if (state.isLoading) return;
+    safeEmit(
       state.copyWith(
         isLoading: true,
         errorMessage: null,
@@ -45,76 +46,56 @@ class RegisterCubit extends Cubit<RegisterState> {
     );
 
     final result = await _authRepository.register(params);
+    if (isClosed) return;
 
     result.fold(
       (failure) {
-        emit(
+        if (failure is CancelledFailure) return;
+        safeEmit(
           state.copyWith(
             isLoading: false,
             errorMessage: failure.errorMessage,
             user: null,
-            fieldErrors: _extractFieldErrors(failure.errorMessage),
-          ),
-        );
-      },
-      (user) {
-        emit(
-          state.copyWith(
-            isLoading: false,
-            errorMessage: null,
-            user: user,
             fieldErrors: null,
           ),
         );
       },
+      (user) => safeEmit(
+        state.copyWith(
+          isLoading: false,
+          errorMessage: null,
+          user: user,
+          fieldErrors: null,
+        ),
+      ),
     );
   }
 
-  Map<String, String>? _extractFieldErrors(String errorMessage) {
-    return null;
-  }
-
-  void clearError() {
-    emit(state.copyWith(errorMessage: null, fieldErrors: null));
-  }
+  void clearError() =>
+      safeEmit(state.copyWith(errorMessage: null, fieldErrors: null));
 
   void clearFieldError(String fieldName) {
-    if (state.fieldErrors != null) {
-      final updatedErrors = Map<String, String>.from(state.fieldErrors!);
-
-      updatedErrors.removeWhere(
-        (key, value) => key.toLowerCase() == fieldName.toLowerCase(),
-      );
-
-      emit(
-        state.copyWith(
-          fieldErrors: updatedErrors.isEmpty ? null : updatedErrors,
-        ),
-      );
-    }
+    final errors = state.fieldErrors;
+    if (errors == null) return;
+    final updatedErrors = Map<String, String>.from(errors)
+      ..removeWhere((key, _) => key.toLowerCase() == fieldName.toLowerCase());
+    safeEmit(
+      state.copyWith(fieldErrors: updatedErrors.isEmpty ? null : updatedErrors),
+    );
   }
 
-  void clearAllFieldErrors() {
-    emit(state.copyWith(fieldErrors: null));
-  }
+  void clearAllFieldErrors() => safeEmit(state.copyWith(fieldErrors: null));
 
-  void reset() {
-    emit(const RegisterState());
-  }
+  void reset() => safeEmit(const RegisterState());
 
-  void setFieldErrors(Map<String, String> errors) {
-    emit(state.copyWith(fieldErrors: errors));
-  }
+  void setFieldErrors(Map<String, String> errors) =>
+      safeEmit(state.copyWith(fieldErrors: errors));
 
-  void setError(String errorMessage) {
-    emit(state.copyWith(errorMessage: errorMessage, isLoading: false));
-  }
+  void setError(String errorMessage) =>
+      safeEmit(state.copyWith(errorMessage: errorMessage, isLoading: false));
 
-  bool hasFieldError(String fieldName) {
-    return state.getFieldError(fieldName) != null;
-  }
+  bool hasFieldError(String fieldName) =>
+      state.getFieldError(fieldName) != null;
 
-  String? getFieldError(String fieldName) {
-    return state.getFieldError(fieldName);
-  }
+  String? getFieldError(String fieldName) => state.getFieldError(fieldName);
 }

@@ -1,7 +1,13 @@
+import 'package:equatable/equatable.dart';
 import '../../data/trainer.dart';
 import '../../data/user_request.dart';
 
-abstract class UserRequestsState {}
+abstract class UserRequestsState extends Equatable {
+  const UserRequestsState();
+
+  @override
+  List<Object?> get props => [];
+}
 
 class UserRequestsInitial extends UserRequestsState {}
 
@@ -12,7 +18,7 @@ class UserRequestsData extends UserRequestsState {
   final bool isTrainersLoading;
   final String? error;
 
-  UserRequestsData({
+  const UserRequestsData({
     this.requests,
     this.trainers,
     this.isRequestsLoading = false,
@@ -37,22 +43,11 @@ class UserRequestsData extends UserRequestsState {
   }
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is UserRequestsData &&
-        other.requests == requests &&
-        other.trainers == trainers &&
-        other.isRequestsLoading == isRequestsLoading &&
-        other.isTrainersLoading == isTrainersLoading &&
-        other.error == error;
-  }
-
-  @override
-  int get hashCode {
-    return requests.hashCode ^
-        trainers.hashCode ^
-        isRequestsLoading.hashCode ^
-        isTrainersLoading.hashCode ^
-        error.hashCode;
-  }
+  List<Object?> get props => [
+    requests,
+    trainers,
+    isRequestsLoading,
+    isTrainersLoading,
+    error,
+  ];
 }

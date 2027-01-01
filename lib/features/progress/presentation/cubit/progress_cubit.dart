@@ -2,12 +2,15 @@ import '../../../../core/common_ui/widgets/app_logger.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/helpers/celebration_prefs.dart';
+import '../../../../core/helpers/cubit_safety_mixin.dart';
+import '../../../../core/networking/error/failures.dart';
 import '../../data/models/measurement_chart_models.dart';
 import '../../data/models/progress_models.dart';
 import '../../domain/progress_repository.dart';
 import 'progress_state.dart';
 
-class ProgressCubit extends Cubit<ProgressState> {
+class ProgressCubit extends Cubit<ProgressState>
+    with SafeEmitMixin<ProgressState> {
   final ProgressRepository _repository;
 
   ProgressCubit({required ProgressRepository repository})
@@ -15,24 +18,29 @@ class ProgressCubit extends Cubit<ProgressState> {
       super(ProgressInitial());
 
   Future<void> loadProgress() async {
-    emit(ProgressLoading());
+    final requestId = nextRequestId();
+    safeEmit(ProgressLoading());
 
     final cardsResult = await _repository.getMeasurementCards();
+    if (!isCurrentRequest(requestId)) return;
 
     await cardsResult.fold(
       (failure) async {
+        if (failure is CancelledFailure) return;
         AppLogger.w(
           'Failed to load measurement cards: ${failure.errorMessage}',
         );
-        emit(ProgressError(failure.errorMessage));
+        safeEmit(ProgressError(failure.errorMessage));
       },
       (cards) async {
         final statsResult = await _repository.getStatistics();
+        if (!isCurrentRequest(requestId)) return;
 
         statsResult.fold(
           (failure) {
-            AppLogger.d('⚠️ Statistics failed: ${failure.errorMessage}');
-            emit(
+            if (failure is CancelledFailure) return;
+            AppLogger.d('Statistics failed');
+            safeEmit(
               ProgressLoaded(
                 measurementCards: cards,
                 selectedCardType: MeasurementCardType.weight,
@@ -41,14 +49,13 @@ class ProgressCubit extends Cubit<ProgressState> {
             );
           },
           (stats) {
-            emit(
+            safeEmit(
               ProgressLoaded(
                 measurementCards: cards,
                 selectedCardType: MeasurementCardType.weight,
                 statistics: stats,
               ),
             );
-
             _checkAndCelebrate(cards);
           },
         );
@@ -58,23 +65,25 @@ class ProgressCubit extends Cubit<ProgressState> {
 
   Future<void> refreshData() async {
     if (state is! ProgressLoaded) return;
+    final requestId = nextRequestId();
 
     final cardsResult = await _repository.getMeasurementCards();
+    if (!isCurrentRequest(requestId)) return;
 
     await cardsResult.fold(
-      (failure) {
-        AppLogger.d('⚠️ Refresh failed: ${failure.errorMessage}');
-        // Keep existing data visible on refresh failure instead of emitting an error state.
+      (failure) async {
+        if (failure is CancelledFailure) return;
+        AppLogger.d('Refresh failed');
       },
       (cards) async {
         final statsResult = await _repository.getStatistics();
+        if (!isCurrentRequest(requestId) || state is! ProgressLoaded) return;
 
         statsResult.fold(
           (failure) {
-            AppLogger.d(
-              '⚠️ Statistics refresh failed: ${failure.errorMessage}',
-            );
-            emit(
+            if (failure is CancelledFailure) return;
+            AppLogger.d('Statistics refresh failed');
+            safeEmit(
               (state as ProgressLoaded).copyWith(
                 measurementCards: cards,
                 statistics: null,
@@ -82,13 +91,12 @@ class ProgressCubit extends Cubit<ProgressState> {
             );
           },
           (stats) {
-            emit(
+            safeEmit(
               (state as ProgressLoaded).copyWith(
                 measurementCards: cards,
                 statistics: stats,
               ),
             );
-
             _checkAndCelebrate(cards);
           },
         );
@@ -109,19 +117,22 @@ class ProgressCubit extends Cubit<ProgressState> {
   }
 
   Future<void> loadMeasurementCharts({int days = 30}) async {
-    emit(ChartLoading());
+    final requestId = nextRequestId();
+    safeEmit(ChartLoading());
 
     final result = await _repository.getMeasurementCharts(days: days);
+    if (!isCurrentRequest(requestId)) return;
 
     result.fold(
       (failure) {
+        if (failure is CancelledFailure) return;
         AppLogger.w(
           'Failed to load measurement charts: ${failure.errorMessage}',
         );
-        emit(ChartError(failure.errorMessage));
+        safeEmit(ChartError(failure.errorMessage));
       },
       (charts) {
-        emit(
+        safeEmit(
           ChartLoaded(
             charts: charts,
             selectedPeriod: TimePeriod.values.firstWhere(
@@ -156,23 +167,26 @@ class ProgressCubit extends Cubit<ProgressState> {
     String exerciseId, {
     TimePeriod period = TimePeriod.month,
   }) async {
+    final requestId = nextRequestId();
     _currentExerciseId = exerciseId;
-    emit(ExerciseProgressLoading());
+    safeEmit(ExerciseProgressLoading());
 
     final result = await _repository.getExerciseProgress(
       exerciseId,
       days: period.days,
     );
+    if (!isCurrentRequest(requestId)) return;
 
     result.fold(
       (failure) {
+        if (failure is CancelledFailure) return;
         AppLogger.w(
           'Failed to load exercise progress: ${failure.errorMessage}',
         );
-        emit(ExerciseProgressError(failure.errorMessage));
+        safeEmit(ExerciseProgressError(failure.errorMessage));
       },
       (response) {
-        emit(
+        safeEmit(
           ExerciseProgressLoaded(
             charts: response,
             selectedMetric: ExerciseMetricType.weight,
@@ -232,8 +246,8 @@ class ProgressCubit extends Cubit<ProgressState> {
         );
 
         Future.delayed(const Duration(milliseconds: 800), () {
-          if (state is ProgressLoaded) {
-            emit(
+          if (!isClosed && state is ProgressLoaded) {
+            safeEmit(
               (state as ProgressLoaded).copyWith(
                 shouldShowCelebration: true,
                 celebrationMessage: message,

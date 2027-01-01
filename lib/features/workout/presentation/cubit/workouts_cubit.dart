@@ -1,9 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/helpers/cubit_safety_mixin.dart';
+import '../../../../core/networking/error/failures.dart';
 import '../../data/workout_session_model.dart';
 import '../../domain/repositories/workout_repository.dart';
 import 'workouts_state.dart';
 
-class WorkoutsCubit extends Cubit<WorkoutsState> {
+class WorkoutsCubit extends Cubit<WorkoutsState>
+    with SafeEmitMixin<WorkoutsState> {
   final WorkoutRepository repository;
   WorkoutSessionModel? _currentSession;
 
@@ -13,16 +16,21 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     required DateTime date,
     String? notes,
   }) async {
-    emit(WorkoutsLoading());
-
+    safeEmit(WorkoutsLoading());
     final result = await repository.createSession(date: date, notes: notes);
+    if (isClosed) return;
 
-    result.fold((failure) => emit(WorkoutsError(failure.errorMessage)), (
-      sessionId,
-    ) async {
-      await loadSessionById(sessionId);
-      await loadWorkoutHistory();
-    });
+    await result.fold(
+      (failure) async {
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
+      },
+      (sessionId) async {
+        await loadSessionById(sessionId);
+        if (isClosed) return;
+        await loadWorkoutHistory();
+      },
+    );
   }
 
   Future<void> loadWorkoutHistory({
@@ -30,31 +38,39 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     int pageNumber = 1,
     DateTime? toDate,
   }) async {
-    emit(WorkoutsLoading());
+    final requestId = nextRequestId();
+    safeEmit(WorkoutsLoading());
 
     final result = await repository.getWorkoutHistory(
       pageSize: pageSize,
       pageNumber: pageNumber,
       toDate: toDate,
     );
+    if (!isCurrentRequest(requestId)) return;
 
-    result.fold(
-      (failure) => emit(WorkoutsError(failure.errorMessage)),
-      (sessions) => emit(WorkoutHistoryLoaded(sessions)),
-    );
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      safeEmit(WorkoutsError(failure.errorMessage));
+    }, (sessions) => safeEmit(WorkoutHistoryLoaded(sessions)));
   }
 
   Future<void> loadSessionById(String sessionId) async {
-    emit(WorkoutsLoading());
+    final requestId = nextRequestId();
+    safeEmit(WorkoutsLoading());
 
     final result = await repository.getSessionById(sessionId);
+    if (!isCurrentRequest(requestId)) return;
 
-    result.fold((failure) => emit(WorkoutsError(failure.errorMessage)), (
-      session,
-    ) {
-      _currentSession = session;
-      emit(WorkoutSessionLoaded(session));
-    });
+    result.fold(
+      (failure) {
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
+      },
+      (session) {
+        _currentSession = session;
+        safeEmit(WorkoutSessionLoaded(session));
+      },
+    );
   }
 
   Future<void> addExerciseToWorkout({
@@ -62,42 +78,52 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     String? exerciseId,
     String? customExerciseId,
   }) async {
-    if (_currentSession != null) {
-      emit(WorkoutsUpdating(_currentSession!));
-    } else {
-      emit(WorkoutsLoading());
-    }
+    safeEmit(
+      _currentSession != null
+          ? WorkoutsUpdating(_currentSession!)
+          : WorkoutsLoading(),
+    );
 
     final result = await repository.addExerciseToWorkout(
       sessionId: sessionId,
       exerciseId: exerciseId,
       customExerciseId: customExerciseId,
     );
+    if (isClosed) return;
 
-    result.fold((failure) => emit(WorkoutsError(failure.errorMessage)), (
-      workoutExercise,
-    ) async {
-      emit(ExerciseAddedToWorkout(workoutExercise));
-      await Future.delayed(const Duration(milliseconds: 100));
-      await loadSessionById(sessionId);
-    });
+    await result.fold(
+      (failure) async {
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
+      },
+      (workoutExercise) async {
+        safeEmit(ExerciseAddedToWorkout(workoutExercise));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        if (!isClosed) await loadSessionById(sessionId);
+      },
+    );
   }
 
   Future<void> startWorkoutSession(String sessionId) async {
     final result = await repository.startWorkoutSession(sessionId);
+    if (isClosed) return;
 
     await result.fold(
       (failure) async {
-        emit(WorkoutsError(failure.errorMessage));
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
       },
       (_) async {
         final sessionResult = await repository.getSessionById(sessionId);
-
+        if (isClosed) return;
         sessionResult.fold(
-          (failure) => emit(WorkoutsError(failure.errorMessage)),
+          (failure) {
+            if (failure is CancelledFailure) return;
+            safeEmit(WorkoutsError(failure.errorMessage));
+          },
           (session) {
             _currentSession = session;
-            emit(WorkoutSessionStarted(session));
+            safeEmit(WorkoutSessionStarted(session));
           },
         );
       },
@@ -106,17 +132,19 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
 
   Future<void> completeWorkoutSession(String sessionId, String? notes) async {
     final result = await repository.completeWorkoutSession(sessionId, notes);
+    if (isClosed) return;
 
     await result.fold(
       (failure) async {
-        emit(WorkoutsError(failure.errorMessage));
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
       },
       (_) async {
-        emit(WorkoutSessionCompleted());
-
-        await Future.delayed(const Duration(milliseconds: 100));
-
+        safeEmit(WorkoutSessionCompleted());
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        if (isClosed) return;
         await loadSessionById(sessionId);
+        if (isClosed) return;
         await loadWorkoutHistory();
       },
     );
@@ -131,11 +159,11 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     String? notes,
     required int setNumber,
   }) async {
-    if (_currentSession != null) {
-      emit(WorkoutsUpdating(_currentSession!));
-    } else {
-      emit(WorkoutsLoading());
-    }
+    safeEmit(
+      _currentSession != null
+          ? WorkoutsUpdating(_currentSession!)
+          : WorkoutsLoading(),
+    );
 
     final result = await repository.addSetToExercise(
       sessionId: sessionId,
@@ -146,22 +174,27 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
       notes: notes,
       setNumber: setNumber,
     );
+    if (isClosed) return;
 
     await result.fold(
       (failure) async {
-        emit(WorkoutsError(failure.errorMessage));
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
       },
       (exerciseSet) async {
-        emit(SetAddedToExercise(exerciseSet));
-        await Future.delayed(const Duration(milliseconds: 100));
-
+        safeEmit(SetAddedToExercise(exerciseSet));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        if (isClosed) return;
         final sessionResult = await repository.getSessionById(sessionId);
-
+        if (isClosed) return;
         sessionResult.fold(
-          (failure) => emit(WorkoutsError(failure.errorMessage)),
+          (failure) {
+            if (failure is CancelledFailure) return;
+            safeEmit(WorkoutsError(failure.errorMessage));
+          },
           (session) {
             _currentSession = session;
-            emit(WorkoutSessionLoaded(session));
+            safeEmit(WorkoutSessionLoaded(session));
           },
         );
       },
@@ -180,11 +213,11 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     bool? isCompleted,
     bool? isPersonalRecord,
   }) async {
-    if (_currentSession != null) {
-      emit(WorkoutsUpdating(_currentSession!));
-    } else {
-      emit(WorkoutsLoading());
-    }
+    safeEmit(
+      _currentSession != null
+          ? WorkoutsUpdating(_currentSession!)
+          : WorkoutsLoading(),
+    );
 
     final result = await repository.updateExerciseSet(
       sessionId: sessionId,
@@ -198,22 +231,27 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
       isCompleted: isCompleted,
       isPersonalRecord: isPersonalRecord,
     );
+    if (isClosed) return;
 
     await result.fold(
       (failure) async {
-        emit(WorkoutsError(failure.errorMessage));
+        if (failure is CancelledFailure) return;
+        safeEmit(WorkoutsError(failure.errorMessage));
       },
       (_) async {
-        emit(SetUpdated());
-        await Future.delayed(const Duration(milliseconds: 100));
-
+        safeEmit(SetUpdated());
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        if (isClosed) return;
         final sessionResult = await repository.getSessionById(sessionId);
-
+        if (isClosed) return;
         sessionResult.fold(
-          (failure) => emit(WorkoutsError(failure.errorMessage)),
+          (failure) {
+            if (failure is CancelledFailure) return;
+            safeEmit(WorkoutsError(failure.errorMessage));
+          },
           (session) {
             _currentSession = session;
-            emit(WorkoutSessionLoaded(session));
+            safeEmit(WorkoutSessionLoaded(session));
           },
         );
       },
@@ -225,19 +263,18 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     required DateTime date,
     String? notes,
   }) async {
-    emit(WorkoutsLoading());
-
+    safeEmit(WorkoutsLoading());
     final result = await repository.createSessionForTrainee(
       traineeId: traineeId,
       date: date,
       notes: notes,
     );
+    if (isClosed) return;
 
-    result.fold((failure) => emit(WorkoutsError(failure.errorMessage)), (
-      sessionId,
-    ) async {
-      await loadSessionById(sessionId);
-    });
+    await result.fold((failure) async {
+      if (failure is CancelledFailure) return;
+      safeEmit(WorkoutsError(failure.errorMessage));
+    }, (sessionId) => loadSessionById(sessionId));
   }
 
   Future<void> loadWorkoutHistoryForTrainee({
@@ -245,17 +282,19 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     int pageSize = 20,
     int pageNumber = 1,
   }) async {
-    emit(WorkoutsLoading());
+    final requestId = nextRequestId();
+    safeEmit(WorkoutsLoading());
 
     final result = await repository.getWorkoutHistoryForTrainee(
       traineeId: traineeId,
       pageSize: pageSize,
       pageNumber: pageNumber,
     );
+    if (!isCurrentRequest(requestId)) return;
 
-    result.fold(
-      (failure) => emit(WorkoutsError(failure.errorMessage)),
-      (sessions) => emit(WorkoutHistoryLoaded(sessions)),
-    );
+    result.fold((failure) {
+      if (failure is CancelledFailure) return;
+      safeEmit(WorkoutsError(failure.errorMessage));
+    }, (sessions) => safeEmit(WorkoutHistoryLoaded(sessions)));
   }
 }

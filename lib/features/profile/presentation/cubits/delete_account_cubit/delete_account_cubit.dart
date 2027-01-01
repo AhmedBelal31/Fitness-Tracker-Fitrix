@@ -1,12 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitrix/core/common_ui/widgets/app_logger.dart';
+import 'package:fitrix/core/helpers/cubit_safety_mixin.dart';
 import 'package:fitrix/core/networking/token_manager.dart';
 import 'package:fitrix/core/services/hive_service.dart';
 import 'package:fitrix/core/services/signalr_service.dart';
 import 'package:fitrix/features/auth/domain/repositories/profile_repository/profile_repository.dart';
 import 'delete_account_state.dart';
 
-class DeleteAccountCubit extends Cubit<DeleteAccountState> {
+class DeleteAccountCubit extends Cubit<DeleteAccountState>
+    with SafeEmitMixin<DeleteAccountState> {
   final ProfileRepository _profileRepository;
   final TokenManager _tokenManager;
   final HiveService _hiveService;

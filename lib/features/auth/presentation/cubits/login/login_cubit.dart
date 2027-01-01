@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/common_ui/widgets/app_logger.dart';
+import '../../../../../core/helpers/cubit_safety_mixin.dart';
 import '../../../../../core/helpers/notification_service.dart';
 import '../../../../../core/networking/token_manager.dart';
 import '../../../../../core/services/hive_service.dart';
@@ -11,7 +12,7 @@ import '../../../domain/repositories/auth_repositories/auth_repository.dart';
 
 part 'login_state.dart';
 
-class LoginCubit extends Cubit<LoginState> {
+class LoginCubit extends Cubit<LoginState> with SafeEmitMixin<LoginState> {
   final AuthRepository _authRepository;
   final TokenManager _tokenManager = TokenManager.instance;
   final HiveService _hiveService = HiveService();
