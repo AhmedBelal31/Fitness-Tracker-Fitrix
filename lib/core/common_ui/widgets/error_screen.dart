@@ -19,7 +19,6 @@ class ErrorScreen extends StatelessWidget {
             children: [
               _buildLottieFile(),
               const SizedBox(height: 8),
-              // Subtitle
               Align(
                 alignment: Alignment.center,
                 child: Text(

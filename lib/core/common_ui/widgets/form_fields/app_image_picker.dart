@@ -75,7 +75,6 @@ class AppImagePicker extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.r),
                     child: Image.file(selectedImage!, fit: BoxFit.cover),
                   ),
-                  // Edit overlay
                   Positioned(
                     top: 8.h,
                     right: 8.w,
