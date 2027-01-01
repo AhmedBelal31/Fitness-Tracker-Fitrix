@@ -137,7 +137,6 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(localTimeZone));
   }
 
-  ///Enable Daily Notification
   Future<void> scheduleDailyNotification(
     RemoteNotification notification, {
     int? hour,
@@ -177,7 +176,6 @@ class NotificationService {
       notification.body,
       scheduledTime,
       platformChannelSpecifics,
-      //android specific
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
@@ -219,17 +217,17 @@ class NotificationService {
     String title,
     String body,
   ) async {
-    const AndroidNotificationDetails
-    androidDetails = AndroidNotificationDetails(
-      'daily_completion_channel_id',
-      'Daily Completion Notifications',
-      channelDescription: 'Notifications for completing all daily challenges',
-      importance: Importance.max,
-      priority: Priority.high,
-      playSound: true,
-      enableVibration: true,
-      // يمكنك إضافة صوت مخصص: sound: RawResourceAndroidNotificationSound('celebration'),
-    );
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'daily_completion_channel_id',
+          'Daily Completion Notifications',
+          channelDescription:
+              'Notifications for completing all daily challenges',
+          importance: Importance.max,
+          priority: Priority.high,
+          playSound: true,
+          enableVibration: true,
+        );
 
     const NotificationDetails platformDetails = NotificationDetails(
       android: androidDetails,

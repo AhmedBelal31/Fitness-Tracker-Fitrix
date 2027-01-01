@@ -1,7 +1,6 @@
 import '../../generated/l10n.dart';
 
 class EquipmentConstants {
-  // Store equipment as keys (English)
   static const List<String> equipmentKeys = [
     'barbell',
     'dumbbells',
@@ -49,17 +48,14 @@ class EquipmentConstants {
     'other',
   ];
 
-  // Get localized equipment list
   static List<String> getLocalizedEquipment(S s) {
     return [
-      // Free Weights
       s.barbell,
       s.dumbbells,
       s.ez_bar,
       s.kettlebell,
       s.weight_plates,
 
-      // Machines
       s.cable_machine,
       s.smith_machine,
       s.leg_press_machine,
@@ -72,14 +68,12 @@ class EquipmentConstants {
       s.hack_squat_machine,
       s.pec_deck_machine,
 
-      // Cardio Equipment
       s.treadmill,
       s.stationary_bike,
       s.rowing_machine,
       s.elliptical_machine,
       s.stair_climber,
 
-      // Bodyweight & Functional
       s.bodyweight,
       s.pull_up_bar,
       s.dip_station,
@@ -90,7 +84,6 @@ class EquipmentConstants {
       s.stability_ball,
       s.foam_roller,
 
-      // Benches & Racks
       s.flat_bench,
       s.incline_bench,
       s.decline_bench,
@@ -98,7 +91,6 @@ class EquipmentConstants {
       s.squat_rack,
       s.power_rack,
 
-      // Other
       s.ab_wheel,
       s.plyo_box,
       s.slam_ball,
