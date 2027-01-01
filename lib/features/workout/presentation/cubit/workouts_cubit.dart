@@ -62,7 +62,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     String? exerciseId,
     String? customExerciseId,
   }) async {
-    // Emit updating state instead of loading
     if (_currentSession != null) {
       emit(WorkoutsUpdating(_currentSession!));
     } else {
@@ -92,7 +91,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
         emit(WorkoutsError(failure.errorMessage));
       },
       (_) async {
-        // Reload session silently
         final sessionResult = await repository.getSessionById(sessionId);
 
         sessionResult.fold(
@@ -118,7 +116,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
 
         await Future.delayed(const Duration(milliseconds: 100));
 
-        // Reload both session and history
         await loadSessionById(sessionId);
         await loadWorkoutHistory();
       },
@@ -134,7 +131,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     String? notes,
     required int setNumber,
   }) async {
-    // Use updating state instead of loading
     if (_currentSession != null) {
       emit(WorkoutsUpdating(_currentSession!));
     } else {
@@ -159,7 +155,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
         emit(SetAddedToExercise(exerciseSet));
         await Future.delayed(const Duration(milliseconds: 100));
 
-        // Reload session
         final sessionResult = await repository.getSessionById(sessionId);
 
         sessionResult.fold(
@@ -185,7 +180,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
     bool? isCompleted,
     bool? isPersonalRecord,
   }) async {
-    // Use updating state instead of loading
     if (_currentSession != null) {
       emit(WorkoutsUpdating(_currentSession!));
     } else {
@@ -213,7 +207,6 @@ class WorkoutsCubit extends Cubit<WorkoutsState> {
         emit(SetUpdated());
         await Future.delayed(const Duration(milliseconds: 100));
 
-        // Reload session
         final sessionResult = await repository.getSessionById(sessionId);
 
         sessionResult.fold(

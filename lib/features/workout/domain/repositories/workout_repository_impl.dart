@@ -85,7 +85,6 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
         name: 'WorkoutRepository',
       );
 
-      // ✅ Use ServerFailure.fromDioException to properly parse error
       return Left(ServerFailure.fromDioException(e));
     } catch (e) {
       dev.log(

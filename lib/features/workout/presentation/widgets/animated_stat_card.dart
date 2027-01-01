@@ -47,7 +47,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
       end: 0.02,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-    // Start animation after delay
     Future.delayed(Duration(milliseconds: widget.delay), () {
       if (mounted) {
         _controller.repeat(reverse: true);
@@ -132,7 +131,6 @@ class _AnimatedStatCardState extends State<AnimatedStatCard>
                     ),
                     SizedBox(height: 4.h),
 
-                    // Label
                     Text(
                       widget.label,
                       style: TextStyles.bodySmall.copyWith(
